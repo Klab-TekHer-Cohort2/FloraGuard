@@ -38,7 +38,6 @@ const WelcomePage = lazy(() => import('./pages/WelcomePage.jsx'));
 const GrowerLayout = lazy(() => import('./pages/grower/GrowerLayout.jsx'));
 const GrowerHome = lazy(() => import('./pages/grower/GrowerHome.jsx'));
 const CheckRoses = lazy(() => import('./pages/grower/CheckRoses.jsx'));
-const WeatherInsights = lazy(() => import('./pages/dashboard/WeatherInsights.jsx'));
 const CommunityMap = lazy(() => import('./pages/grower/CommunityMap.jsx'));
 const GrowerAlerts = lazy(() => import('./pages/grower/GrowerAlerts.jsx'));
 const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout.jsx'));
@@ -47,6 +46,8 @@ const MapView = lazy(() => import('./pages/dashboard/MapView.jsx'));
 const Reports = lazy(() => import('./pages/dashboard/Reports.jsx'));
 const DashboardAlerts = lazy(() => import('./pages/dashboard/DashboardAlerts.jsx'));
 const Settings = lazy(() => import('./pages/dashboard/Settings.jsx'));
+const ChannelSimulator = lazy(() => import('./pages/dashboard/ChannelSimulator.jsx'));
+const WeatherInsights = lazy(() => import('./pages/dashboard/WeatherInsights.jsx'));
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
 
@@ -124,6 +125,7 @@ export default function App() {
                   <Route path="map" element={<MapView />} />
                   <Route path="reports" element={<Reports />} />
                   <Route path="alerts" element={<DashboardAlerts />} />
+                  <Route path="channels" element={<ChannelSimulator />} />
                   <Route path="weather" element={<WeatherInsights />} />
                   <Route path="settings" element={<Settings />} />
                 </Route>

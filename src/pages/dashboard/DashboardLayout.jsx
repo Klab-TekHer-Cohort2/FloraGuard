@@ -22,6 +22,7 @@ const links = [
   ['/dashboard/check', 'nav.checkRose', Camera],
   ['/dashboard/reports', 'nav.myReports', FileText],
   ['/dashboard/map', 'nav.map', Map],
+  ['/dashboard/channels', 'Channels (USSD/IVR)', Leaf],
   ['/dashboard/alerts', 'nav.earlyWarnings', Bell],
   ['/dashboard/weather', 'nav.weather', CloudSun],
   ['/dashboard/settings', 'nav.profileSettings', Settings],
