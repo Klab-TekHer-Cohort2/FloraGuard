@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Phone, Smartphone } from 'lucide-react';
+import { useState, useEffect } from 'react';
+import { Phone, Smartphone, AlertCircle, CheckCircle } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation.js';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
@@ -14,6 +14,24 @@ export default function ChannelSimulator() {
   const [ivrSession, setIvrSession] = useState(null);
   const [ivrMessages, setIvrMessages] = useState([]);
   const [ivrLoading, setIvrLoading] = useState(false);
+  const [backendStatus, setBackendStatus] = useState('checking'); // 'checking' | 'online' | 'offline'
+
+  // Check backend health on mount
+  useEffect(() => {
+    const checkBackend = async () => {
+      try {
+        const response = await fetch('/api/health', { method: 'GET' });
+        if (response.ok) {
+          setBackendStatus('online');
+        } else {
+          setBackendStatus('offline');
+        }
+      } catch {
+        setBackendStatus('offline');
+      }
+    };
+    checkBackend();
+  }, []);
 
   // USSD Simulator
   const sendUssd = async (text) => {
@@ -116,6 +134,24 @@ export default function ChannelSimulator() {
         </p>
       </header>
 
+      {/* Backend Status Banner */}
+      {backendStatus === 'offline' && (
+        <Alert severity="error" style={{ marginBottom: 24 }}>
+          <strong>Backend is not running.</strong> Start the backend server to test USSD/IVR:
+          <pre style={{ marginTop: 8, padding: 12, background: 'var(--color-bg)', borderRadius: 8, fontSize: 13 }}>
+cd backend{'\n'}
+python -m uvicorn app.main:app --reload --port 8000
+          </pre>
+          Then refresh this page.
+        </Alert>
+      )}
+
+      {backendStatus === 'online' && (
+        <Alert severity="success" style={{ marginBottom: 24 }}>
+          <CheckCircle size={18} /> Backend is online and ready.
+        </Alert>
+      )}
+
       <div style={{ display: 'flex', gap: 12, marginBottom: 24 }}>
         <Button
           variant={channel === 'ussd' ? 'primary' : 'secondary'}
@@ -142,7 +178,7 @@ export default function ChannelSimulator() {
             </p>
 
             {!ussdResponse && (
-              <Button onClick={resetUssd} loading={ussdLoading} fullWidth>
+              <Button onClick={resetUssd} loading={ussdLoading} fullWidth disabled={backendStatus !== 'online'}>
                 Dial *XXX#
               </Button>
             )}
@@ -216,7 +252,7 @@ export default function ChannelSimulator() {
             </p>
 
             {!ivrSession && (
-              <Button onClick={startIvr} loading={ivrLoading} icon={Phone} fullWidth>
+              <Button onClick={startIvr} loading={ivrLoading} icon={Phone} fullWidth disabled={backendStatus !== 'online'}>
                 Call FloraGuard Hotline
               </Button>
             )}
