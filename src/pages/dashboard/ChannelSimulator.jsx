@@ -374,26 +374,54 @@ python -m uvicorn backend.app.main:app --reload --port 8000
               {ussdResponse && (
                 <>
                   <div style={{
-                    background: '#1a1a1a',
-                    border: '2px solid #333',
-                    borderRadius: 16,
-                    padding: 24,
+                    background: 'linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%)',
+                    border: '3px solid #444',
+                    borderRadius: 20,
+                    padding: 28,
                     marginBottom: 20,
-                    fontFamily: 'monospace',
-                    fontSize: 15,
-                    color: '#00ff00',
+                    fontFamily: '"Courier New", monospace',
+                    fontSize: 16,
+                    lineHeight: 1.6,
+                    color: '#00ff41',
                     whiteSpace: 'pre-wrap',
-                    minHeight: 140,
-                    boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
+                    minHeight: 160,
+                    boxShadow: '0 8px 32px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.1)',
+                    position: 'relative',
+                    overflow: 'hidden',
                   }}>
-                    {ussdResponse.message.replace('CON ', '').replace('END ', '')}
+                    {/* Phone screen glare effect */}
+                    <div style={{
+                      position: 'absolute',
+                      top: 0,
+                      left: 0,
+                      right: 0,
+                      height: '40%',
+                      background: 'linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%)',
+                      pointerEvents: 'none',
+                    }} />
+                    <div style={{ position: 'relative', zIndex: 1 }}>
+                      {ussdResponse.message.replace('CON ', '').replace('END ', '')}
+                    </div>
+                    {/* Blinking cursor for active session */}
+                    {ussdResponse.action === 'continue' && (
+                      <span style={{
+                        animation: 'blink 1s infinite',
+                        marginLeft: 4,
+                      }}>▊</span>
+                    )}
                   </div>
+                  <style>{`
+                    @keyframes blink {
+                      0%, 49% { opacity: 1; }
+                      50%, 100% { opacity: 0; }
+                    }
+                  `}</style>
 
                   {ussdResponse.action === 'continue' && (
                     <div style={{
                       display: 'grid',
                       gridTemplateColumns: 'repeat(3, 1fr)',
-                      gap: 10,
+                      gap: 12,
                       marginBottom: 16,
                     }}>
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, '*', 0, '#'].map((num) => (
@@ -402,24 +430,38 @@ python -m uvicorn backend.app.main:app --reload --port 8000
                           onClick={() => handleUssdInput(String(num))}
                           disabled={ussdLoading}
                           style={{
-                            height: 56,
+                            height: 64,
                             border: '2px solid var(--color-border)',
-                            borderRadius: 12,
-                            background: 'var(--color-surface)',
-                            fontSize: 20,
+                            borderRadius: 14,
+                            background: 'linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)',
+                            fontSize: 24,
                             fontWeight: 700,
+                            color: 'var(--color-text)',
                             cursor: 'pointer',
-                            transition: 'all 0.15s',
+                            transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+                            position: 'relative',
+                            overflow: 'hidden',
                           }}
-                          onMouseOver={(e) => {
+                          onMouseEnter={(e) => {
+                            e.target.style.transform = 'translateY(-2px)';
+                            e.target.style.boxShadow = '0 4px 16px rgba(31, 111, 74, 0.3)';
                             e.target.style.background = 'var(--color-primary)';
                             e.target.style.color = 'white';
                             e.target.style.borderColor = 'var(--color-primary)';
                           }}
-                          onMouseOut={(e) => {
-                            e.target.style.background = 'var(--color-surface)';
+                          onMouseLeave={(e) => {
+                            e.target.style.transform = 'translateY(0)';
+                            e.target.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
+                            e.target.style.background = 'linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)';
                             e.target.style.color = 'var(--color-text)';
                             e.target.style.borderColor = 'var(--color-border)';
+                          }}
+                          onMouseDown={(e) => {
+                            e.target.style.transform = 'scale(0.95)';
+                          }}
+                          onMouseUp={(e) => {
+                            e.target.style.transform = 'translateY(-2px)';
                           }}
                         >
                           {num}
@@ -479,44 +521,86 @@ python -m uvicorn backend.app.main:app --reload --port 8000
               {ivrSession && (
                 <>
                   <div style={{
-                    background: 'var(--color-bg)',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 16,
-                    padding: 20,
+                    background: 'linear-gradient(145deg, #f8f9fa 0%, #e9ecef 100%)',
+                    border: '2px solid #dee2e6',
+                    borderRadius: 20,
+                    padding: 24,
                     marginBottom: 20,
-                    maxHeight: 360,
+                    maxHeight: 400,
                     overflowY: 'auto',
+                    boxShadow: 'inset 0 2px 8px rgba(0,0,0,0.05)',
                   }}>
                     {ivrMessages.map((msg, i) => (
                       <div
                         key={i}
                         style={{
-                          marginBottom: 12,
-                          padding: '10px 14px',
-                          borderRadius: 10,
-                          background: msg.role === 'system' ? 'var(--color-surface)' : 'var(--color-primary-tint)',
+                          marginBottom: 14,
+                          padding: '12px 16px',
+                          borderRadius: 12,
+                          background: msg.role === 'system' 
+                            ? 'linear-gradient(135deg, #fff 0%, #f8f9fa 100%)'
+                            : 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-hover) 100%)',
+                          color: msg.role === 'system' ? 'var(--color-text)' : 'white',
                           fontSize: 14,
-                          borderLeft: `3px solid ${msg.role === 'system' ? 'var(--color-text-muted)' : 'var(--color-primary)'}`,
+                          borderLeft: `4px solid ${msg.role === 'system' ? '#6c757d' : 'var(--color-primary)'}`,
+                          boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
+                          animation: 'slideIn 0.3s ease-out',
                         }}
                       >
-                        <strong style={{ fontSize: 12, opacity: 0.7 }}>
-                          {msg.role === 'system' ? '🔊 System' : '👤 You'}
-                        </strong>
-                        <div style={{ marginTop: 4 }}>{msg.text}</div>
+                        <div style={{ 
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: 8,
+                          marginBottom: 6,
+                          fontSize: 12,
+                          fontWeight: 600,
+                          opacity: 0.8,
+                        }}>
+                          <span style={{ fontSize: 16 }}>{msg.role === 'system' ? '🔊' : '👤'}</span>
+                          {msg.role === 'system' ? 'FloraGuard System' : 'You'}
+                        </div>
+                        <div style={{ lineHeight: 1.5 }}>{msg.text}</div>
                       </div>
                     ))}
                     {ivrLoading && (
-                      <div style={{ textAlign: 'center', color: 'var(--color-text-muted)', padding: 12 }}>
-                        Processing...
+                      <div style={{ 
+                        textAlign: 'center',
+                        padding: 20,
+                        color: 'var(--color-text-muted)',
+                      }}>
+                        <div style={{
+                          display: 'inline-block',
+                          width: 40,
+                          height: 40,
+                          border: '3px solid var(--color-border)',
+                          borderTopColor: 'var(--color-primary)',
+                          borderRadius: '50%',
+                          animation: 'spin 0.8s linear infinite',
+                        }} />
                       </div>
                     )}
                   </div>
+                  <style>{`
+                    @keyframes slideIn {
+                      from {
+                        opacity: 0;
+                        transform: translateY(-10px);
+                      }
+                      to {
+                        opacity: 1;
+                        transform: translateY(0);
+                      }
+                    }
+                    @keyframes spin {
+                      to { transform: rotate(360deg); }
+                    }
+                  `}</style>
 
                   {ivrSession && (
                     <div style={{
                       display: 'grid',
                       gridTemplateColumns: 'repeat(3, 1fr)',
-                      gap: 10,
+                      gap: 12,
                       marginBottom: 16,
                     }}>
                       {[1, 2, 3, 4, 5, 6, 7, 8, 9, '*', 0, '#'].map((key) => (
@@ -525,24 +609,42 @@ python -m uvicorn backend.app.main:app --reload --port 8000
                           onClick={() => sendIvrDigit(String(key))}
                           disabled={ivrLoading || !ivrSession}
                           style={{
-                            height: 56,
+                            height: 64,
                             border: '2px solid var(--color-border)',
-                            borderRadius: 12,
-                            background: 'var(--color-surface)',
-                            fontSize: 20,
+                            borderRadius: 14,
+                            background: 'linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)',
+                            fontSize: 24,
                             fontWeight: 700,
+                            color: 'var(--color-text)',
                             cursor: 'pointer',
-                            transition: 'all 0.15s',
+                            transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                            boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
                           }}
-                          onMouseOver={(e) => {
-                            e.target.style.background = 'var(--color-accent)';
-                            e.target.style.color = 'white';
-                            e.target.style.borderColor = 'var(--color-accent)';
+                          onMouseEnter={(e) => {
+                            if (!ivrLoading && ivrSession) {
+                              e.target.style.transform = 'translateY(-2px)';
+                              e.target.style.boxShadow = '0 4px 16px rgba(194, 24, 91, 0.3)';
+                              e.target.style.background = 'var(--color-accent)';
+                              e.target.style.color = 'white';
+                              e.target.style.borderColor = 'var(--color-accent)';
+                            }
                           }}
-                          onMouseOut={(e) => {
-                            e.target.style.background = 'var(--color-surface)';
+                          onMouseLeave={(e) => {
+                            e.target.style.transform = 'translateY(0)';
+                            e.target.style.boxShadow = '0 2px 8px rgba(0,0,0,0.08)';
+                            e.target.style.background = 'linear-gradient(145deg, #ffffff 0%, #f8f9fa 100%)';
                             e.target.style.color = 'var(--color-text)';
                             e.target.style.borderColor = 'var(--color-border)';
+                          }}
+                          onMouseDown={(e) => {
+                            if (!ivrLoading && ivrSession) {
+                              e.target.style.transform = 'scale(0.95)';
+                            }
+                          }}
+                          onMouseUp={(e) => {
+                            if (!ivrLoading && ivrSession) {
+                              e.target.style.transform = 'translateY(-2px)';
+                            }
                           }}
                         >
                           {key}
