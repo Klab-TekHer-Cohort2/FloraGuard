@@ -1,0 +1,21 @@
+{
+  "project_type": "Greenfield React + Vite PWA — single-page app with role-based routing",
+  "language": "JavaScript (JSX) — no TypeScript",
+  "build_system": "Vite 5 with @vitejs/plugin-react. Alias @ -> ./src. Base './' for subfolder hosting. Run from c:\\Users\\HP\\Downloads\\FloraGuard.",
+  "test_framework": "No test framework in scope — verify by running the dev server and checking browser behaviour as described in each FEAT's verification steps.",
+  "build_command": "npm run build",
+  "test_command": "npm run dev (visual/browser verification)",
+  "verification_instructions": "1. cd c:\\Users\\HP\\Downloads\\FloraGuard  2. npm install  3. npm run dev  4. Open http://localhost:5173 in a browser  5. Walk through each acceptance criterion in plan.md: role selection, photo upload, map, dashboard, offline mode, language switch, theme switch.",
+  "snapshot_or_generated_files": "dist/ folder produced by 'npm run build'. Do not commit dist/.",
+  "environment_constraints": "Windows (PowerShell). Node >= 18 required. Do not start a dev server during implementation — the coder steps build/write files only. Never push to git.",
+  "contribution_requirements": "All text in src/i18n/en.json and src/i18n/rw.json. Config values (AREA_NAME, MAP_CENTER) in src/config.js with comments. Mock data in src/mock/. API calls in src/api.js (async, promise-based). RiskBadge must always pair icon + colour + text — never colour alone. Low-confidence threshold is 60%. Map must never show farm names.",
+  "key_patterns": "CSS custom properties for all design tokens (light/dark on :root and [data-theme='dark']). useTranslation hook reads from src/i18n/{lang}.json. Context providers wrap the whole app in App.jsx. Lazy-load Leaflet map components with React.lazy + Suspense. Tailwind classes derived from token names defined in tailwind.config.js. 8px spacing grid. 16px card radius, 12px button radius.",
+  "relevant_files": [
+    "c:\\Users\\HP\\Downloads\\FloraGuard\\.agents\\tasks\\plan.md",
+    "c:\\Users\\HP\\Downloads\\FloraGuard\\.agents\\tasks\\floraguard-frontend\\features\\FEAT-001.json",
+    "c:\\Users\\HP\\Downloads\\FloraGuard\\.agents\\tasks\\floraguard-frontend\\features\\FEAT-002.json",
+    "c:\\Users\\HP\\Downloads\\FloraGuard\\.agents\\tasks\\floraguard-frontend\\features\\FEAT-003.json",
+    "c:\\Users\\HP\\Downloads\\FloraGuard\\.agents\\tasks\\floraguard-frontend\\features\\FEAT-004.json"
+  ],
+  "directory_structure": "c:\\Users\\HP\\Downloads\\FloraGuard\\ (worktree root) — all source goes inside here. Key subdirs: src/ (all JS/JSX), src/components/, src/pages/grower/, src/pages/dashboard/, src/pages/shared/, src/mock/, src/i18n/, src/hooks/, src/context/. PWA files (manifest.json, sw.js) at root. .agents/ is the artifact root — never commit it."
+}

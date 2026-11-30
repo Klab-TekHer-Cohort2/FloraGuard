@@ -1,0 +1,43 @@
+{
+  "id": "FEAT-002",
+  "type": "feat",
+  "description": "All shared components (Button through DemoDataBadge), plus main.jsx and App.jsx with the full route tree and context providers. Depends on FEAT-001 (tokens, contexts, hooks, i18n must exist). Independent of FEAT-003 and FEAT-004 (pages use these components, not the reverse).",
+  "status": "pending",
+  "steps": [
+    "Create src/main.jsx: imports React, ReactDOM, BrowserRouter, App, index.css. Wraps <App> in <BrowserRouter>. Calls ReactDOM.createRoot(document.getElementById('root')).render(...).",
+    "Create src/components/Button.jsx: variants (primary, secondary, ghost, danger), sizes (sm, md, lg), loading boolean (spinner + aria-busy), disabled, fullWidth, onClick. Min height 48px for md/lg. active:scale-95 on press. Tailwind classes from design tokens. JSDoc props comment.",
+    "Create src/components/Card.jsx: surface bg, border #E7E2DB, 16px radius, soft box-shadow. Props: className, onClick (adds role=button + tabIndex when provided), padding (default p-4), as ('div'|'article'). JSDoc props comment.",
+    "Create src/components/Badge.jsx: small pill with label, optional icon (lucide), color/bgColor props. 12px text, adequate padding, high contrast. JSDoc props comment.",
+    "Create src/components/RiskBadge.jsx: accepts level (Low|Medium|High). Maps to ShieldAlert icon (lucide), risk CSS variable, text label. aria-label='Risk level: {level}'. Never colour alone — icon + colour + text always present. JSDoc props comment.",
+    "Create src/components/SeverityMeter.jsx: horizontal progress bar, value 0-100, label, colorScheme. Colour: green below 40, amber 40-70, red above 70. aria-valuenow, aria-label, role=progressbar. JSDoc props comment.",
+    "Create src/components/Alert.jsx: variants (info/success/warning/error), title, message, onDismiss. Per-variant lucide icons (Info, CheckCircle, AlertTriangle, XCircle). role=alert, aria-live=polite. Dismiss button with aria-label. JSDoc props comment.",
+    "Create src/components/Modal.jsx: role=dialog, aria-modal=true, aria-labelledby linking to title. Focus trap (Tab/Shift+Tab cycle inside). Escape key closes. Overlay click closes. Fade+scale animation (off with reduced-motion). ReactDOM.createPortal into document.body. Props: isOpen, onClose, title, children. JSDoc props comment.",
+    "Create src/components/Skeleton.jsx: shimmer animation (gradient sweep keyframe). Variants: line, block, circle. count prop renders N items. prefers-reduced-motion shows static grey. JSDoc props comment.",
+    "Create src/components/EmptyState.jsx: centred layout, icon (lucide), title, message, optional action {label, onClick}. Includes decorative inline SVG (simple rose petal outline — 3-4 path elements). JSDoc props comment.",
+    "Create src/components/RoleCard.jsx: large tappable card for role selection. Props: icon (lucide), title, description, onClick, selected. Min 48x44px. Selection ring (outline or border) when selected. onKeyDown handles Enter/Space. JSDoc props comment.",
+    "Create src/components/Toast.jsx: single toast pill with slide-up animation (translateY from 100% to 0). Variants: success/error/info/warning with colours from CSS tokens. Auto-dismiss after duration ms (default 3000). aria-live=assertive role=status.",
+    "Create src/components/ToastProvider.jsx: manages toast queue in useState. addToast(message, variant, duration) appends; auto-removes after duration. Renders all toasts in a fixed bottom-centre portal. Exports useToast hook via context.",
+    "Create src/components/OfflineBanner.jsx: uses useOffline(). Fixed top bar when isOffline. WifiOff icon (lucide) + 'You are offline. Changes will sync when you reconnect.' aria-live=assertive role=status. Amber background, high-contrast text.",
+    "Create src/components/Header.jsx: FloraGuard inline SVG logo (rose+shield simplified paths + 'FloraGuard' wordmark text) as Link to /. Right side: language switcher (EN|RW buttons), theme toggle (Sun/Moon lucide icons), role indicator text + 'Switch role' Link to /. aria-label on every icon button. Responsive: icons only on small screens.",
+    "Create src/components/BottomNav.jsx: <nav aria-label='Main navigation'> with 4 Link tabs for grower layout (Home=House icon, Check=Camera icon, Map=Map icon, Alerts=Bell icon). Active tab highlighted via NavLink activeClassName. Touch targets >= 44px. Hidden on md: and above. Unread alert count badge on Alerts tab from useAlerts().",
+    "Create src/components/DemoDataBadge.jsx: fixed bottom-right badge 'Demo data — not real'. useState dismissed. Muted colour, 12px text. X button to dismiss.",
+    "Create src/App.jsx: wraps entire app in ThemeContext, RoleContext, AlertContext, ToastProvider. Defines full React Router v6 route tree: / -> WelcomePage; /grower -> GrowerLayout (index->GrowerHome, check->CheckRoses, map->CommunityMap, alerts->GrowerAlerts); /dashboard -> DashboardLayout (index->Overview, map->MapView, reports->Reports, alerts->DashboardAlerts, settings->Settings); /about -> AboutPage; * -> NotFoundPage. All page imports are React.lazy with Suspense fallback showing Skeleton. Renders <OfflineBanner> and <DemoDataBadge> outside route tree."
+  ],
+  "acceptance_criteria": [
+    "npm run dev starts with zero console errors after FEAT-001 and FEAT-002 files exist",
+    "Button renders with all 4 variants and shows spinner when loading=true",
+    "RiskBadge renders icon + text + colour for each of Low/Medium/High — never colour alone",
+    "Modal traps focus (Tab does not leave the dialog) and closes on Escape",
+    "OfflineBanner appears when navigator.onLine is false (simulate in DevTools)",
+    "Header logo navigates to / on click",
+    "BottomNav shows unread badge when unreadCount > 0",
+    "App.jsx route tree renders WelcomePage at / and NotFoundPage at an unknown route"
+  ],
+  "verification": [
+    "npm run dev — http://localhost:5173 loads without React errors in console",
+    "Navigate to / — WelcomePage skeleton renders (pages not yet built, but no crash)",
+    "Navigate to /nonexistent — NotFoundPage renders"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

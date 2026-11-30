@@ -1,0 +1,7 @@
+{
+  "task_id": "task-floraguard-frontend",
+  "task_description": "Build the complete React + Vite + Tailwind CSS frontend for FloraGuard — a mobile-first PWA helping Rwandan rose growers detect pests/diseases from a photo and get early warnings about outbreaks in their area. Includes project scaffold, design system, mock data, API layer, i18n, shared components, grower pages, dashboard pages, welcome page, PWA files, and documentation.",
+  "status": "pending",
+  "feature_order": ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"],
+  "blocked_reason": null
+}

@@ -1,0 +1,32 @@
+{
+  "id": "FEAT-003",
+  "type": "feat",
+  "description": "Welcome page plus all grower-role pages and their layout. Depends on FEAT-001 (data, API, i18n, contexts) and FEAT-002 (shared components, App.jsx route tree). Independent of FEAT-004 (dashboard pages).",
+  "status": "pending",
+  "steps": [
+    "Create src/pages/WelcomePage.jsx with 8 sections in order: (1) Hero — inline SVG logo (rose+shield, drawn with <svg> paths, no external file), headline from en.json key 'welcome.hero.headline' ('Spot rose problems early. Protect your neighbours.'), supporting sentence from 'welcome.hero.subtitle', primary Button 'Get started' (scrolls to #role-chooser section), ghost Button 'How it works' (scrolls to #how-it-works section), soft green radial gradient bg, decorative inline SVG rose-petal + leaf shapes, gentle CSS float keyframe animation (off with prefers-reduced-motion). (2) Role chooser — id='role-chooser', two <RoleCard> components: 'I grow or scout roses' (Leaf icon, description from i18n), 'I am an agronomist or officer' (BarChart icon, description from i18n); on select, calls setRole('grower'|'manager') then navigate('/grower'|'/dashboard'). (3) How it works — id='how-it-works', four numbered step cards with Camera/Cpu/Map/Bell lucide icons, one-line descriptions from i18n. (4) Why it matters — three Card components with factual statements from i18n (no invented statistics). (5) Who it is for — three short cards (Growers & Scouts, Managers & Agronomists, NAEB & Officers) with one-line use descriptions from i18n. (6) Built for Rwandan rose growers — strip with simple decorative SVG outline of Rwanda's approximate shape (not geographically precise, decorative only) + tagline from i18n. (7) Trust section — 'FloraGuard gives guidance. Confirm serious cases with an agronomist.' in accent-tinted block. (8) Footer — logo, language switcher (calls setLang), copyright, Link to /about.",
+    "Create src/pages/grower/GrowerLayout.jsx: renders <Header> at top, <Outlet> as main content (max-w-screen-sm mx-auto px-4), <BottomNav> fixed at bottom. Sets padding-bottom on main to avoid content hiding behind BottomNav.",
+    "Create src/pages/grower/GrowerHome.jsx: (1) Greeting card showing AREA_NAME and current risk — calls getAreaRisk(), shows Skeleton while loading, then RiskBadge for the highest-risk zone; (2) Large primary Button 'Check my roses' navigating to /grower/check; (3) Recent alerts — shows first 3 from useAlerts() sorted unread-first, each as a compact Card with RiskBadge + title + time, tappable to /grower/alerts; EmptyState if no alerts; (4) Small 'View map' Card link to /grower/map. All text from useTranslation.",
+    "Create src/pages/grower/CheckRoses.jsx implementing the full 6-state photo analysis flow: (1) Idle — large upload area (dashed border, Camera icon, 'Take or choose a photo' label from i18n), <input type='file' accept='image/*'> wired to it, drag-and-drop handlers; (2) Preview — <img> showing the selected photo, 'Analyse' primary Button, 'Retake' secondary Button, confirm-before-discard Modal; (3) Analysing — full-width Skeleton + pulse animation + 'Checking your roses...' status text with aria-live; (4) Result confident (confidence >= 60) — large problem name heading, SeverityMeter, confidence percentage, RiskBadge, 2-3 whatToDo advice strings as a bulleted list, 'Submit to community map' Button (calls submitReport, shows toast on success), 'Check another' Button, disclaimer line; (5) Result low-confidence (< 60) — Alert variant='warning' with 'Not sure, please ask an expert', muted problem guess text, advice to show photo to agronomist, same CTAs; (6) Error — Alert variant='error' + retry Button. Photo compression before submit: use <canvas> to draw image, resize to max 1280px longest side, toBlob quality 0.8, then pass Blob to submitReport. Offline queueing: if isOffline, store {photo base64, timestamp} in localStorage key 'fg_queued_reports' and show toast 'Saved — will send when back online' instead of calling submitReport.",
+    "Create src/pages/grower/CommunityMap.jsx: React.lazy + Suspense wrapper loading the Leaflet map. Inside the lazy component: imports from 'react-leaflet' (MapContainer, TileLayer, Polygon, Popup); uses MOCK_ZONES from getAreaRisk() (call on mount, Skeleton while loading); renders each zone as <Polygon> with pathOptions colour derived from riskLevel CSS token; each polygon has a <Popup> showing zone name, RiskBadge, reportCount, mainProblems — no farm names. Legend positioned absolutely (bottom-left) showing Low/Medium/High each as coloured square + text label (ShieldCheck/ShieldAlert/ShieldX icons from lucide + text — not colour alone). Map container has aria-label from i18n. AREA_NAME shown as page title above map. Full-bleed on mobile, max-w-screen-lg on desktop. Import Leaflet CSS in this file.",
+    "Create src/pages/grower/GrowerAlerts.jsx: fetches alerts from useAlerts(). 'Mark all as read' Button at top (calls markAllRead). List of alert Cards sorted unread-first; each Card shows RiskBadge, title, message, whatToDo list, relative time ('2 h ago' format), 'Mark as read' Button (calls markRead(id)). Unread cards have a subtle pulse CSS animation. EmptyState ('No alerts for your area') when alerts array is empty."
+  ],
+  "acceptance_criteria": [
+    "WelcomePage renders all 8 sections when visiting /",
+    "Selecting a RoleCard on WelcomePage navigates to /grower or /dashboard and persists role in localStorage",
+    "GrowerHome shows skeleton then real data; 'Check my roses' button navigates to /grower/check",
+    "CheckRoses: uploading a photo transitions idle -> preview -> analysing -> result",
+    "CheckRoses: result with confidence < 60 shows the yellow 'Not sure' Alert, not a confident diagnosis",
+    "CheckRoses: simulating offline in DevTools shows the queue toast instead of a result",
+    "CommunityMap renders Leaflet map with zone polygons; popups open on click; no farm names visible",
+    "GrowerAlerts: 'Mark as read' clears unread styling; 'Mark all as read' clears all"
+  ],
+  "verification": [
+    "npm run dev — navigate to / and verify all 8 WelcomePage sections render",
+    "Click 'I grow or scout roses' — verify redirect to /grower and grower layout appears",
+    "On /grower/check — upload any image file and verify the full state machine transitions",
+    "On /grower/map — verify Leaflet map renders (may need to allow a moment for lazy load)"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

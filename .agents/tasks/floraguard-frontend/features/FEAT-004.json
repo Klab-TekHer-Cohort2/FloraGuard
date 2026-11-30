@@ -1,0 +1,39 @@
+{
+  "id": "FEAT-004",
+  "type": "feat",
+  "description": "All dashboard pages and their layout, plus the shared utility pages (About, NotFound, Error) and documentation files. Depends on FEAT-001 and FEAT-002. Independent of FEAT-003 (grower pages).",
+  "status": "pending",
+  "steps": [
+    "Create src/pages/dashboard/DashboardLayout.jsx: on mobile (<768px) renders Header + Outlet + a bottom tab bar (5 tabs: Overview=LayoutDashboard icon, Map=Map icon, Reports=FileText icon, Alerts=Bell icon, Settings=Settings icon — all lucide). On md: and above renders a fixed left sidebar (220px, bg surface, border-right) with FloraGuard logo at top, NavLinks with icons for all 5 sections (active state highlighted), role label at bottom; Header spans the top; Outlet fills the remaining space (max-w-screen-xl ml-[220px] on md:). Unread alert count badge on Alerts tab/nav item from useAlerts().",
+    "Create src/pages/dashboard/Overview.jsx: (1) KPI row — 4 KPICard sub-components each with an icon, number, label, and trend chip: total reports last 7 days (from MOCK_REPORTS filtered by date), confirmed cases count, high-risk zones count (from MOCK_ZONES), unread alert count. Show Skeleton while data loads. (2) recharts BarChart (14-day history) — X axis = date, bars grouped by severity (Low=var(--risk-low), Medium=var(--risk-medium), High=var(--risk-high)); derive data from MOCK_REPORTS date/severity fields; pass colours as props not hardcoded hex. (3) recharts PieChart — problem distribution (count per problem type) using primary/accent palette shades. (4) Recent high/medium reports list — 5 most recent with status!='dismissed', each row showing zone Badge, problem Badge, SeverityMeter (compact), confidence %, date, RiskBadge.",
+    "Create src/pages/dashboard/MapView.jsx: same Leaflet map as CommunityMap (lazy-loaded) but with dashboard enhancements. Left panel (hidden on mobile, visible on md:): scrollable list of all 5 zones, each showing zone name, RiskBadge, reportCount; clicking a zone row calls map.flyTo(zone center, zoom 11). Top-right filter dropdown (All/Low/Medium/High risk) — hides/shows polygons accordingly. Same privacy rule (no farm names). Page title shows AREA_NAME.",
+    "Create src/pages/dashboard/Reports.jsx: (1) Fetches getReports() on mount, shows Skeleton while loading. (2) Filter bar: search input (filters by problem text), problem dropdown, severity dropdown, zone dropdown, status dropdown — all client-side. 'Clear filters' button. (3) On desktop (md:+): <table> with columns Zone, Problem, Severity (SeverityMeter compact), Confidence, Date, Status Badge, Actions. Sortable columns (Zone/Date/Severity/Confidence) — click header toggles asc/desc. (4) On mobile: stacked Card list showing same fields. (5) Pagination: 10 per page, prev/next buttons, 'Page N of M' label. (6) Actions per row: 'Confirm' Button (opens Modal 'Confirm this report as a real case?', on confirm updates status to 'confirmed' in local state) and 'Dismiss' Button (updates status to 'dismissed'). EmptyState when filters return 0 results.",
+    "Create src/pages/dashboard/DashboardAlerts.jsx: (1) Filter bar: risk level (All/Low/Medium/High), read status (All/Unread/Read). (2) 'Mark all as read' Button. (3) recharts LineChart showing alert count per day over last 7 days (derive from MOCK_ALERTS dates + fill gaps with 0). (4) Filtered alert Cards — same design as GrowerAlerts (RiskBadge, title, message, whatToDo, relative time, mark-read button).",
+    "Create src/pages/dashboard/Settings.jsx: (1) Language section — heading 'Language', two large toggle buttons EN / RW calling setLang; active button highlighted. (2) Theme section — heading 'Appearance', two toggle buttons Light / Dark calling toggleTheme; active highlighted. (3) Role section — Card showing current role label, 'Switch role' Button that calls setRole(null) and navigate('/'). (4) About section — Card with one-line FloraGuard description, Link to /about. All labels from useTranslation.",
+    "Create src/pages/shared/AboutPage.jsx: Header (reuse shared Header), page title 'About FloraGuard' from i18n, description paragraph, disclaimer 'FloraGuard gives guidance. Confirm serious cases with an agronomist.' in an accent-tinted block, bulleted list of the 7 detectable problems (from PROBLEMS in config.js), Link back to /.",
+    "Create src/pages/shared/NotFoundPage.jsx: centred layout, inline SVG rose illustration (simple 4-petal rose using path elements), '404' large heading, 'Page not found' subheading from i18n, 'Go home' primary Button navigating to /.",
+    "Create src/pages/shared/ErrorPage.jsx: uses useRouteError() from react-router-dom. Shows AlertTriangle icon (lucide), 'Something went wrong' heading, error.message in a code block, 'Reload' Button calling window.location.reload().",
+    "Create README.md with sections: What is FloraGuard, Quick start (npm install && npm run dev, Node >= 18 required), Project structure tree, Design system summary (token list, font choices), i18n instructions (how to add a language, how to request native review), How to replace mock data with real API (pointing to comment in api.js), PWA notes.",
+    "Create design-notes.md with sections: Colour token rationale and WCAG contrast audit (each text/bg pair with ratio), Typography scale table, Spacing system, Motion principles, 'Never colour alone' rule and how RiskBadge enforces it, Low-confidence threshold (60%) and rationale, Privacy rules for the map (zone-level only, no farm names), Role-based routing structure."
+  ],
+  "acceptance_criteria": [
+    "Dashboard layout shows sidebar on >= 768px and bottom nav below 768px",
+    "Overview page renders KPI cards, BarChart, PieChart, and recent reports list",
+    "MapView zone filter hides/shows polygons; clicking a zone row centres the map",
+    "Reports page: filter, sort (all sortable columns), pagination (10/page), Confirm modal all work",
+    "DashboardAlerts LineChart renders; bulk mark-read works",
+    "Settings: language and theme changes persist on page refresh",
+    "AboutPage renders at /about with disclaimer text visible",
+    "NotFoundPage renders at any unknown route",
+    "README.md and design-notes.md both exist and contain the required sections"
+  ],
+  "verification": [
+    "npm run dev — navigate to /dashboard and verify sidebar + KPI cards + charts load",
+    "On /dashboard/reports — apply a filter and confirm the list updates; click sort header and confirm order changes; advance to page 2",
+    "On /dashboard/settings — toggle language and reload; verify language persists",
+    "Navigate to /about — verify disclaimer text 'Confirm serious cases with an agronomist' is visible",
+    "Navigate to /xyz — verify NotFoundPage renders"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}

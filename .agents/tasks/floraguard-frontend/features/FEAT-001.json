@@ -1,0 +1,49 @@
+{
+  "id": "FEAT-001",
+  "type": "feat",
+  "description": "Project scaffold, design system, configuration, mock data, API layer, i18n, contexts, and hooks. This is the foundation everything else depends on. Must be completed before any page or component work.",
+  "status": "pending",
+  "steps": [
+    "Create package.json at c:\\Users\\HP\\Downloads\\FloraGuard\\package.json with dependencies: react@^18, react-dom@^18, react-router-dom@^6, vite@^5, @vitejs/plugin-react, tailwindcss@^3, postcss, autoprefixer, leaflet, react-leaflet, recharts, lucide-react. Scripts: dev, build, preview.",
+    "Create vite.config.js at root: import { defineConfig } from 'vite'; import react from '@vitejs/plugin-react'; export default defineConfig({ plugins: [react()], base: './', resolve: { alias: { '@': '/src' } } });",
+    "Create tailwind.config.js extending default theme with fontFamily (plus-jakarta-sans, inter), custom colors for primary/accent/risk levels/background/surface/border/text, borderRadius (card: '16px', btn: '12px'). Content: ['./index.html','./src/**/*.{js,jsx}'].",
+    "Create postcss.config.js loading tailwindcss and autoprefixer.",
+    "Create index.html with charset/viewport meta, Google Fonts preconnect + stylesheet for Plus Jakarta Sans (400,600,700) and Inter (400,500,600), <link rel='manifest' href='/manifest.json'>, theme-color meta, inline SW registration script, <div id='root'>, <script type='module' src='/src/main.jsx'>.",
+    "Create manifest.json with name 'FloraGuard', short_name 'FloraGuard', start_url '/', display 'standalone', background_color '#FAF8F5', theme_color '#1F6F4A', two icon entries (192 and 512) using SVG data-URI placeholders.",
+    "Create sw.js with CACHE_VERSION constant, install handler pre-caching app shell, fetch handler: cache-then-network for static assets, network-first for API calls, skip non-GET and chrome-extension:// requests.",
+    "Create .gitignore ignoring node_modules, dist, .env*, .DS_Store, *.log, coverage.",
+    "Create src/index.css: @tailwind base/components/utilities; :root CSS custom properties for all light-theme tokens (--color-primary #1F6F4A, --color-primary-hover #185A3C, --color-primary-tint #E6F2EC, --color-accent #C2185B, --color-accent-hover #A3144C, --color-accent-tint #FCE7F0, --color-bg #FAF8F5, --color-surface #FFFFFF, --color-border #E7E2DB, --color-text #1F2933, --color-text-muted #5B6770, --risk-low #2E7D32, --risk-low-tint #E8F5E9, --risk-medium #E08A00, --risk-medium-tint #FFF8E1, --risk-high #C62828, --risk-high-tint #FFEBEE); [data-theme='dark'] overrides (--color-bg #101714, --color-surface #18231E, --color-text #EAF1EC); body font/size/line-height; focus-ring global reset; prefers-reduced-motion block disabling all animations.",
+    "Create src/config.js exporting AREA_NAME='Demo area' (with deployment comment), MAP_CENTER=[-1.9403,29.8739] (with update comment), MAP_ZOOM_DEFAULT=9, PROBLEMS array of 7 strings, SEVERITY_LEVELS array of 3 strings.",
+    "Create src/mock/reports.js exporting MOCK_REPORTS array of 40 objects: id (uuid string), zone (A-E), problem (from PROBLEMS), severity (Low/Medium/High), confidence (45-98, at least 6 below 60), date (ISO string last 30 days), status (pending/confirmed/dismissed), photo (base64 data-URI 4x4 green pixel), lat/lng (Rwanda rose belt coordinates varying per zone).",
+    "Create src/mock/zones.js exporting MOCK_ZONES array of 5 zone objects: id, name (Zone A-E), riskLevel (at least 1 High, 2 Medium, 2 Low), coords (GeoJSON polygon array near Rwanda rose belt), reportCount, mainProblems (up to 2), lastUpdate (ISO string), weather {temp, humidity}.",
+    "Create src/mock/alerts.js exporting MOCK_ALERTS array of 6 objects: id, riskLevel, title (short plain language), message (under 15 words), whatToDo (2-3 strings), time (ISO last 72h), read (mix true/false), zone (A-E).",
+    "Create src/api.js exporting submitReport(photo), getReports(), getAreaRisk(), getAlerts() — each async, setTimeout 600-1200ms, draws from mock data. Module-level comment about replacing with real HTTP calls.",
+    "Create src/i18n/en.json with ALL text keys hierarchically (welcome.hero.headline, grower.checkRoses.uploadButton, dashboard.overview.title, common.riskLevel.high, nav.map, etc.) covering every screen, component, toast, error, aria-label, empty state. No empty values.",
+    "Create src/i18n/rw.json with identical key structure. Confident Kinyarwanda for greetings/common UI/rose-farming terms. All uncertain values set to 'TODO-native-review'. Add _meta key with reviewer note.",
+    "Create src/i18n/useTranslation.js: custom hook reading fg_lang from localStorage (default 'en'), importing matching JSON, returning { t, lang, setLang }. t(key) falls back to key if missing. setLang persists and re-renders.",
+    "Create src/context/ThemeContext.jsx: ThemeContext with { theme, toggleTheme }. Reads fg_theme from localStorage, falls back to prefers-color-scheme. Sets data-theme on document.documentElement. Exports useTheme hook.",
+    "Create src/context/RoleContext.jsx: RoleContext with { role, setRole } persisted to fg_role in localStorage. Role values: 'grower' | 'manager' | null. Exports useRole hook.",
+    "Create src/context/AlertContext.jsx: AlertContext with { alerts, unreadCount, markRead, markAllRead }. Init from MOCK_ALERTS. markRead(id) flips read and updates unreadCount. Exports useAlerts hook.",
+    "Create src/hooks/useOffline.js: listens to window online/offline events, returns { isOffline }. Reads navigator.onLine on mount. Cleans up on unmount.",
+    "Create src/hooks/useRole.js: re-exports useRole from '../context/RoleContext'.",
+    "Create src/hooks/useAlerts.js: re-exports useAlerts from '../context/AlertContext'."
+  ],
+  "acceptance_criteria": [
+    "npm install completes without errors",
+    "npm run build exits 0 with output in dist/",
+    "src/index.css defines all 17 CSS custom properties on :root",
+    "MOCK_REPORTS has exactly 40 entries, each with all required keys, at least 6 with confidence < 60",
+    "MOCK_ZONES has exactly 5 entries",
+    "MOCK_ALERTS has exactly 6 entries with at least one read:false",
+    "Calling submitReport(new Blob()) in browser console resolves after ~1s with { problem, severity, confidence }",
+    "en.json and rw.json have identical key sets",
+    "useTranslation hook returns correct string for a given key"
+  ],
+  "verification": [
+    "npm install (from c:\\Users\\HP\\Downloads\\FloraGuard) — exits 0",
+    "npm run build — exits 0, dist/ folder appears",
+    "npm run dev — dev server starts on http://localhost:5173 with no console errors"
+  ],
+  "blocked_reason": null,
+  "findings": ""
+}
