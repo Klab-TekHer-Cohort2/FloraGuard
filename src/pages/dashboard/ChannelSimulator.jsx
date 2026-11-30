@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react';
-import { Phone, Smartphone, AlertCircle, CheckCircle } from 'lucide-react';
+import { Phone, Smartphone, AlertCircle, CheckCircle, Activity, Users, TrendingUp } from 'lucide-react';
 import { useTranslation } from '../../i18n/useTranslation.js';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import Alert from '../../components/Alert.jsx';
+import Badge from '../../components/Badge.jsx';
 
 export default function ChannelSimulator() {
   const { t } = useTranslation();
@@ -15,6 +16,8 @@ export default function ChannelSimulator() {
   const [ivrMessages, setIvrMessages] = useState([]);
   const [ivrLoading, setIvrLoading] = useState(false);
   const [backendStatus, setBackendStatus] = useState('checking'); // 'checking' | 'online' | 'offline'
+  const [channelStats, setChannelStats] = useState(null);
+  const [recentReports, setRecentReports] = useState([]);
 
   // Check backend health on mount
   useEffect(() => {
@@ -23,6 +26,8 @@ export default function ChannelSimulator() {
         const response = await fetch('/api/health', { method: 'GET' });
         if (response.ok) {
           setBackendStatus('online');
+          loadChannelStats();
+          loadRecentReports();
         } else {
           setBackendStatus('offline');
         }
@@ -32,6 +37,47 @@ export default function ChannelSimulator() {
     };
     checkBackend();
   }, []);
+
+  // Load channel statistics
+  const loadChannelStats = async () => {
+    try {
+      const response = await fetch('/api/reports');
+      if (response.ok) {
+        const reports = await response.json();
+        const ussdCount = reports.filter(r => r.input_channel === 'USSD').length;
+        const ivrCount = reports.filter(r => r.input_channel === 'IVR').length;
+        const smartphoneCount = reports.filter(r => r.input_channel === 'SMARTPHONE').length;
+        const total = reports.length;
+        setChannelStats({
+          ussd: ussdCount,
+          ivr: ivrCount,
+          smartphone: smartphoneCount,
+          total,
+          basicPhonePercent: total > 0 ? Math.round(((ussdCount + ivrCount) / total) * 100) : 0,
+        });
+      }
+    } catch (error) {
+      console.error('Failed to load channel stats:', error);
+    }
+  };
+
+  // Load recent USSD/IVR reports
+  const loadRecentReports = async () => {
+    try {
+      const [ussdRes, ivrRes] = await Promise.all([
+        fetch('/api/reports?input_channel=USSD&limit=5'),
+        fetch('/api/reports?input_channel=IVR&limit=5'),
+      ]);
+      const ussdReports = ussdRes.ok ? await ussdRes.json() : [];
+      const ivrReports = ivrRes.ok ? await ivrRes.json() : [];
+      const combined = [...ussdReports, ...ivrReports]
+        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+        .slice(0, 10);
+      setRecentReports(combined);
+    } catch (error) {
+      console.error('Failed to load recent reports:', error);
+    }
+  };
 
   // USSD Simulator
   const sendUssd = async (text) => {
@@ -49,6 +95,10 @@ export default function ChannelSimulator() {
       });
       const data = await response.json();
       setUssdResponse(data);
+      if (data.report) {
+        loadChannelStats();
+        loadRecentReports();
+      }
     } catch (error) {
       setUssdResponse({ action: 'end', message: 'END Error: Could not connect to backend' });
     } finally {
@@ -111,6 +161,10 @@ export default function ChannelSimulator() {
       if (data.action === 'end') {
         setIvrMessages((msgs) => [...msgs, { role: 'system', text: '[Call ended]' }]);
         setIvrSession(null);
+        if (data.report) {
+          loadChannelStats();
+          loadRecentReports();
+        }
       }
     } catch (error) {
       setIvrMessages((msgs) => [...msgs, { role: 'system', text: 'Error: Connection lost' }]);
@@ -125,14 +179,57 @@ export default function ChannelSimulator() {
   };
 
   return (
-    <div className="fg-container" style={{ maxWidth: 960, paddingTop: 24, paddingBottom: 48 }}>
+    <div className="fg-container" style={{ maxWidth: 1200, paddingTop: 24, paddingBottom: 48 }}>
       <header style={{ marginBottom: 32 }}>
-        <h1>Channel Simulator</h1>
+        <h1>Basic Phone Channels (USSD & IVR)</h1>
         <p className="text-muted">
-          Test how growers with basic phones can report problems via USSD (*XXX#) or IVR (voice call).
+          Monitor and test how growers with basic phones report problems via USSD (*XXX#) or IVR (voice call).
           These channels don't require a smartphone or internet connection.
         </p>
       </header>
+
+      {/* Channel Statistics */}
+      {channelStats && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, marginBottom: 32 }}>
+          <Card>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+              <Smartphone size={20} style={{ color: 'var(--color-primary)' }} />
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>USSD Reports</h3>
+            </div>
+            <div style={{ fontSize: 32, fontWeight: 700, color: 'var(--color-primary)' }}>{channelStats.ussd}</div>
+            <p className="text-muted" style={{ margin: 0, fontSize: 13 }}>Dial *XXX# submissions</p>
+          </Card>
+
+          <Card>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+              <Phone size={20} style={{ color: 'var(--color-accent)' }} />
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>IVR Reports</h3>
+            </div>
+            <div style={{ fontSize: 32, fontWeight: 700, color: 'var(--color-accent)' }}>{channelStats.ivr}</div>
+            <p className="text-muted" style={{ margin: 0, fontSize: 13 }}>Voice call submissions</p>
+          </Card>
+
+          <Card>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+              <Users size={20} style={{ color: 'var(--color-text-muted)' }} />
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>Basic Phone Access</h3>
+            </div>
+            <div style={{ fontSize: 32, fontWeight: 700 }}>{channelStats.basicPhonePercent}%</div>
+            <p className="text-muted" style={{ margin: 0, fontSize: 13 }}>
+              {channelStats.ussd + channelStats.ivr} of {channelStats.total} reports
+            </p>
+          </Card>
+
+          <Card>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+              <Activity size={20} style={{ color: 'var(--risk-medium)' }} />
+              <h3 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>Total Reports</h3>
+            </div>
+            <div style={{ fontSize: 32, fontWeight: 700 }}>{channelStats.total}</div>
+            <p className="text-muted" style={{ margin: 0, fontSize: 13 }}>All channels combined</p>
+          </Card>
+        </div>
+      )}
 
       {/* Backend Status Banner */}
       {backendStatus === 'offline' && (
@@ -313,6 +410,55 @@ python -m uvicorn app.main:app --reload --port 8000
             <strong>How IVR works:</strong> Growers call a phone number and hear voice instructions.
             They press numbers on their keypad to navigate and submit reports. Works on any phone.
           </Alert>
+        </div>
+      )}
+
+      {/* Recent USSD/IVR Reports */}
+      {recentReports.length > 0 && (
+        <div style={{ marginTop: 48 }}>
+          <h2 style={{ marginBottom: 16 }}>Recent Basic Phone Reports</h2>
+          <Card>
+            <div style={{ overflowX: 'auto' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+                <thead>
+                  <tr style={{ borderBottom: '1px solid var(--color-border)', textAlign: 'left' }}>
+                    <th style={{ padding: '12px 8px', fontWeight: 600 }}>Channel</th>
+                    <th style={{ padding: '12px 8px', fontWeight: 600 }}>Problem</th>
+                    <th style={{ padding: '12px 8px', fontWeight: 600 }}>Severity</th>
+                    <th style={{ padding: '12px 8px', fontWeight: 600 }}>Area</th>
+                    <th style={{ padding: '12px 8px', fontWeight: 600 }}>Time</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentReports.map((report) => (
+                    <tr key={report.id} style={{ borderBottom: '1px solid var(--color-border)' }}>
+                      <td style={{ padding: '12px 8px' }}>
+                        <Badge variant={report.input_channel === 'USSD' ? 'info' : 'warning'}>
+                          {report.input_channel === 'USSD' ? <Smartphone size={14} /> : <Phone size={14} />}
+                          {report.input_channel}
+                        </Badge>
+                      </td>
+                      <td style={{ padding: '12px 8px' }}>
+                        {report.reported_problem?.replace(/_/g, ' ') || 'Unknown'}
+                      </td>
+                      <td style={{ padding: '12px 8px' }}>
+                        <Badge variant={
+                          report.reported_severity === 'high' ? 'error' :
+                          report.reported_severity === 'medium' ? 'warning' : 'default'
+                        }>
+                          {report.reported_severity || 'unknown'}
+                        </Badge>
+                      </td>
+                      <td style={{ padding: '12px 8px' }}>{report.area || 'Unknown'}</td>
+                      <td style={{ padding: '12px 8px', color: 'var(--color-text-muted)' }}>
+                        {new Date(report.created_at).toLocaleString()}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
         </div>
       )}
     </div>
