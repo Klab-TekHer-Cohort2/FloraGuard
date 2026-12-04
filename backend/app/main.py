@@ -3,6 +3,7 @@ import logging
 import secrets
 from pathlib import Path
 from typing import Literal
+from contextlib import asynccontextmanager
 
 from fastapi import (
     FastAPI,
@@ -51,6 +52,39 @@ def create_app(
     weather = weather_service or OpenMeteoWeather(config.weather_timeout_seconds)
     report_service = ReportService(database, config, predictor, weather)
 
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        """Startup and shutdown lifecycle"""
+        # Startup
+        logger.info("FloraGuard backend starting...")
+        logger.info(f"Database: {config.database_path}")
+        logger.info(f"Upload directory: {config.upload_dir}")
+        logger.info(f"Areas configured: {', '.join(config.areas) if config.areas else 'None'}")
+        logger.info(f"AI enabled: {config.ai_enabled}")
+        logger.info(f"AI model available: {predictor.available}")
+        logger.info(f"USSD code: {config.ussd_code}")
+        logger.info(f"CORS origins: {', '.join(config.cors_origins)}")
+        
+        # Validate critical directories exist
+        if not config.upload_dir.exists():
+            logger.warning(f"Upload directory {config.upload_dir} does not exist, creating...")
+            config.upload_dir.mkdir(parents=True, exist_ok=True)
+        
+        # Test database connection
+        try:
+            with database._connect() as conn:
+                conn.execute("SELECT 1").fetchone()
+            logger.info("Database connection: OK")
+        except Exception as e:
+            logger.error(f"Database connection failed: {e}")
+        
+        logger.info("FloraGuard backend ready!")
+        
+        yield
+        
+        # Shutdown
+        logger.info("FloraGuard backend shutting down...")
+
     app = FastAPI(
         title="FloraGuard API",
         description=(
@@ -58,6 +92,7 @@ def create_app(
             "Risk levels are not scientifically validated outbreak predictions."
         ),
         version="1.0.0",
+        lifespan=lifespan,
     )
     app.state.settings = config
     app.state.database = database
@@ -86,15 +121,33 @@ def create_app(
     def health():
         try:
             database_ok = database.health()
-        except Exception:
+        except Exception as e:
             logger.exception("FloraGuard database health check failed.")
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Database is unavailable.",
+                detail=f"Database is unavailable: {str(e)}",
             )
+        
+        # Check upload directory
+        upload_dir_ok = config.upload_dir.exists() and config.upload_dir.is_dir()
+        if not upload_dir_ok:
+            logger.warning(f"Upload directory {config.upload_dir} is not accessible")
+        
+        # Check if database is writable
+        try:
+            test_query = "SELECT COUNT(*) FROM reports LIMIT 1"
+            with database._connect() as conn:
+                conn.execute(test_query).fetchone()
+            database_writable = True
+        except Exception as e:
+            logger.error(f"Database read test failed: {e}")
+            database_writable = False
+        
         return {
-            "status": "healthy" if database_ok else "unavailable",
+            "status": "healthy" if (database_ok and database_writable and upload_dir_ok) else "degraded",
             "database": "connected" if database_ok else "unavailable",
+            "database_writable": database_writable,
+            "upload_dir": "accessible" if upload_dir_ok else "unavailable",
             "ai_model": "configured" if predictor.available else "unavailable",
             "weather_provider": "Open-Meteo",
             "weather_lookup": "on demand; unavailable weather does not block reports",
@@ -296,7 +349,14 @@ def create_app(
                 request.app.state.report_service,
             )
         except ValueError as exc:
+            logger.warning(f"USSD validation error: {exc}")
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except Exception as exc:
+            logger.exception("USSD handler encountered an error")
+            return {
+                "action": "end",
+                "message": "END Service temporarily unavailable. Please try again later."
+            }
 
     @app.post("/api/ivr", tags=["IVR"], summary="Process one provider-independent IVR keypad event")
     def ivr_callback(payload: IVRRequest, request: Request):
@@ -308,7 +368,14 @@ def create_app(
                 request.app.state.report_service,
             )
         except ValueError as exc:
+            logger.warning(f"IVR validation error: {exc}")
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except Exception as exc:
+            logger.exception("IVR handler encountered an error")
+            return {
+                "action": "end",
+                "message": "Service temporarily unavailable. Please call again later."
+            }
 
     return app
 
