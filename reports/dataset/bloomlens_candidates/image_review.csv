@@ -1,0 +1,13 @@
+path,class_name,status,format,width,height,bytes,sha256,source_type,source_name,source_url,license,original_class,mapped_class,label_support,image_scope,group_id,checksum,source_verified,review_status,duplicate_status,blur_score,review_flags
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_013.jpg,,unlabelled,JPEG,4032,3024,923001,d1e2690e96b637a792ca512ab6d282485c4ed3fe8c2ff16250304f19c2247481,,,,,,,,,,,,,,59.073,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_016.jpg,,unlabelled,JPEG,4032,3024,878320,ffaf49b00fb17ea2656b377aa5d0f79586c2827cf9621cbb4ef1174e6676f77d,,,,,,,,,,,,,,52.301,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_022.jpg,,unlabelled,JPEG,4032,3024,826751,b0b215dc06177457a5399bdcdf6c5db9f4c92ba395cb6fc1484c8d43bc7621cc,,,,,,,,,,,,,,52.455,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_060.jpg,,unlabelled,JPEG,4032,3024,1463003,394aa473f90dcbdcbaeeeeb8e137a0003f3a77a038ae09562476e6bd7ed0723a,,,,,,,,,,,,,,133.35,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_067.jpg,,unlabelled,JPEG,4032,3024,676531,d3a8c9b8add3fe6f5682febfd787e9212deb6368c9bc927c33def35fe8272a06,,,,,,,,,,,,,,42.748,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_076.jpg,,unlabelled,JPEG,4032,3024,1091769,c0fb3d3b6f701f2936b5be9011031e695f9535b0f62790b4c568ec4c1d4b7d5e,,,,,,,,,,,,,,78.066,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_084.jpg,,unlabelled,JPEG,4032,3024,748378,9a07e179a261edb634cd353ba71fb7541838f4341852513a8fe2dcc5d999c83b,,,,,,,,,,,,,,36.105,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_089.jpg,,unlabelled,JPEG,4032,3024,1482533,355cd556cf4d022666cd264856828864ba67decb7717f52b72a93a8dcf65d0b4,,,,,,,,,,,,,,110.451,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_093.jpg,,unlabelled,JPEG,4032,3024,816063,b8e86c4ea47db8d33ad4f73c4cac97905df1491b3648c0b47714a38724a21568,,,,,,,,,,,,,,36.91,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_097.jpg,,unlabelled,JPEG,4032,3024,685502,c5c292cbc84dcd2b8ea311f9ce2d18155a5df4381e73c631f1f7f38546bedb04,,,,,,,,,,,,,,40.572,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_107.jpg,,unlabelled,JPEG,4032,3024,828815,e493f1743414a2ab656c3853fad2515c7aac3235c708545476354f503dfc9dcf,,,,,,,,,,,,,,35.792,no_class_folder
+G:\codes\FloweraAI\data\rose\candidates\BloomLens\ROS_RSA_117.jpg,,unlabelled,JPEG,4032,3024,651174,602e9f7d5196f451b1561257c92ce765e4d4329c57a1e0dd2934a2fe9e1721fc,,,,,,,,,,,,,,32.613,no_class_folder

@@ -1,0 +1,849 @@
+path,class_name,group_id,duplicate_group_id,split
+source/black_spot/Black Spot_1.jpg,black_spot,,,train
+source/black_spot/Black Spot_1028.jpg,black_spot,,,validation
+source/black_spot/Black Spot_1058.jpg,black_spot,,,train
+source/black_spot/Black Spot_1088.jpg,black_spot,,,train
+source/black_spot/Black Spot_1118.jpg,black_spot,,,train
+source/black_spot/Black Spot_1148.jpg,black_spot,,,test
+source/black_spot/Black Spot_1178.jpg,black_spot,,,train
+source/black_spot/Black Spot_1208.jpg,black_spot,,,train
+source/black_spot/Black Spot_1238.jpg,black_spot,,,test
+source/black_spot/Black Spot_124.jpg,black_spot,,,test
+source/black_spot/Black Spot_1268.jpg,black_spot,,,test
+source/black_spot/Black Spot_1298.JPG,black_spot,,,train
+source/black_spot/Black Spot_1328.jpg,black_spot,,,validation
+source/black_spot/Black Spot_1388.JPG,black_spot,,,test
+source/black_spot/Black Spot_1418.jpg,black_spot,,,validation
+source/black_spot/Black Spot_1448.JPG,black_spot,,,train
+source/black_spot/Black Spot_1478.JPG,black_spot,,,test
+source/black_spot/Black Spot_1508.JPG,black_spot,,,test
+source/black_spot/Black Spot_1538.JPG,black_spot,,,validation
+source/black_spot/Black Spot_156.jpg,black_spot,,,train
+source/black_spot/Black Spot_1568.JPG,black_spot,,,validation
+source/black_spot/Black Spot_1598.JPG,black_spot,,,train
+source/black_spot/Black Spot_1688.JPG,black_spot,,,validation
+source/black_spot/Black Spot_1718.jpg,black_spot,,,validation
+source/black_spot/Black Spot_1748.jpg,black_spot,,,test
+source/black_spot/Black Spot_1778.JPG,black_spot,,,train
+source/black_spot/Black Spot_1808.jpg,black_spot,,,validation
+source/black_spot/Black Spot_1838.JPG,black_spot,,,train
+source/black_spot/Black Spot_186.jpg,black_spot,,,test
+source/black_spot/Black Spot_1868.jpg,black_spot,,,test
+source/black_spot/Black Spot_1898.JPG,black_spot,,,train
+source/black_spot/Black Spot_1928.jpg,black_spot,,,test
+source/black_spot/Black Spot_1958.JPG,black_spot,,,train
+source/black_spot/Black Spot_1988.JPG,black_spot,,,test
+source/black_spot/Black Spot_2018.JPG,black_spot,,,validation
+source/black_spot/Black Spot_2048.JPG,black_spot,,,validation
+source/black_spot/Black Spot_2078.JPG,black_spot,,,test
+source/black_spot/Black Spot_2108.jpg,black_spot,,,train
+source/black_spot/Black Spot_2138.jpg,black_spot,,,validation
+source/black_spot/Black Spot_216.jpg,black_spot,,,test
+source/black_spot/Black Spot_2168.jpg,black_spot,,,train
+source/black_spot/Black Spot_2198.jpg,black_spot,,,test
+source/black_spot/Black Spot_2228.jpg,black_spot,,,test
+source/black_spot/Black Spot_2258.jpg,black_spot,,,validation
+source/black_spot/Black Spot_2288.jpg,black_spot,,dup-7abc8dcdb84069e6,train
+source/black_spot/Black Spot_2318.jpg,black_spot,,,test
+source/black_spot/Black Spot_2348.jpg,black_spot,,,train
+source/black_spot/Black Spot_2378.jpg,black_spot,,,validation
+source/black_spot/Black Spot_2408.jpg,black_spot,,,train
+source/black_spot/Black Spot_2438.jpg,black_spot,,,test
+source/black_spot/Black Spot_246.jpg,black_spot,,,test
+source/black_spot/Black Spot_2468.jpg,black_spot,,,train
+source/black_spot/Black Spot_2498.jpg,black_spot,,,validation
+source/black_spot/Black Spot_2528.jpg,black_spot,,,validation
+source/black_spot/Black Spot_2558.jpg,black_spot,,,validation
+source/black_spot/Black Spot_2588.jpg,black_spot,,,train
+source/black_spot/Black Spot_2618.jpg,black_spot,,,test
+source/black_spot/Black Spot_2648.jpg,black_spot,,,train
+source/black_spot/Black Spot_2678.jpg,black_spot,,,train
+source/black_spot/Black Spot_2708.jpg,black_spot,,,train
+source/black_spot/Black Spot_2738.jpg,black_spot,,,train
+source/black_spot/Black Spot_2768.jpg,black_spot,,,test
+source/black_spot/Black Spot_2798.jpg,black_spot,,,train
+source/black_spot/Black Spot_2828.jpg,black_spot,,,validation
+source/black_spot/Black Spot_2858.jpg,black_spot,,,test
+source/black_spot/Black Spot_2888.jpg,black_spot,,,train
+source/black_spot/Black Spot_2918.jpg,black_spot,,,validation
+source/black_spot/Black Spot_2948.jpg,black_spot,,,train
+source/black_spot/Black Spot_2978.jpg,black_spot,,,validation
+source/black_spot/Black Spot_306.jpg,black_spot,,,train
+source/black_spot/Black Spot_31.jpg,black_spot,,,train
+source/black_spot/Black Spot_336.jpg,black_spot,,,train
+source/black_spot/Black Spot_366.jpg,black_spot,,,train
+source/black_spot/Black Spot_396.jpg,black_spot,,,train
+source/black_spot/Black Spot_426.jpg,black_spot,,,test
+source/black_spot/Black Spot_456.jpg,black_spot,,,validation
+source/black_spot/Black Spot_488.jpg,black_spot,,,validation
+source/black_spot/Black Spot_518.jpg,black_spot,,,train
+source/black_spot/Black Spot_548.jpg,black_spot,,,test
+source/black_spot/Black Spot_578.jpg,black_spot,,,validation
+source/black_spot/Black Spot_608.jpg,black_spot,,,train
+source/black_spot/Black Spot_61.jpg,black_spot,,,train
+source/black_spot/Black Spot_638.jpg,black_spot,,,train
+source/black_spot/Black Spot_668.jpg,black_spot,,,train
+source/black_spot/Black Spot_698.jpg,black_spot,,,test
+source/black_spot/Black Spot_728.jpg,black_spot,,,test
+source/black_spot/Black Spot_758.jpg,black_spot,,,validation
+source/black_spot/Black Spot_788.jpg,black_spot,,,train
+source/black_spot/Black Spot_818.jpg,black_spot,,,test
+source/black_spot/Black Spot_848.jpg,black_spot,,,train
+source/black_spot/Black Spot_878.jpg,black_spot,,,validation
+source/black_spot/Black Spot_908.jpg,black_spot,,,validation
+source/black_spot/Black Spot_92.jpg,black_spot,,,test
+source/black_spot/Black Spot_938.jpg,black_spot,,,train
+source/black_spot/Black Spot_968.jpg,black_spot,,,train
+source/black_spot/Black Spot_998.jpg,black_spot,,,train
+source/downy_mildew/Downy_Mildew_1.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_100.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_1003.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_1014.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_1025.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_1036.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_1047.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_1058.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_1069.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_1080.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_1091.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_111.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_12.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_122.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_133.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_144.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_155.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_166.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_177.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_188.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_199.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_210.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_221.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_23.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_232.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_243.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_254.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_265.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_276.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_287.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_298.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_309.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_320.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_331.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_34.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_342.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_353.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_364.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_375.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_386.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_397.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_408.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_419.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_430.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_441.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_45.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_452.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_463.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_474.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_485.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_496.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_507.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_518.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_529.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_540.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_552.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_56.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_563.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_574.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_585.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_596.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_607.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_618.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_629.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_640.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_651.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_662.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_67.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_673.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_684.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_695.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_706.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_717.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_728.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_739.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_750.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_761.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_772.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_78.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_783.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_794.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_805.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_816.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_827.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_838.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_849.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_860.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_871.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_882.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_89.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_893.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_904.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_915.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_926.jpg,downy_mildew,,,validation
+source/downy_mildew/Downy_Mildew_937.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_948.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_959.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_970.jpg,downy_mildew,,,test
+source/downy_mildew/Downy_Mildew_981.jpg,downy_mildew,,,train
+source/downy_mildew/Downy_Mildew_992.jpg,downy_mildew,,,validation
+source/healthy/Fresh Leaf_1.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1000.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1038.JPG,healthy,,,test
+source/healthy/Fresh Leaf_1077.JPG,healthy,,,test
+source/healthy/Fresh Leaf_1115.jpg,healthy,,,test
+source/healthy/Fresh Leaf_1154.JPG,healthy,,,test
+source/healthy/Fresh Leaf_116.jpg,healthy,,,test
+source/healthy/Fresh Leaf_1192.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1231.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1269.JPG,healthy,,,train
+source/healthy/Fresh Leaf_1307.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1346.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1384.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1423.JPG,healthy,,,train
+source/healthy/Fresh Leaf_1461.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1500.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1539.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_154.jpg,healthy,,,test
+source/healthy/Fresh Leaf_1578.JPG,healthy,,,train
+source/healthy/Fresh Leaf_1616.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_1654.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1693.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1731.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1770.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1808.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1847.jpg,healthy,,,test
+source/healthy/Fresh Leaf_1885.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1924.jpg,healthy,,,train
+source/healthy/Fresh Leaf_193.jpg,healthy,,,train
+source/healthy/Fresh Leaf_1962.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2000.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_2039.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2077.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2116.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2154.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2193.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2231.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2269.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2308.jpg,healthy,,,train
+source/healthy/Fresh Leaf_231.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2346.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2385.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_2423.JPG,healthy,,,train
+source/healthy/Fresh Leaf_2462.JPG,healthy,,,test
+source/healthy/Fresh Leaf_2500.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2539.JPG,healthy,,,test
+source/healthy/Fresh Leaf_2577.JPG,healthy,,,train
+source/healthy/Fresh Leaf_2615.JPG,healthy,,,train
+source/healthy/Fresh Leaf_2654.JPG,healthy,,,train
+source/healthy/Fresh Leaf_2692.JPG,healthy,,,train
+source/healthy/Fresh Leaf_270.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2731.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2769.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2808.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2846.jpg,healthy,,,train
+source/healthy/Fresh Leaf_2885.jpg,healthy,,,test
+source/healthy/Fresh Leaf_2923.JPG,healthy,,,train
+source/healthy/Fresh Leaf_2961.JPG,healthy,,,train
+source/healthy/Fresh Leaf_3000.JPG,healthy,,,train
+source/healthy/Fresh Leaf_3038.JPG,healthy,,,train
+source/healthy/Fresh Leaf_3077.JPG,healthy,,,test
+source/healthy/Fresh Leaf_308.jpg,healthy,,,train
+source/healthy/Fresh Leaf_3115.JPG,healthy,,dup-7abc8dcdb84069e6,train
+source/healthy/Fresh Leaf_3154.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_3192.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_3230.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_3269.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_3307.jpg,healthy,,,test
+source/healthy/Fresh Leaf_3346.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_3384.jpg,healthy,,,test
+source/healthy/Fresh Leaf_3423.jpg,healthy,,,test
+source/healthy/Fresh Leaf_346.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_3461.jpg,healthy,,,train
+source/healthy/Fresh Leaf_3500.jpg,healthy,,,test
+source/healthy/Fresh Leaf_3538.jpg,healthy,,,train
+source/healthy/Fresh Leaf_3576.jpg,healthy,,,train
+source/healthy/Fresh Leaf_3615.jpg,healthy,,,train
+source/healthy/Fresh Leaf_3653.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_3692.jpg,healthy,,,train
+source/healthy/Fresh Leaf_3730.jpg,healthy,,,train
+source/healthy/Fresh Leaf_3769.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_3807.jpg,healthy,,,train
+source/healthy/Fresh Leaf_385.jpg,healthy,,,test
+source/healthy/Fresh Leaf_39.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_423.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_462.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_500.jpg,healthy,,,train
+source/healthy/Fresh Leaf_539.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_577.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_616.jpg,healthy,,,train
+source/healthy/Fresh Leaf_654.jpg,healthy,,,train
+source/healthy/Fresh Leaf_692.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_731.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_769.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_77.jpg,healthy,,,test
+source/healthy/Fresh Leaf_808.jpg,healthy,,,test
+source/healthy/Fresh Leaf_846.jpg,healthy,,,validation
+source/healthy/Fresh Leaf_885.JPG,healthy,,,train
+source/healthy/Fresh Leaf_923.JPG,healthy,,,validation
+source/healthy/Fresh Leaf_962.JPG,healthy,,,test
+source/powdery_mildew/POWDERY_MILDEW_104.jpg,powdery_mildew,,,validation
+source/powdery_mildew/POWDERY_MILDEW_11.jpg,powdery_mildew,,,train
+source/powdery_mildew/POWDERY_MILDEW_14.jpg,powdery_mildew,,,validation
+source/powdery_mildew/POWDERY_MILDEW_141.jpg,powdery_mildew,,,validation
+source/powdery_mildew/POWDERY_MILDEW_144.jpg,powdery_mildew,,,test
+source/powdery_mildew/POWDERY_MILDEW_24.jpg,powdery_mildew,,,train
+source/powdery_mildew/POWDERY_MILDEW_41.jpg,powdery_mildew,,,test
+source/powdery_mildew/POWDERY_MILDEW_44.jpg,powdery_mildew,,,test
+source/powdery_mildew/POWDERY_MILDEW_77.jpg,powdery_mildew,,,train
+source/powdery_mildew/POWDERY_MILDEW_84.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_101.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_107.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_134.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_161.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_181.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_191.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_201.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_211.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_231.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_241.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_251.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_261.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_271.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_291.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_301.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_311.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_331.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_351.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_361.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_381.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_391.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_401.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_411.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_431.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_441.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_461.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_481.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_501.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_502.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_511.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_531.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_541.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_551.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_571.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_581.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_591.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_611.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_621.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_631.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_641.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_651.jpg,powdery_mildew,,,test
+source/powdery_mildew/r_681.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_691.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_7.jpg,powdery_mildew,,,train
+source/powdery_mildew/r_71.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_74.jpg,powdery_mildew,,,validation
+source/powdery_mildew/r_81.jpg,powdery_mildew,,,validation
+source/powdery_mildew/rr_114.jpg,powdery_mildew,,,train
+source/powdery_mildew/rr_117.jpg,powdery_mildew,,,validation
+source/powdery_mildew/rr_131.jpg,powdery_mildew,,,test
+source/powdery_mildew/rr_137.jpg,powdery_mildew,,,validation
+source/powdery_mildew/rr_17.jpg,powdery_mildew,,,test
+source/powdery_mildew/rr_31.jpg,powdery_mildew,,,test
+source/powdery_mildew/rr_54.jpg,powdery_mildew,,,test
+source/powdery_mildew/rr_64.jpg,powdery_mildew,,,validation
+source/powdery_mildew/rr_67.jpg,powdery_mildew,,,validation
+source/powdery_mildew/rr_91.jpg,powdery_mildew,,,validation
+source/powdery_mildew/rr_97.jpg,powdery_mildew,,,train
+source/spider_mite/inat_103981290_0.jpg,spider_mite,,,train
+source/spider_mite/inat_103981290_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_103981290_2.jpg,spider_mite,,,validation
+source/spider_mite/inat_104892970_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_104892970_1.jpg,spider_mite,,,train
+source/spider_mite/inat_104892970_2.jpg,spider_mite,,,test
+source/spider_mite/inat_10819353_0.jpg,spider_mite,,,test
+source/spider_mite/inat_10819353_1.jpg,spider_mite,,,train
+source/spider_mite/inat_109347956_0.jpg,spider_mite,,,train
+source/spider_mite/inat_109347956_1.jpg,spider_mite,,,test
+source/spider_mite/inat_109347956_2.jpg,spider_mite,,,train
+source/spider_mite/inat_10973011_0.jpg,spider_mite,,,test
+source/spider_mite/inat_10973011_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_11407938_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_122285320_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_12388070_0.jpg,spider_mite,,,test
+source/spider_mite/inat_12388070_1.jpg,spider_mite,,,train
+source/spider_mite/inat_12388070_2.jpg,spider_mite,,,validation
+source/spider_mite/inat_128636099_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_128636099_1.jpg,spider_mite,,,train
+source/spider_mite/inat_144226679_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_14469017_0.jpg,spider_mite,,,train
+source/spider_mite/inat_14469017_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_14469017_2.jpg,spider_mite,,,validation
+source/spider_mite/inat_14776537_0.jpg,spider_mite,,,train
+source/spider_mite/inat_14776537_1.jpg,spider_mite,,,train
+source/spider_mite/inat_16562964_0.jpg,spider_mite,,,train
+source/spider_mite/inat_166816223_0.jpg,spider_mite,,,train
+source/spider_mite/inat_16907797_0.jpg,spider_mite,,,test
+source/spider_mite/inat_17060253_0.jpg,spider_mite,,,test
+source/spider_mite/inat_17060253_1.jpg,spider_mite,,,test
+source/spider_mite/inat_18849461_0.jpg,spider_mite,,,train
+source/spider_mite/inat_19018736_0.jpg,spider_mite,,,test
+source/spider_mite/inat_19018736_1.jpg,spider_mite,,,test
+source/spider_mite/inat_19068005_0.jpg,spider_mite,,,test
+source/spider_mite/inat_19068005_1.jpg,spider_mite,,,test
+source/spider_mite/inat_19068005_2.jpg,spider_mite,,,train
+source/spider_mite/inat_19161789_0.jpg,spider_mite,,,test
+source/spider_mite/inat_19161789_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_19161789_2.jpg,spider_mite,,,test
+source/spider_mite/inat_200329285_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_200329285_1.jpg,spider_mite,,,test
+source/spider_mite/inat_21748040_0.jpg,spider_mite,,,train
+source/spider_mite/inat_21748040_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_224016121_0.jpg,spider_mite,,,test
+source/spider_mite/inat_224016121_1.jpg,spider_mite,,,train
+source/spider_mite/inat_2353655_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_244604963_0.jpg,spider_mite,,,train
+source/spider_mite/inat_270923848_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_270923848_1.jpg,spider_mite,,,train
+source/spider_mite/inat_27882270_0.jpg,spider_mite,,,train
+source/spider_mite/inat_27882270_1.jpg,spider_mite,,,test
+source/spider_mite/inat_27882270_2.jpg,spider_mite,,,test
+source/spider_mite/inat_279799139_0.jpg,spider_mite,,,train
+source/spider_mite/inat_279799139_1.jpg,spider_mite,,,test
+source/spider_mite/inat_28874050_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_293403519_0.jpg,spider_mite,,,test
+source/spider_mite/inat_29950455_0.jpg,spider_mite,,,train
+source/spider_mite/inat_31013953_0.jpg,spider_mite,,,test
+source/spider_mite/inat_31013953_1.jpg,spider_mite,,,test
+source/spider_mite/inat_314253397_0.jpg,spider_mite,,,test
+source/spider_mite/inat_314253397_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_3432104_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_3432104_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_348512829_0.jpg,spider_mite,,,test
+source/spider_mite/inat_348512829_1.jpg,spider_mite,,,test
+source/spider_mite/inat_349341699_0.jpg,spider_mite,,,train
+source/spider_mite/inat_37671396_0.jpg,spider_mite,,,test
+source/spider_mite/inat_37671396_1.jpg,spider_mite,,,test
+source/spider_mite/inat_37671396_2.jpg,spider_mite,,,train
+source/spider_mite/inat_37780453_0.jpg,spider_mite,,,train
+source/spider_mite/inat_38062973_0.jpg,spider_mite,,,test
+source/spider_mite/inat_38346133_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_38725726_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_38725726_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_39479141_0.jpg,spider_mite,,,train
+source/spider_mite/inat_396206693_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_39866816_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_39866816_1.jpg,spider_mite,,,train
+source/spider_mite/inat_39866816_2.jpg,spider_mite,,,validation
+source/spider_mite/inat_40637972_0.jpg,spider_mite,,,test
+source/spider_mite/inat_40637972_1.jpg,spider_mite,,,test
+source/spider_mite/inat_40637972_2.jpg,spider_mite,,,train
+source/spider_mite/inat_45439922_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_45439922_1.jpg,spider_mite,,,test
+source/spider_mite/inat_45439922_2.jpg,spider_mite,,,train
+source/spider_mite/inat_4735295_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_4735295_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_4735295_2.jpg,spider_mite,,,validation
+source/spider_mite/inat_47695536_0.jpg,spider_mite,,,test
+source/spider_mite/inat_47695536_1.jpg,spider_mite,,,train
+source/spider_mite/inat_47695536_2.jpg,spider_mite,,,test
+source/spider_mite/inat_49810062_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_49810062_1.jpg,spider_mite,,,test
+source/spider_mite/inat_49810062_2.jpg,spider_mite,,,validation
+source/spider_mite/inat_53627967_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_54378630_0.jpg,spider_mite,,,train
+source/spider_mite/inat_54378630_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_54378630_2.jpg,spider_mite,,,test
+source/spider_mite/inat_54571521_0.jpg,spider_mite,,,train
+source/spider_mite/inat_54571521_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_5877_0.jpg,spider_mite,,,train
+source/spider_mite/inat_5877_1.jpg,spider_mite,,,train
+source/spider_mite/inat_5877_2.jpg,spider_mite,,,test
+source/spider_mite/inat_64014739_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_65265647_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_65265647_1.jpg,spider_mite,,,train
+source/spider_mite/inat_6677395_0.jpg,spider_mite,,,train
+source/spider_mite/inat_6677395_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_6677395_2.jpg,spider_mite,,,validation
+source/spider_mite/inat_66927478_0.jpg,spider_mite,,,train
+source/spider_mite/inat_66927478_1.jpg,spider_mite,,,test
+source/spider_mite/inat_68666715_0.jpg,spider_mite,,,train
+source/spider_mite/inat_68666715_1.jpg,spider_mite,,,test
+source/spider_mite/inat_69749515_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_71343078_0.jpg,spider_mite,,,train
+source/spider_mite/inat_71343078_1.jpg,spider_mite,,,train
+source/spider_mite/inat_75382504_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_75382504_1.jpg,spider_mite,,,test
+source/spider_mite/inat_80803516_0.jpg,spider_mite,,,test
+source/spider_mite/inat_80803516_1.jpg,spider_mite,,,validation
+source/spider_mite/inat_80803516_2.jpg,spider_mite,,,train
+source/spider_mite/inat_80993075_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_80993075_1.jpg,spider_mite,,,train
+source/spider_mite/inat_8357838_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_8357838_1.jpg,spider_mite,,,train
+source/spider_mite/inat_84505478_0.jpg,spider_mite,,,test
+source/spider_mite/inat_97440_0.jpg,spider_mite,,,validation
+source/spider_mite/inat_97440_1.jpg,spider_mite,,,test
+source/thrips/inat_122223621_0.jpg,thrips,,,train
+source/thrips/inat_122223621_1.jpg,thrips,,,validation
+source/thrips/inat_146311819_0.jpg,thrips,,,validation
+source/thrips/inat_146311819_1.jpg,thrips,,,validation
+source/thrips/inat_163352613_0.jpg,thrips,,,validation
+source/thrips/inat_163721454_0.jpg,thrips,,,train
+source/thrips/inat_166661940_0.jpg,thrips,,,train
+source/thrips/inat_166661940_1.jpg,thrips,,,test
+source/thrips/inat_167575848_0.jpg,thrips,,,train
+source/thrips/inat_168528603_0.jpg,thrips,,,validation
+source/thrips/inat_168709320_0.jpg,thrips,,,validation
+source/thrips/inat_168753007_0.jpg,thrips,,,validation
+source/thrips/inat_169700625_0.jpg,thrips,,,test
+source/thrips/inat_169806307_0.jpg,thrips,,,train
+source/thrips/inat_169852918_0.jpg,thrips,,,test
+source/thrips/inat_170277031_0.jpg,thrips,,,train
+source/thrips/inat_171309857_0.jpg,thrips,,,validation
+source/thrips/inat_171309857_1.jpg,thrips,,,test
+source/thrips/inat_171354326_0.jpg,thrips,,,test
+source/thrips/inat_174877132_0.jpg,thrips,,,train
+source/thrips/inat_175615290_0.jpg,thrips,,,train
+source/thrips/inat_176320920_0.jpg,thrips,,,test
+source/thrips/inat_177237125_0.jpg,thrips,,,train
+source/thrips/inat_177467180_0.jpg,thrips,,,test
+source/thrips/inat_177467180_1.jpg,thrips,,,validation
+source/thrips/inat_178063739_0.jpg,thrips,,,train
+source/thrips/inat_178422290_0.jpg,thrips,,,test
+source/thrips/inat_181131286_0.jpg,thrips,,,train
+source/thrips/inat_181131286_1.jpg,thrips,,,train
+source/thrips/inat_183847860_0.jpg,thrips,,,train
+source/thrips/inat_183847860_1.jpg,thrips,,,test
+source/thrips/inat_183954614_0.jpg,thrips,,,test
+source/thrips/inat_183954614_1.jpg,thrips,,,validation
+source/thrips/inat_185875730_0.jpg,thrips,,,validation
+source/thrips/inat_185875730_1.jpg,thrips,,,train
+source/thrips/inat_18977306_0.jpg,thrips,,,test
+source/thrips/inat_189918303_0.jpg,thrips,,,test
+source/thrips/inat_189918303_1.jpg,thrips,,,train
+source/thrips/inat_190228985_0.jpg,thrips,,,validation
+source/thrips/inat_190228985_1.jpg,thrips,,,test
+source/thrips/inat_190622660_0.jpg,thrips,,,train
+source/thrips/inat_191265239_0.jpg,thrips,,,test
+source/thrips/inat_191265239_1.jpg,thrips,,,test
+source/thrips/inat_220095312_0.jpg,thrips,,,test
+source/thrips/inat_220095312_1.jpg,thrips,,,train
+source/thrips/inat_223556799_0.jpg,thrips,,,train
+source/thrips/inat_227529420_0.jpg,thrips,,,validation
+source/thrips/inat_25537735_0.jpg,thrips,,,validation
+source/thrips/inat_25537735_1.jpg,thrips,,,train
+source/thrips/inat_25645260_0.jpg,thrips,,,train
+source/thrips/inat_25645260_1.jpg,thrips,,,validation
+source/thrips/inat_281267472_0.jpg,thrips,,,train
+source/thrips/inat_281921567_0.jpg,thrips,,,test
+source/thrips/inat_281921567_1.jpg,thrips,,,train
+source/thrips/inat_282189356_0.jpg,thrips,,,train
+source/thrips/inat_282189356_1.jpg,thrips,,,test
+source/thrips/inat_282223755_0.jpg,thrips,,,train
+source/thrips/inat_282423525_0.jpg,thrips,,,train
+source/thrips/inat_282423525_1.jpg,thrips,,,validation
+source/thrips/inat_28247858_0.jpg,thrips,,,train
+source/thrips/inat_28247858_1.jpg,thrips,,,train
+source/thrips/inat_282687264_0.jpg,thrips,,,train
+source/thrips/inat_283648928_0.jpg,thrips,,,validation
+source/thrips/inat_285971654_0.jpg,thrips,,,validation
+source/thrips/inat_285971654_1.jpg,thrips,,,validation
+source/thrips/inat_286264226_0.jpg,thrips,,,test
+source/thrips/inat_286264226_1.jpg,thrips,,,train
+source/thrips/inat_286401457_0.jpg,thrips,,,validation
+source/thrips/inat_286628966_0.jpg,thrips,,,validation
+source/thrips/inat_286628966_1.jpg,thrips,,,test
+source/thrips/inat_286751660_0.jpg,thrips,,,train
+source/thrips/inat_286865503_0.jpg,thrips,,,train
+source/thrips/inat_287113058_0.jpg,thrips,,,train
+source/thrips/inat_287218695_0.jpg,thrips,,,train
+source/thrips/inat_287218695_1.jpg,thrips,,,train
+source/thrips/inat_287389256_0.jpg,thrips,,,train
+source/thrips/inat_287531739_0.jpg,thrips,,,test
+source/thrips/inat_287644022_0.jpg,thrips,,,test
+source/thrips/inat_287797991_0.jpg,thrips,,,train
+source/thrips/inat_287926451_0.jpg,thrips,,,test
+source/thrips/inat_287926451_1.jpg,thrips,,,test
+source/thrips/inat_288168365_0.jpg,thrips,,,test
+source/thrips/inat_288254724_0.jpg,thrips,,,train
+source/thrips/inat_288445750_0.jpg,thrips,,,test
+source/thrips/inat_288766774_0.jpg,thrips,,,test
+source/thrips/inat_288766774_1.jpg,thrips,,,train
+source/thrips/inat_288879485_0.jpg,thrips,,,validation
+source/thrips/inat_289015294_0.jpg,thrips,,,test
+source/thrips/inat_289062314_0.jpg,thrips,,,train
+source/thrips/inat_289115625_0.jpg,thrips,,,validation
+source/thrips/inat_289264390_0.jpg,thrips,,,test
+source/thrips/inat_289313768_0.jpg,thrips,,,train
+source/thrips/inat_289465915_0.jpg,thrips,,,train
+source/thrips/inat_289752270_0.jpg,thrips,,,validation
+source/thrips/inat_289796477_0.jpg,thrips,,,validation
+source/thrips/inat_289919893_0.jpg,thrips,,,test
+source/thrips/inat_289940703_0.jpg,thrips,,,train
+source/thrips/inat_298517342_0.jpg,thrips,,,test
+source/thrips/inat_298517342_1.jpg,thrips,,,train
+source/thrips/inat_300460649_0.jpg,thrips,,,train
+source/thrips/inat_300460649_1.jpg,thrips,,,test
+source/thrips/inat_303972474_0.jpg,thrips,,,train
+source/thrips/inat_304330564_0.jpg,thrips,,,train
+source/thrips/inat_313961795_0.jpg,thrips,,,validation
+source/thrips/inat_316256434_0.jpg,thrips,,,test
+source/thrips/inat_326353888_0.jpg,thrips,,,train
+source/thrips/inat_326540183_0.jpg,thrips,,,train
+source/thrips/inat_326793312_0.jpg,thrips,,,train
+source/thrips/inat_329321993_0.jpg,thrips,,,validation
+source/thrips/inat_329321993_1.jpg,thrips,,,validation
+source/thrips/inat_3379544_0.jpg,thrips,,,train
+source/thrips/inat_3379544_1.jpg,thrips,,,train
+source/thrips/inat_3466577_0.jpg,thrips,,,train
+source/thrips/inat_3466577_1.jpg,thrips,,,validation
+source/thrips/inat_356065959_0.jpg,thrips,,,test
+source/thrips/inat_356065959_1.jpg,thrips,,,test
+source/thrips/inat_356075973_0.jpg,thrips,,,test
+source/thrips/inat_356075973_1.jpg,thrips,,,test
+source/thrips/inat_356981127_0.jpg,thrips,,,train
+source/thrips/inat_369984005_0.jpg,thrips,,,train
+source/thrips/inat_370899550_0.jpg,thrips,,,train
+source/thrips/inat_372439447_0.jpg,thrips,,,train
+source/thrips/inat_372625656_0.jpg,thrips,,,test
+source/thrips/inat_372628839_0.jpg,thrips,,,test
+source/thrips/inat_372630312_0.jpg,thrips,,,train
+source/thrips/inat_376127340_0.jpg,thrips,,,validation
+source/thrips/inat_376127340_1.jpg,thrips,,,train
+source/thrips/inat_380523605_0.jpg,thrips,,,train
+source/thrips/inat_382228253_0.jpg,thrips,,,validation
+source/thrips/inat_382228253_1.jpg,thrips,,,train
+source/thrips/inat_382744014_0.jpg,thrips,,,validation
+source/thrips/inat_385431169_0.jpg,thrips,,,train
+source/thrips/inat_388418166_0.jpg,thrips,,,validation
+source/thrips/inat_391831636_0.jpg,thrips,,,test
+source/thrips/inat_391831636_1.jpg,thrips,,,validation
+source/thrips/inat_404840892_0.jpg,thrips,,,validation
+source/thrips/inat_412919591_0.jpg,thrips,,,validation
+source/thrips/inat_413562620_0.jpg,thrips,,,test
+source/thrips/inat_413562620_1.jpg,thrips,,,test
+source/thrips/inat_61641638_0.jpg,thrips,,,validation
+source/thrips/inat_61641638_1.jpg,thrips,,,validation
+source/thrips/inat_6407358_0.jpg,thrips,,,train
+source/thrips/inat_78686039_0.jpg,thrips,,,validation
+source/thrips/inat_78686039_1.jpg,thrips,,,train
+source/thrips/inat_82465432_0.jpg,thrips,,,test
+source/thrips/inat_82852263_0.jpg,thrips,,,validation
+source/thrips/inat_83624535_0.jpg,thrips,,,train
+source/thrips/inat_91547691_0.jpg,thrips,,,validation
+source/thrips/inat_94934037_0.jpg,thrips,,,train
+source/thrips/inat_94934037_1.jpg,thrips,,,test
+source/grey_mould/inat_10000649_0.jpg,grey_mould,,,train
+source/grey_mould/inat_10004679_0.jpg,grey_mould,,,train
+source/grey_mould/inat_10004681_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_101116421_0.jpg,grey_mould,,,train
+source/grey_mould/inat_101116421_1.jpg,grey_mould,,,train
+source/grey_mould/inat_101159164_0.jpg,grey_mould,,,test
+source/grey_mould/inat_10194185_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_10604783_0.jpg,grey_mould,,,test
+source/grey_mould/inat_106807028_0.jpg,grey_mould,,,train
+source/grey_mould/inat_106807028_1.jpg,grey_mould,,,train
+source/grey_mould/inat_11573114_0.jpg,grey_mould,,,test
+source/grey_mould/inat_115739651_0.jpg,grey_mould,,,test
+source/grey_mould/inat_118868258_0.jpg,grey_mould,,,train
+source/grey_mould/inat_118868258_1.jpg,grey_mould,,,train
+source/grey_mould/inat_120246867_0.jpg,grey_mould,,,train
+source/grey_mould/inat_125456427_0.jpg,grey_mould,,,test
+source/grey_mould/inat_12656372_0.jpg,grey_mould,,,train
+source/grey_mould/inat_147081889_0.jpg,grey_mould,,,train
+source/grey_mould/inat_147081889_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_147083194_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_14923633_0.jpg,grey_mould,,,train
+source/grey_mould/inat_14923633_1.jpg,grey_mould,,,train
+source/grey_mould/inat_15102366_0.jpg,grey_mould,,,train
+source/grey_mould/inat_1581647_0.jpg,grey_mould,,,train
+source/grey_mould/inat_1581647_1.jpg,grey_mould,,,test
+source/grey_mould/inat_158479801_0.jpg,grey_mould,,,test
+source/grey_mould/inat_158479801_1.jpg,grey_mould,,,test
+source/grey_mould/inat_16025537_0.jpg,grey_mould,,,test
+source/grey_mould/inat_16025537_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_18926285_0.jpg,grey_mould,,,train
+source/grey_mould/inat_18929595_0.jpg,grey_mould,,,test
+source/grey_mould/inat_190827277_0.jpg,grey_mould,,,train
+source/grey_mould/inat_195800721_0.jpg,grey_mould,,,test
+source/grey_mould/inat_195800721_1.jpg,grey_mould,,,test
+source/grey_mould/inat_197564266_0.jpg,grey_mould,,,test
+source/grey_mould/inat_199011930_0.jpg,grey_mould,,,train
+source/grey_mould/inat_199022782_0.jpg,grey_mould,,,test
+source/grey_mould/inat_199022782_1.jpg,grey_mould,,,train
+source/grey_mould/inat_199028146_0.jpg,grey_mould,,,test
+source/grey_mould/inat_200789417_0.jpg,grey_mould,,,test
+source/grey_mould/inat_206019293_0.jpg,grey_mould,,,train
+source/grey_mould/inat_206019293_1.jpg,grey_mould,,,test
+source/grey_mould/inat_207708838_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_207708838_1.jpg,grey_mould,,,test
+source/grey_mould/inat_217811277_0.jpg,grey_mould,,,train
+source/grey_mould/inat_219442282_0.jpg,grey_mould,,,test
+source/grey_mould/inat_232065694_0.jpg,grey_mould,,,test
+source/grey_mould/inat_232065694_1.jpg,grey_mould,,,test
+source/grey_mould/inat_232948675_0.jpg,grey_mould,,,test
+source/grey_mould/inat_232948675_1.jpg,grey_mould,,,test
+source/grey_mould/inat_251608372_1.jpg,grey_mould,,,train
+source/grey_mould/inat_257311539_0.jpg,grey_mould,,,train
+source/grey_mould/inat_263553776_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_263582655_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_263582655_1.jpg,grey_mould,,,train
+source/grey_mould/inat_265334276_0.jpg,grey_mould,,,train
+source/grey_mould/inat_265334276_1.jpg,grey_mould,,,train
+source/grey_mould/inat_28406069_0.jpg,grey_mould,,,train
+source/grey_mould/inat_28470046_0.jpg,grey_mould,,,test
+source/grey_mould/inat_286671977_0.jpg,grey_mould,,,train
+source/grey_mould/inat_288036857_0.jpg,grey_mould,,,train
+source/grey_mould/inat_288485040_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_288485040_1.jpg,grey_mould,,,train
+source/grey_mould/inat_288485123_0.jpg,grey_mould,,,test
+source/grey_mould/inat_288485123_1.jpg,grey_mould,,,test
+source/grey_mould/inat_288545781_0.jpg,grey_mould,,,test
+source/grey_mould/inat_288545781_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_289393758_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_289393758_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_290166811_0.jpg,grey_mould,,,train
+source/grey_mould/inat_291577492_0.jpg,grey_mould,,,train
+source/grey_mould/inat_29502688_0.jpg,grey_mould,,,test
+source/grey_mould/inat_29988060_0.jpg,grey_mould,,,train
+source/grey_mould/inat_29988060_1.jpg,grey_mould,,,train
+source/grey_mould/inat_29993989_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_301619610_0.jpg,grey_mould,,,test
+source/grey_mould/inat_301619610_1.jpg,grey_mould,,,train
+source/grey_mould/inat_308360303_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_310373824_0.jpg,grey_mould,,,train
+source/grey_mould/inat_312334305_0.jpg,grey_mould,,,train
+source/grey_mould/inat_315930564_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_323908307_0.jpg,grey_mould,,,test
+source/grey_mould/inat_323908307_1.jpg,grey_mould,,,train
+source/grey_mould/inat_326907168_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_326907168_1.jpg,grey_mould,,,test
+source/grey_mould/inat_329933534_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_338663833_0.jpg,grey_mould,,,test
+source/grey_mould/inat_338663833_1.jpg,grey_mould,,,train
+source/grey_mould/inat_350604116_0.jpg,grey_mould,,,train
+source/grey_mould/inat_350604116_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_35070289_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_356678804_0.jpg,grey_mould,,,train
+source/grey_mould/inat_358109222_0.jpg,grey_mould,,,train
+source/grey_mould/inat_361242333_0.jpg,grey_mould,,,train
+source/grey_mould/inat_373973122_0.jpg,grey_mould,,,train
+source/grey_mould/inat_37545163_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_379481984_0.jpg,grey_mould,,,test
+source/grey_mould/inat_379542579_0.jpg,grey_mould,,,test
+source/grey_mould/inat_379542579_1.jpg,grey_mould,,,train
+source/grey_mould/inat_380883955_0.jpg,grey_mould,,,test
+source/grey_mould/inat_382178817_0.jpg,grey_mould,,,test
+source/grey_mould/inat_382178817_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_389082653_0.jpg,grey_mould,,,test
+source/grey_mould/inat_389100394_0.jpg,grey_mould,,,train
+source/grey_mould/inat_390370199_0.jpg,grey_mould,,,train
+source/grey_mould/inat_390370199_1.jpg,grey_mould,,,train
+source/grey_mould/inat_393395027_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_397414387_0.jpg,grey_mould,,,train
+source/grey_mould/inat_401695273_0.jpg,grey_mould,,,test
+source/grey_mould/inat_403476915_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_410648651_0.jpg,grey_mould,,,test
+source/grey_mould/inat_410648651_1.jpg,grey_mould,,,train
+source/grey_mould/inat_412003616_0.jpg,grey_mould,,,train
+source/grey_mould/inat_412441305_0.jpg,grey_mould,,,test
+source/grey_mould/inat_416668934_0.jpg,grey_mould,,,train
+source/grey_mould/inat_416668934_1.jpg,grey_mould,,,train
+source/grey_mould/inat_417157741_0.jpg,grey_mould,,,train
+source/grey_mould/inat_417157741_1.jpg,grey_mould,,,train
+source/grey_mould/inat_417350774_0.jpg,grey_mould,,,test
+source/grey_mould/inat_417381968_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_417381968_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_4368378_0.jpg,grey_mould,,,test
+source/grey_mould/inat_44688218_0.jpg,grey_mould,,,test
+source/grey_mould/inat_44688218_1.jpg,grey_mould,,,train
+source/grey_mould/inat_4492388_0.jpg,grey_mould,,,train
+source/grey_mould/inat_4509153_0.jpg,grey_mould,,,test
+source/grey_mould/inat_4509153_1.jpg,grey_mould,,,test
+source/grey_mould/inat_5229643_0.jpg,grey_mould,,,test
+source/grey_mould/inat_5229643_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_58508911_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_70594094_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_8459469_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_8459469_1.jpg,grey_mould,,,test
+source/grey_mould/inat_8459990_0.jpg,grey_mould,,,test
+source/grey_mould/inat_8459990_1.jpg,grey_mould,,,test
+source/grey_mould/inat_9244668_0.jpg,grey_mould,,,train
+source/grey_mould/inat_9244668_1.jpg,grey_mould,,,train
+source/grey_mould/inat_9246456_0.jpg,grey_mould,,,validation
+source/grey_mould/inat_9983633_0.jpg,grey_mould,,,train
+source/grey_mould/inat_9984308_0.jpg,grey_mould,,,train
+source/grey_mould/inat_9984308_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_99909966_0.jpg,grey_mould,,,train
+source/grey_mould/inat_99909966_1.jpg,grey_mould,,,validation
+source/grey_mould/inat_99910102_0.jpg,grey_mould,,,train
+source/grey_mould/inat_99910102_1.jpg,grey_mould,,,validation
+source/powdery_mildew/inat_pm_26282485_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_193951193_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_390867986_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_390867986_1.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_209160370_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_51630583_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_394999105_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_355794176_1.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_395077422_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_395077422_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_353250770_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_356929194_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_184557601_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_139047197_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_137871984_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_137871984_1.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_112296600_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_112296600_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_203279743_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_203279743_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_212938348_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_212938348_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_45734814_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_45734814_1.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_222006875_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_231249378_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_288459541_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_284922338_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_284691233_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_402090201_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_402090201_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_406723944_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_406723944_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_388540027_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_388540027_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_158305493_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_158305493_1.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_236736515_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_236736515_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_374264096_0.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_374264096_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_374925581_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_336607774_0.jpg,powdery_mildew,,dup-edeb9b198f211661,test
+source/powdery_mildew/inat_pm_336607774_1.jpg,powdery_mildew,,dup-edeb9b198f211661,test
+source/powdery_mildew/inat_pm_343631639_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_370951139_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_370951139_1.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_309871648_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_207521393_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_207521393_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_412219280_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_412219280_1.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_412666836_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_407637301_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_407637301_1.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_91324901_0.jpg,powdery_mildew,,,test
+source/powdery_mildew/inat_pm_45787766_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_45787766_1.jpg,powdery_mildew,,,validation
+source/powdery_mildew/inat_pm_47897941_0.jpg,powdery_mildew,,,train
+source/powdery_mildew/inat_pm_122948523_0.jpg,powdery_mildew,,,train

@@ -1,0 +1,8 @@
+class,precision,recall,f1_score,support,mendeley_test_images,inaturalist_test_images,primary_source
+healthy,0.88,0.916667,0.897959,24,24,0,mendeley
+spider_mite,0.934783,0.977273,0.955556,44,0,44,inaturalist
+thrips,0.961538,0.943396,0.952381,53,0,53,inaturalist
+powdery_mildew,1.0,0.882353,0.9375,17,17,0,mendeley
+downy_mildew,0.852941,0.935484,0.892308,31,31,0,mendeley
+grey_mould,0.97561,0.97561,0.97561,41,0,41,inaturalist
+black_spot,0.833333,0.740741,0.784314,27,27,0,mendeley
