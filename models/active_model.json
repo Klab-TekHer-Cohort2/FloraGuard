@@ -1,4 +1,4 @@
 {
-  "model_file": "models/floraguard_v1.keras",
-  "metadata_file": "models/floraguard_v1_metadata.json"
+  "model_file": "models/floraguard_v2.keras",
+  "metadata_file": "models/floraguard_v2_metadata.json"
 }
