@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Activity, ArrowRight, Bell, Leaf, MapPin } from 'lucide-react';
+import { Activity, ArrowRight, Bell, Leaf, MapPin, Sprout } from 'lucide-react';
 import { getAreaRisk } from '../../api.js';
 import { AREA_NAME } from '../../config.js';
 import { useAlerts } from '../../context/AlertContext.jsx';
@@ -101,6 +101,17 @@ export default function GrowerHome() {
           <span className="fg-home-check-copy">
             <strong>{t('grower.home.checkButton')}</strong>
             <small>{t('grower.home.checkSubtitle')}</small>
+          </span>
+          <span className="fg-home-check-arrow"><ArrowRight size={19} /></span>
+        </div>
+      </Link>
+
+      <Link to="/grower/recovery" className="fg-home-check-link">
+        <div className="fg-home-check">
+          <span className="fg-home-check-icon"><Sprout size={22} /></span>
+          <span className="fg-home-check-copy">
+            <strong>{t('recovery.list.title')}</strong>
+            <small>{t('recovery.list.subtitle')}</small>
           </span>
           <span className="fg-home-check-arrow"><ArrowRight size={19} /></span>
         </div>

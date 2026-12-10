@@ -66,6 +66,7 @@ The SQLite database and validated uploads are stored under `backend/data/` by de
 | `FLORAGUARD_AI_ENABLED` | `false` | Master diagnosis gate; only enable after expert review, class coverage, grouping, and model evaluation |
 | `FLORAGUARD_PREDICTOR` | empty | Callable import path; after approval and model activation, use `predictor:predict_image` |
 | `FLORAGUARD_CORS_ORIGINS` | localhost Vite origins | Comma-separated allowed frontend origins |
+| `FLORAGUARD_RECOVERY_THRESHOLD` | `0.02` | Maximum `damage_fraction` across 3 consecutive check-ins to qualify for `recovered` |
 
 Area coordinates must be supplied by the deployment team; none are guessed or bundled.
 
@@ -163,7 +164,14 @@ All routes are under `/api`. Interactive request/response schemas are available 
 | `GET /api/alerts` | List high-risk alerts | Optional `area`, `limit` | Alert array with guidance and delivery status |
 | `POST /api/ussd` | Provider-independent USSD callback | `{"session_id":"...","text":"1*..."}` | `{"action":"continue/end","message":"CON/END ..."}` and report when submitted |
 | `POST /api/ivr` | Provider-independent IVR/DTMF callback | `{"session_id":"...","digit":"1"}` | `{"action":"continue/end","state":"...","message":"..."}` |
-| `GET /api/health` | Check API/database | None | API, database, AI availability, weather/risk mode |
+| `GET /api/health` | Check API/database | None | API, database, AI availability, weather/risk mode, configured areas |
+| `POST /api/cases` | Start a plant recovery case | Multipart `image` required, `problem` (7 classes), optional `area`, actions, note | `case_code`, one-time `secret`, healing metrics, advice |
+| `POST /api/cases/{code}/checkins` | Add a follow-up check-in photo | Multipart `image` required, `new_spots`, `infected_parts_removed`, `actions_taken`, `note` | Updated healing %, trend status, reliability, advice (creates area report only if problem changes) |
+| `GET /api/cases/{code}` | View recovery case progress | Case code in path | Case status, healing %, reliability, notice, check-ins, advice |
+| `DELETE /api/cases/{code}` | Delete recovery case & photos | `X-Case-Secret` header or `secret` query | `{"deleted":true,"case_code":"..."}` |
+| `GET /api/admin/recovery-summary` | Anonymous aggregate recovery monitoring | None | Active cases, % improving/stalled/worsening/recovered, median days to recover, counts by problem and zone |
+
+See [`RECOVERY.md`](../RECOVERY.md) for the healing percentage formula, status rules, reliability checks, and prototype limitations.
 
 Validation errors return 4xx JSON `detail`; storage failures return 500; database health failure returns 503. Invalid image MIME is 415, signature mismatch is 400, and oversize is 413. No credentials or telecom provider secrets are part of these APIs.
 

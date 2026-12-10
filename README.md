@@ -72,9 +72,9 @@ The selected language is stored as `fg_lang` in local storage.
 
 ## Frontend API integration
 
-The frontend calls `POST /api/reports`, `GET /api/reports`, `GET /api/map/reports`, and `GET /api/alerts`. API errors are shown to the user rather than replaced with synthetic success data. Photo submissions are saved by the backend during analysis; queued offline photos upload when the app reconnects. A missing model returns an unknown diagnosis with no confidence score.
+The frontend calls `POST /api/reports`, `GET /api/reports`, `GET /api/map/reports`, `GET /api/alerts`, and the Recovery Tracker endpoints (`POST /api/cases`, `POST /api/cases/{code}/checkins`, `GET /api/cases/{code}`, `DELETE /api/cases/{code}`, `GET /api/admin/recovery-summary`). API errors are shown to the user rather than replaced with synthetic success data. Photo submissions are saved by the backend during analysis; queued offline photos and recovery check-ins upload when the app reconnects. A missing model returns an unknown diagnosis with no confidence score.
 
-When enabled, the backend imports the root predictor through `FLORAGUARD_PREDICTOR=predictor:predict_image`. Keep this unset until dependencies are installed and a reviewed, activated model is available. The AI classifier's confidence is separate from its prototype visual-severity estimate and the backend's community risk score.
+When enabled, the backend imports the root predictor through `FLORAGUARD_PREDICTOR=predictor:predict_image`. Keep this unset until dependencies are installed and a reviewed, activated model is available. The AI classifier's confidence is separate from its prototype visual-severity estimate and the backend's community risk score. See [`RECOVERY.md`](./RECOVERY.md) for how healing percentage, reliability flags, privacy rules, and unvalidated prototype limits work.
 
 ## PWA notes
 

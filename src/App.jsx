@@ -31,7 +31,7 @@ import { AlertProvider, useAlerts } from './context/AlertContext.jsx';
 import { ToastProvider, useToast } from './components/ToastProvider.jsx';
 import OfflineBanner from './components/OfflineBanner.jsx';
 import Skeleton from './components/Skeleton.jsx';
-import { syncQueuedReports } from './api.js';
+import { syncQueuedCaseCheckins, syncQueuedReports } from './api.js';
 import { useTranslation } from './i18n/useTranslation.js';
 
 const WelcomePage = lazy(() => import('./pages/WelcomePage.jsx'));
@@ -40,8 +40,12 @@ const GrowerHome = lazy(() => import('./pages/grower/GrowerHome.jsx'));
 const CheckRoses = lazy(() => import('./pages/grower/CheckRoses.jsx'));
 const CommunityMap = lazy(() => import('./pages/grower/CommunityMap.jsx'));
 const GrowerAlerts = lazy(() => import('./pages/grower/GrowerAlerts.jsx'));
+const RecoveryList = lazy(() => import('./pages/grower/RecoveryList.jsx'));
+const RecoveryNew = lazy(() => import('./pages/grower/RecoveryNew.jsx'));
+const RecoveryDetail = lazy(() => import('./pages/grower/RecoveryDetail.jsx'));
 const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout.jsx'));
 const Overview = lazy(() => import('./pages/dashboard/Overview.jsx'));
+const RecoveryOverview = lazy(() => import('./pages/dashboard/RecoveryOverview.jsx'));
 const MapView = lazy(() => import('./pages/dashboard/MapView.jsx'));
 const Reports = lazy(() => import('./pages/dashboard/Reports.jsx'));
 const DashboardAlerts = lazy(() => import('./pages/dashboard/DashboardAlerts.jsx'));
@@ -77,9 +81,18 @@ function QueuedReportSync() {
       syncing = true;
       try {
         const count = await syncQueuedReports();
-        if (count > 0) {
+        const syncedCheckins = await syncQueuedCaseCheckins();
+        if (count > 0 || syncedCheckins > 0) {
           await refreshAlerts();
-          if (active) toast(t('grower.checkRoses.offlineSynced', { count }), 'success');
+        }
+        if (count > 0 && active) {
+          toast(t('grower.checkRoses.offlineSynced', { count }), 'success');
+        }
+        if (syncedCheckins > 0) {
+          window.dispatchEvent(new CustomEvent('fg-recovery-synced'));
+          if (active) {
+            toast(t('recovery.offline.syncedToast', { count: syncedCheckins }), 'success');
+          }
         }
       } catch (error) {
         console.error('[QueuedReportSync] Could not upload saved reports', error);
@@ -115,6 +128,9 @@ export default function App() {
                 <Route path="/grower" element={<GrowerLayout />}>
                   <Route index element={<GrowerHome />} />
                   <Route path="check" element={<CheckRoses />} />
+                  <Route path="recovery" element={<RecoveryList />} />
+                  <Route path="recovery/new" element={<RecoveryNew />} />
+                  <Route path="recovery/:code" element={<RecoveryDetail />} />
                   <Route path="map" element={<CommunityMap />} />
                   <Route path="alerts" element={<GrowerAlerts />} />
                 </Route>
@@ -122,6 +138,7 @@ export default function App() {
                 <Route path="/dashboard" element={<DashboardLayout />}>
                   <Route index element={<Overview />} />
                   <Route path="check" element={<CheckRoses />} />
+                  <Route path="recovery" element={<RecoveryOverview />} />
                   <Route path="map" element={<MapView />} />
                   <Route path="reports" element={<Reports />} />
                   <Route path="alerts" element={<DashboardAlerts />} />

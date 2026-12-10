@@ -11,6 +11,7 @@ import {
   Leaf,
   Map,
   Settings,
+  Sprout,
 } from 'lucide-react';
 import Header from '../../components/Header.jsx';
 import { Brand } from '../../components/Header.jsx';
@@ -20,6 +21,7 @@ import { useTranslation } from '../../i18n/useTranslation.js';
 const links = [
   ['/dashboard', 'nav.overview', LayoutDashboard, true],
   ['/dashboard/check', 'nav.checkRose', Camera],
+  ['/dashboard/recovery', 'nav.recovery', Sprout],
   ['/dashboard/reports', 'nav.myReports', FileText],
   ['/dashboard/map', 'nav.map', Map],
   ['/dashboard/channels', 'Channels (USSD/IVR)', Leaf],
