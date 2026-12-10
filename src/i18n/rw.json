@@ -16,7 +16,7 @@
     "alerts": "Imenyesha",
     "overview": "Incamake",
     "reports": "Raporo",
-    "checkRose": "Suzuma imbuto",
+    "checkRose": "Suzuma indabyo",
     "myReports": "Raporo zanjye",
     "earlyWarnings": "Imenyesha yo hambere",
     "weather": "Ikirere",
@@ -167,7 +167,7 @@
       },
       "card3": {
         "title": "Kurangiza umusaruro",
-        "description": "Amaroza meza atanga imbuto nziza kandi uzungura amafaranga menshi"
+        "description": "Amaroza meza atanga amaburimba menshi kandi uzungura amafaranga menshi"
       }
     },
     "whoItIsFor": {
@@ -186,8 +186,8 @@
       }
     },
     "builtForRwanda": {
-      "title": "Yakozwe ku bahinzi b'imbuto mu Rwanda",
-      "subtitle": "Itangira mu turere tw'imbuto mu Rwanda.",
+      "title": "Yakozwe ku bahinzi b'amaroza mu Rwanda",
+      "subtitle": "Itangira mu turere tw'amaroza mu Rwanda.",
       "mapAlt": "Ikarita y'u Rwanda yerekana aho FloraGuard ikoresha"
     },
     "trust": {
@@ -215,7 +215,7 @@
       "checkSubtitle": "Fata ifoto y'amaroza yawe ubone icyo hari",
       "communityUpdates": "Amakuru y'abaturanyi",
       "areaRiskLoading": "Birimo gutangura imiterere y'agace",
-      "checkButton": "Suzuma imbuto zange",
+      "checkButton": "Suzuma indabyo zange",
       "recentAlerts": "Imenyesha yabonetse vuba",
       "noAlerts": "Nta menyesha",
       "noAlertsMessage": "Nta menyesha ishya. Amaroza yawe asa nkaho ari meza.",
@@ -223,7 +223,7 @@
       "viewAllAlerts": "Reba imenyesha yose"
     },
     "checkRoses": {
-      "title": "Suzuma imbuto zange",
+      "title": "Suzuma indabyo zange",
       "workspace": "Akazi",
       "uploadTitle": "Fata cyangwa shyira ifoto",
       "uploadInstruction": "Fata ifoto y'ikibabi, urubura, cyangwa uduce tw'amaroza yawe",
@@ -235,7 +235,7 @@
       "retake": "Fata ifoto nshya",
       "removePhoto": "Siba ifoto",
       "analyse": "Suzuma",
-      "analysing": "Gusuzuma imbuto zawe…",
+      "analysing": "Gusuzuma indabyo zawe…",
       "analysingSubtitle": "Byasabaga amadakika atatu",
       "resultTitle": "Ibi ni ibyo twabonanye",
       "lowConfidenceTitle": "Ntituzwi neza — baza inzobere",
@@ -518,7 +518,7 @@
     "noReports": {
       "title": "Nta raporo",
       "message": "Nta raporo ushaka yabonetse. Tangira gusuzuma amaroza yawe.",
-      "action": "Suzuma imbuto zange"
+      "action": "Suzuma indabyo zange"
     },
     "noAlerts": {
       "title": "Nta menyesha",
