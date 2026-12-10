@@ -57,6 +57,7 @@ class Settings:
     predictor_path: str | None
     cors_origins: tuple[str, ...]
     ai_enabled: bool = False
+    recovery_damage_threshold: float = 0.02
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -87,6 +88,9 @@ class Settings:
             raise ValueError(
                 "Risk score thresholds must satisfy 0 <= medium < high <= 100."
             )
+        recovery_threshold = float(os.getenv("FLORAGUARD_RECOVERY_THRESHOLD", "0.02"))
+        if not 0 < recovery_threshold < 1:
+            raise ValueError("FLORAGUARD_RECOVERY_THRESHOLD must be between 0 and 1.")
 
         return cls(
             database_path=database_path,
@@ -119,6 +123,7 @@ class Settings:
                 if origin.strip()
             ),
             ai_enabled=_environment_flag("FLORAGUARD_AI_ENABLED"),
+            recovery_damage_threshold=recovery_threshold,
         )
 
     def coordinates_for_area(self, area: str | None) -> tuple[float, float] | None:

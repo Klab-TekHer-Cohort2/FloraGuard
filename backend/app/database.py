@@ -82,6 +82,43 @@ CREATE TABLE IF NOT EXISTS ivr_sessions (
     selected_area TEXT,
     updated_at TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS treatment_cases (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_code TEXT NOT NULL UNIQUE,
+    secret_hash TEXT NOT NULL,
+    problem TEXT NOT NULL,
+    area TEXT NOT NULL,
+    started_at TEXT NOT NULL,
+    status TEXT NOT NULL CHECK(status IN ('active', 'improving', 'stalled', 'worsening', 'recovered', 'closed')),
+    recovered_at TEXT,
+    is_sample INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE INDEX IF NOT EXISTS idx_treatment_cases_code
+    ON treatment_cases(case_code);
+CREATE INDEX IF NOT EXISTS idx_treatment_cases_status_area
+    ON treatment_cases(status, area);
+
+CREATE TABLE IF NOT EXISTS case_checkins (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    case_id INTEGER NOT NULL REFERENCES treatment_cases(id) ON DELETE CASCADE,
+    image_path TEXT NOT NULL,
+    taken_at TEXT NOT NULL,
+    ai_status TEXT NOT NULL,
+    predicted_problem TEXT,
+    confidence REAL,
+    damage_fraction REAL NOT NULL,
+    severity TEXT NOT NULL,
+    new_spots INTEGER NOT NULL DEFAULT 0,
+    infected_parts_removed INTEGER NOT NULL DEFAULT 0,
+    actions_taken TEXT NOT NULL DEFAULT '[]',
+    note TEXT,
+    photo_stats TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_case_checkins_case_taken
+    ON case_checkins(case_id, taken_at, id);
 """
 
 
@@ -113,6 +150,20 @@ class Database:
     def initialize(self) -> None:
         with self.session() as connection:
             connection.executescript(SCHEMA)
+            self._ensure_column(connection, "treatment_cases", "recovered_at", "TEXT")
+            self._ensure_column(connection, "case_checkins", "ai_status", "TEXT NOT NULL DEFAULT 'unavailable'")
+            self._ensure_column(connection, "case_checkins", "photo_stats", "TEXT")
+
+    @staticmethod
+    def _ensure_column(
+        connection: sqlite3.Connection, table: str, column: str, definition: str
+    ) -> None:
+        existing = {
+            row["name"]
+            for row in connection.execute(f"PRAGMA table_info({table})").fetchall()
+        }
+        if column not in existing:
+            connection.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
 
     def health(self) -> bool:
         with self.session() as connection:
@@ -319,3 +370,200 @@ class Database:
         alert = dict(row)
         alert["delivery_channels"] = json.loads(alert["delivery_channels"])
         return alert
+
+    def create_case(
+        self,
+        case_data: dict[str, Any],
+        initial_checkin: dict[str, Any],
+    ) -> dict[str, Any]:
+        with self.session() as connection:
+            cursor = connection.execute(
+                """
+                INSERT INTO treatment_cases (
+                    case_code, secret_hash, problem, area, started_at, status, recovered_at, is_sample
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    case_data["case_code"],
+                    case_data["secret_hash"],
+                    case_data["problem"],
+                    case_data["area"],
+                    case_data["started_at"],
+                    case_data["status"],
+                    case_data.get("recovered_at"),
+                    int(case_data.get("is_sample", False)),
+                ),
+            )
+            case_id = int(cursor.lastrowid)
+            connection.execute(
+                """
+                INSERT INTO case_checkins (
+                    case_id, image_path, taken_at, ai_status, predicted_problem, confidence,
+                    damage_fraction, severity, new_spots, infected_parts_removed,
+                    actions_taken, note, photo_stats
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    case_id,
+                    initial_checkin["image_path"],
+                    initial_checkin["taken_at"],
+                    initial_checkin["ai_status"],
+                    initial_checkin.get("predicted_problem"),
+                    initial_checkin.get("confidence"),
+                    float(initial_checkin["damage_fraction"]),
+                    initial_checkin["severity"],
+                    int(bool(initial_checkin.get("new_spots", False))),
+                    int(bool(initial_checkin.get("infected_parts_removed", False))),
+                    json.dumps(initial_checkin.get("actions_taken", [])),
+                    initial_checkin.get("note"),
+                    json.dumps(initial_checkin.get("photo_stats"))
+                    if initial_checkin.get("photo_stats") is not None
+                    else None,
+                ),
+            )
+        case = self.get_case_by_code(case_data["case_code"], include_secret_hash=True)
+        assert case is not None
+        return case
+
+    def get_case_by_code(
+        self, case_code: str, include_secret_hash: bool = False
+    ) -> dict[str, Any] | None:
+        with self.session() as connection:
+            row = connection.execute(
+                "SELECT * FROM treatment_cases WHERE case_code = ?",
+                (case_code,),
+            ).fetchone()
+            if not row:
+                return None
+            checkin_rows = connection.execute(
+                """
+                SELECT * FROM case_checkins
+                WHERE case_id = ?
+                ORDER BY taken_at ASC, id ASC
+                """,
+                (row["id"],),
+            ).fetchall()
+        case = dict(row)
+        case["is_sample"] = bool(case["is_sample"])
+        if not include_secret_hash:
+            case.pop("secret_hash", None)
+        case["checkins"] = [self._checkin_dict(item) for item in checkin_rows]
+        return case
+
+    def add_case_checkin(
+        self,
+        case_id: int,
+        case_code: str,
+        checkin: dict[str, Any],
+    ) -> dict[str, Any]:
+        with self.session() as connection:
+            connection.execute(
+                """
+                INSERT INTO case_checkins (
+                    case_id, image_path, taken_at, ai_status, predicted_problem, confidence,
+                    damage_fraction, severity, new_spots, infected_parts_removed,
+                    actions_taken, note, photo_stats
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    case_id,
+                    checkin["image_path"],
+                    checkin["taken_at"],
+                    checkin["ai_status"],
+                    checkin.get("predicted_problem"),
+                    checkin.get("confidence"),
+                    float(checkin["damage_fraction"]),
+                    checkin["severity"],
+                    int(bool(checkin.get("new_spots", False))),
+                    int(bool(checkin.get("infected_parts_removed", False))),
+                    json.dumps(checkin.get("actions_taken", [])),
+                    checkin.get("note"),
+                    json.dumps(checkin.get("photo_stats"))
+                    if checkin.get("photo_stats") is not None
+                    else None,
+                ),
+            )
+        updated = self.get_case_by_code(case_code)
+        assert updated is not None
+        return updated
+
+    def update_case_status(
+        self,
+        case_id: int,
+        status: str,
+        recovered_at: str | None = None,
+    ) -> None:
+        with self.session() as connection:
+            connection.execute(
+                """
+                UPDATE treatment_cases
+                SET status = ?, recovered_at = ?
+                WHERE id = ?
+                """,
+                (status, recovered_at, case_id),
+            )
+
+    def delete_case_by_code(self, case_code: str) -> list[str]:
+        with self.session() as connection:
+            row = connection.execute(
+                "SELECT id FROM treatment_cases WHERE case_code = ?",
+                (case_code,),
+            ).fetchone()
+            if not row:
+                return []
+            case_id = int(row["id"])
+            image_rows = connection.execute(
+                "SELECT image_path FROM case_checkins WHERE case_id = ?",
+                (case_id,),
+            ).fetchall()
+            image_paths = [
+                str(item["image_path"])
+                for item in image_rows
+                if item["image_path"]
+            ]
+            for image_path in image_paths:
+                connection.execute(
+                    "UPDATE reports SET image_path = NULL WHERE image_path = ?",
+                    (image_path,),
+                )
+            connection.execute(
+                "DELETE FROM treatment_cases WHERE id = ?",
+                (case_id,),
+            )
+            return image_paths
+
+    def list_cases_for_summary(self) -> list[dict[str, Any]]:
+        with self.session() as connection:
+            rows = connection.execute(
+                """
+                SELECT id, problem, area, started_at, status, recovered_at, is_sample
+                FROM treatment_cases
+                ORDER BY started_at DESC, id DESC
+                """
+            ).fetchall()
+        return [
+            {
+                "id": int(row["id"]),
+                "problem": row["problem"],
+                "area": row["area"],
+                "started_at": row["started_at"],
+                "status": row["status"],
+                "recovered_at": row["recovered_at"],
+                "is_sample": bool(row["is_sample"]),
+            }
+            for row in rows
+        ]
+
+    @staticmethod
+    def _checkin_dict(row: sqlite3.Row) -> dict[str, Any]:
+        item = dict(row)
+        item["new_spots"] = bool(item["new_spots"])
+        item["infected_parts_removed"] = bool(item["infected_parts_removed"])
+        item["actions_taken"] = json.loads(item["actions_taken"] or "[]")
+        item["photo_stats"] = (
+            json.loads(item["photo_stats"]) if item.get("photo_stats") else None
+        )
+        item["image_url"] = (
+            f"/uploads/{Path(item['image_path']).name}" if item.get("image_path") else None
+        )
+        return item

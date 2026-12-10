@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router-dom';
-import { Home, Camera, Map, Bell } from 'lucide-react';
+import { Home, Camera, Map, Bell, Sprout } from 'lucide-react';
 import { useAlerts } from '../context/AlertContext.jsx';
 import { useTranslation } from '../i18n/useTranslation.js';
 
 const tabs = [
   { path: '/grower', key: 'nav.home', Icon: Home, end: true },
   { path: '/grower/check', key: 'nav.check', Icon: Camera },
+  { path: '/grower/recovery', key: 'nav.recovery', Icon: Sprout },
   { path: '/grower/map', key: 'nav.map', Icon: Map },
   { path: '/grower/alerts', key: 'nav.alerts', Icon: Bell },
 ];

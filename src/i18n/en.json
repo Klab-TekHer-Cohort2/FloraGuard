@@ -12,6 +12,7 @@
   "nav": {
     "home": "Home",
     "check": "Check",
+    "recovery": "Recovery",
     "map": "Map",
     "alerts": "Alerts",
     "overview": "Overview",
@@ -585,5 +586,157 @@
   "language": {
     "en": "English",
     "rw": "Kinyarwanda"
+  },
+
+  "recovery": {
+    "eyebrow": "Recovery tracker",
+    "status": {
+      "active": "Active",
+      "improving": "Improving",
+      "stalled": "Stalled",
+      "worsening": "Worsening",
+      "recovered": "Recovered",
+      "closed": "Closed"
+    },
+    "reliability": {
+      "low": "Low reliability",
+      "moderate": "Moderate reliability"
+    },
+    "reliabilityReasons": {
+      "near_zero_baseline": "First photo has very little visible damage",
+      "ai_model_unavailable": "AI model unavailable",
+      "brightness_difference": "Strong lighting difference between photos",
+      "colour_balance_difference": "Colour shift between photos",
+      "no_checkins": "No check-ins recorded"
+    },
+    "practices": {
+      "pruned_infected_parts": "Pruned & disposed infected parts",
+      "adjusted_watering": "Watered at base (avoided overhead)",
+      "improved_airflow": "Improved spacing or airflow",
+      "cleaned_tools": "Sanitised pruning tools",
+      "removed_fallen_debris": "Cleared fallen leaves/debris",
+      "consulted_agronomist": "Consulted agronomist / extension officer",
+      "monitored_only": "Monitored only"
+    },
+    "tips": {
+      "title": "Tips for comparable photos",
+      "sameAngle": "Use the same distance and camera angle each check-in",
+      "daylight": "Take photos in even natural daylight without harsh shadows",
+      "sameLeaf": "Frame the same affected leaf, bud, or branch"
+    },
+    "offline": {
+      "pendingTitle": "{{count}} offline check-in(s) waiting to upload",
+      "pendingMessage": "Saved on this device. They will upload automatically when you reconnect.",
+      "queuedCount": "{{count}} pending upload",
+      "queuedToast": "Check-in saved offline on this device. It will sync when you reconnect.",
+      "syncedToast": "Uploaded {{count}} offline recovery check-in(s).",
+      "saveButton": "Save check-in offline"
+    },
+    "list": {
+      "title": "My recovery cases",
+      "subtitle": "Follow one affected plant or branch every 3–7 days.",
+      "startCase": "Start recovery case",
+      "deviceOnlyTitle": "Saved on this device only",
+      "deviceOnlyMessage": "Your case codes and owner delete keys are stored in this browser's local storage. Clearing browser data removes them from this list.",
+      "deviceOnlyShort": "Case key saved on this device only.",
+      "lookupLabel": "Open an existing case by code",
+      "lookupPlaceholder": "e.g. FG-A2B3C4",
+      "lookupButton": "Open case",
+      "emptyTitle": "No recovery cases on this device yet",
+      "emptyMessage": "Take an initial photo of an affected rose plant or branch to track how visible damage changes over time.",
+      "checkinCount": "{{count}} check-in(s)",
+      "checkDue": "Check-in due",
+      "openCase": "View progress"
+    },
+    "new": {
+      "backToList": "Back to my cases",
+      "title": "Start a recovery case",
+      "subtitle": "Take the first photo of one affected plant or branch and confirm the issue.",
+      "aiUnavailableNote": "No AI model is connected. Confirm the rose problem manually below to start tracking.",
+      "offlineBlockedTitle": "Connect to start a new case",
+      "offlineBlocked": "Starting a new case requires a connection so the server can issue your private case code. Follow-up check-ins work offline.",
+      "photoLabel": "First photo",
+      "photoRequired": "Please select a photo first.",
+      "problemLabel": "Confirmed rose problem",
+      "problemHint": "Select the issue you or an agronomist observed on this plant.",
+      "zonePrivacyHint": "Coarse zone only — never include farm names or GPS coordinates.",
+      "submitButton": "Start tracking case",
+      "createSuccess": "Recovery case {{code}} started."
+    },
+    "checkin": {
+      "formTitle": "Add follow-up check-in",
+      "formSubtitle": "Recommended every 3–7 days on the same plant or branch.",
+      "photoLabel": "Follow-up photo",
+      "newSpotsQuestion": "Did new spots or fresh symptoms appear?",
+      "infectedPartsRemoved": "Were infected leaves or buds pruned and disposed?",
+      "actionsTaken": "Care practices applied since last check",
+      "noteLabel": "Observation note",
+      "notePlaceholder": "Optional notes about new shoots, weather, or pruning",
+      "submitButton": "Save check-in",
+      "savedToast": "Check-in recorded."
+    },
+    "detail": {
+      "startedOn": "Started {{date}}",
+      "addCheckinButton": "Add check-in",
+      "deleteButton": "Delete case",
+      "notFoundTitle": "Case could not be loaded",
+      "aiFallbackNotice": "AI prediction was unavailable or uncertain; damage is estimated using your confirmed problem ({{problem}}).",
+      "healingCardTitle": "Visual recovery estimate",
+      "healingSummary": "Visible damage reduced by {{percent}}% since first photo",
+      "notEnoughDamage": "Not enough damage to measure",
+      "baselineDamage": "First photo",
+      "latestDamage": "Latest photo",
+      "nextCheckTitle": "Next check-in",
+      "recoveredTitle": "Recovery criteria met",
+      "recoveredSubtitle": "Three consecutive check-ins showed low visible damage and no new spots.",
+      "checkOverdue": "Check-in is due — take a follow-up photo when convenient.",
+      "checkWindowNote": "Recommended every 3–7 days under similar daylight.",
+      "trendTitle": "Visible damage over time",
+      "trendSubtitle": "Percentage of visible plant pixels showing symptoms at each check-in.",
+      "chartAria": "Line chart of visible symptom percentage across check-ins",
+      "targetThreshold": "Target < {{value}}%",
+      "compareTitle": "Before & after comparison",
+      "compareSubtitle": "Drag the slider to compare the first photo with the latest check-in.",
+      "firstPhoto": "First",
+      "latestPhoto": "Latest",
+      "firstPhotoAlt": "First photo of the recovery case",
+      "latestPhotoAlt": "Latest check-in photo of the recovery case",
+      "compareSliderLabel": "Compare first vs. latest",
+      "compareSliderAria": "Before and after photo comparison slider",
+      "timelineTitle": "Check-in timeline",
+      "checkinPhotoAlt": "Check-in photo {{n}}",
+      "visibleDamageValue": "Visible damage: {{value}}%",
+      "newSpotsYes": "New spots reported",
+      "newSpotsNo": "No new spots",
+      "infectedRemovedYes": "Infected parts removed",
+      "deleteModalTitle": "Delete this recovery case?",
+      "deleteModalMessage": "This permanently deletes the case and all uploaded check-in photos from the server.",
+      "secretInputLabel": "Owner key (saved on creating device)",
+      "secretInputPlaceholder": "Paste owner key",
+      "deleteConfirmButton": "Yes, delete case",
+      "secretRequired": "Owner key is required to delete this case.",
+      "deletedToast": "Recovery case and photos deleted."
+    },
+    "advice": {
+      "title": "Care & hygiene guidance",
+      "agronomistTitle": "Agronomist referral",
+      "signsTitle": "Signs of full recovery",
+      "signsSubtitle": "Old leaf scars may remain; look for healthy new growth."
+    },
+    "dashboard": {
+      "workspace": "Aggregate recovery trends",
+      "title": "Recovery overview",
+      "subtitle": "Anonymous aggregates across monitored rose zones.",
+      "privacyTitle": "Anonymous aggregates only",
+      "privacyMessage": "No case codes, farm names, photos, or GPS coordinates appear on this dashboard.",
+      "activeCases": "Active cases",
+      "totalCases": "{{count}} total cases",
+      "casesUnit": "cases",
+      "medianDays": "Median days to recover",
+      "medianDaysUnit": "days (recovered cases)",
+      "byProblem": "Cases by problem",
+      "byZone": "Cases by zone",
+      "empty": "No recovery cases recorded yet."
+    }
   }
 }

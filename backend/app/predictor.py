@@ -72,6 +72,7 @@ class Predictor:
                 "problem": "uncertain",
                 "severity": "unknown",
                 "confidence": None,
+                "visible_damage_fraction": None,
                 "model_status": "unavailable",
             }
         try:
@@ -88,10 +89,23 @@ class Predictor:
         problem = str(raw.get("problem", "uncertain")).strip().lower()
         severity = str(raw.get("severity", "unknown")).strip().lower()
         confidence = raw.get("confidence")
+        visible_damage_fraction = raw.get("visible_damage_fraction")
         if problem not in SUPPORTED_PROBLEMS:
             raise PredictionError(f"Unsupported predicted problem: {problem}.")
         if severity not in SUPPORTED_SEVERITIES:
             raise PredictionError(f"Unsupported predicted severity: {severity}.")
+        if visible_damage_fraction is not None:
+            if isinstance(visible_damage_fraction, bool) or not isinstance(
+                visible_damage_fraction, (int, float)
+            ):
+                raise PredictionError(
+                    "visible_damage_fraction must be a number or null."
+                )
+            if not math.isfinite(visible_damage_fraction) or not 0 <= visible_damage_fraction <= 1:
+                raise PredictionError(
+                    "visible_damage_fraction must be between 0 and 1."
+                )
+            visible_damage_fraction = float(visible_damage_fraction)
         if confidence is not None:
             if isinstance(confidence, bool) or not isinstance(confidence, (int, float)):
                 raise PredictionError("Prediction confidence must be a number or null.")
@@ -101,10 +115,12 @@ class Predictor:
             if confidence < self.threshold:
                 problem = "uncertain"
                 severity = "unknown"
+                visible_damage_fraction = None
 
         return {
             "problem": problem,
             "severity": severity,
             "confidence": confidence,
+            "visible_damage_fraction": visible_damage_fraction,
             "model_status": "available",
         }

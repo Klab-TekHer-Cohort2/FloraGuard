@@ -12,6 +12,7 @@
   "nav": {
     "home": "Ahabanza",
     "check": "Suzuma",
+    "recovery": "TODO-native-review",
     "map": "Ikarita",
     "alerts": "Imenyesha",
     "overview": "Incamake",
@@ -585,5 +586,157 @@
   "language": {
     "en": "Icyongereza",
     "rw": "Ikinyarwanda"
+  },
+
+  "recovery": {
+    "eyebrow": "TODO-native-review",
+    "status": {
+      "active": "TODO-native-review",
+      "improving": "TODO-native-review",
+      "stalled": "TODO-native-review",
+      "worsening": "TODO-native-review",
+      "recovered": "TODO-native-review",
+      "closed": "TODO-native-review"
+    },
+    "reliability": {
+      "low": "TODO-native-review",
+      "moderate": "TODO-native-review"
+    },
+    "reliabilityReasons": {
+      "near_zero_baseline": "TODO-native-review",
+      "ai_model_unavailable": "TODO-native-review",
+      "brightness_difference": "TODO-native-review",
+      "colour_balance_difference": "TODO-native-review",
+      "no_checkins": "TODO-native-review"
+    },
+    "practices": {
+      "pruned_infected_parts": "TODO-native-review",
+      "adjusted_watering": "TODO-native-review",
+      "improved_airflow": "TODO-native-review",
+      "cleaned_tools": "TODO-native-review",
+      "removed_fallen_debris": "TODO-native-review",
+      "consulted_agronomist": "TODO-native-review",
+      "monitored_only": "TODO-native-review"
+    },
+    "tips": {
+      "title": "TODO-native-review",
+      "sameAngle": "TODO-native-review",
+      "daylight": "TODO-native-review",
+      "sameLeaf": "TODO-native-review"
+    },
+    "offline": {
+      "pendingTitle": "TODO-native-review",
+      "pendingMessage": "TODO-native-review",
+      "queuedCount": "TODO-native-review",
+      "queuedToast": "TODO-native-review",
+      "syncedToast": "TODO-native-review",
+      "saveButton": "TODO-native-review"
+    },
+    "list": {
+      "title": "TODO-native-review",
+      "subtitle": "TODO-native-review",
+      "startCase": "TODO-native-review",
+      "deviceOnlyTitle": "TODO-native-review",
+      "deviceOnlyMessage": "TODO-native-review",
+      "deviceOnlyShort": "TODO-native-review",
+      "lookupLabel": "TODO-native-review",
+      "lookupPlaceholder": "TODO-native-review",
+      "lookupButton": "TODO-native-review",
+      "emptyTitle": "TODO-native-review",
+      "emptyMessage": "TODO-native-review",
+      "checkinCount": "TODO-native-review",
+      "checkDue": "TODO-native-review",
+      "openCase": "TODO-native-review"
+    },
+    "new": {
+      "backToList": "TODO-native-review",
+      "title": "TODO-native-review",
+      "subtitle": "TODO-native-review",
+      "aiUnavailableNote": "TODO-native-review",
+      "offlineBlockedTitle": "TODO-native-review",
+      "offlineBlocked": "TODO-native-review",
+      "photoLabel": "TODO-native-review",
+      "photoRequired": "TODO-native-review",
+      "problemLabel": "TODO-native-review",
+      "problemHint": "TODO-native-review",
+      "zonePrivacyHint": "TODO-native-review",
+      "submitButton": "TODO-native-review",
+      "createSuccess": "TODO-native-review"
+    },
+    "checkin": {
+      "formTitle": "TODO-native-review",
+      "formSubtitle": "TODO-native-review",
+      "photoLabel": "TODO-native-review",
+      "newSpotsQuestion": "TODO-native-review",
+      "infectedPartsRemoved": "TODO-native-review",
+      "actionsTaken": "TODO-native-review",
+      "noteLabel": "TODO-native-review",
+      "notePlaceholder": "TODO-native-review",
+      "submitButton": "TODO-native-review",
+      "savedToast": "TODO-native-review"
+    },
+    "detail": {
+      "startedOn": "TODO-native-review",
+      "addCheckinButton": "TODO-native-review",
+      "deleteButton": "TODO-native-review",
+      "notFoundTitle": "TODO-native-review",
+      "aiFallbackNotice": "TODO-native-review",
+      "healingCardTitle": "TODO-native-review",
+      "healingSummary": "TODO-native-review",
+      "notEnoughDamage": "TODO-native-review",
+      "baselineDamage": "TODO-native-review",
+      "latestDamage": "TODO-native-review",
+      "nextCheckTitle": "TODO-native-review",
+      "recoveredTitle": "TODO-native-review",
+      "recoveredSubtitle": "TODO-native-review",
+      "checkOverdue": "TODO-native-review",
+      "checkWindowNote": "TODO-native-review",
+      "trendTitle": "TODO-native-review",
+      "trendSubtitle": "TODO-native-review",
+      "chartAria": "TODO-native-review",
+      "targetThreshold": "TODO-native-review",
+      "compareTitle": "TODO-native-review",
+      "compareSubtitle": "TODO-native-review",
+      "firstPhoto": "TODO-native-review",
+      "latestPhoto": "TODO-native-review",
+      "firstPhotoAlt": "TODO-native-review",
+      "latestPhotoAlt": "TODO-native-review",
+      "compareSliderLabel": "TODO-native-review",
+      "compareSliderAria": "TODO-native-review",
+      "timelineTitle": "TODO-native-review",
+      "checkinPhotoAlt": "TODO-native-review",
+      "visibleDamageValue": "TODO-native-review",
+      "newSpotsYes": "TODO-native-review",
+      "newSpotsNo": "TODO-native-review",
+      "infectedRemovedYes": "TODO-native-review",
+      "deleteModalTitle": "TODO-native-review",
+      "deleteModalMessage": "TODO-native-review",
+      "secretInputLabel": "TODO-native-review",
+      "secretInputPlaceholder": "TODO-native-review",
+      "deleteConfirmButton": "TODO-native-review",
+      "secretRequired": "TODO-native-review",
+      "deletedToast": "TODO-native-review"
+    },
+    "advice": {
+      "title": "TODO-native-review",
+      "agronomistTitle": "TODO-native-review",
+      "signsTitle": "TODO-native-review",
+      "signsSubtitle": "TODO-native-review"
+    },
+    "dashboard": {
+      "workspace": "TODO-native-review",
+      "title": "TODO-native-review",
+      "subtitle": "TODO-native-review",
+      "privacyTitle": "TODO-native-review",
+      "privacyMessage": "TODO-native-review",
+      "activeCases": "TODO-native-review",
+      "totalCases": "TODO-native-review",
+      "casesUnit": "TODO-native-review",
+      "medianDays": "TODO-native-review",
+      "medianDaysUnit": "TODO-native-review",
+      "byProblem": "TODO-native-review",
+      "byZone": "TODO-native-review",
+      "empty": "TODO-native-review"
+    }
   }
 }

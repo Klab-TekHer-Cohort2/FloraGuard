@@ -8,6 +8,7 @@ from fastapi import (
     FastAPI,
     File,
     Form,
+    Header,
     HTTPException,
     Query,
     Request,
@@ -15,15 +16,32 @@ from fastapi import (
     status,
 )
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.concurrency import run_in_threadpool
 
 from .channels import handle_ivr, handle_ussd
-from .config import Settings
+from .config import PROJECT_ROOT, Settings
 from .database import Database
 from .predictor import Predictor
-from .schemas import AlertResponse, IVRRequest, ReportResponse, RiskResponse, USSDRequest
-from .services import ReportService
+from .schemas import (
+    AlertResponse,
+    CaseCreateResponse,
+    CaseDeleteResponse,
+    CaseResponse,
+    IVRRequest,
+    RecoverySummaryResponse,
+    ReportResponse,
+    RiskResponse,
+    USSDRequest,
+)
+from .services import (
+    CaseNotFoundError,
+    CaseSecretInvalidError,
+    CaseSecretMissingError,
+    RecoveryService,
+    ReportService,
+)
 from .weather import OpenMeteoWeather
 
 logger = logging.getLogger("floraguard.api")
@@ -38,6 +56,31 @@ IMAGE_TYPES = {
 }
 
 
+async def _save_validated_image(image: UploadFile, config: Settings) -> Path:
+    mime_type = image.content_type or ""
+    image_type = IMAGE_TYPES.get(mime_type)
+    if image_type is None:
+        raise HTTPException(
+            status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+            detail="Image must be JPEG, PNG, or WebP.",
+        )
+    content = await image.read(config.max_image_size_bytes + 1)
+    if len(content) > config.max_image_size_bytes:
+        raise HTTPException(
+            status_code=413,
+            detail="Image exceeds the configured size limit.",
+        )
+    extension, signature_check = image_type
+    if not signature_check(content):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Image content does not match its declared image type.",
+        )
+    file_path = config.upload_dir / f"{secrets.token_hex(16)}{extension}"
+    file_path.write_bytes(content)
+    return file_path
+
+
 def create_app(
     settings: Settings | None = None,
     predictor_function=None,
@@ -50,6 +93,7 @@ def create_app(
     predictor = Predictor(config, predict_function=predictor_function)
     weather = weather_service or OpenMeteoWeather(config.weather_timeout_seconds)
     report_service = ReportService(database, config, predictor, weather)
+    recovery_service = RecoveryService(database, config, predictor, report_service)
 
     app = FastAPI(
         title="FloraGuard API",
@@ -64,17 +108,24 @@ def create_app(
     app.state.predictor = predictor
     app.state.weather = weather
     app.state.report_service = report_service
+    app.state.recovery_service = recovery_service
 
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(config.cors_origins),
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
         allow_headers=["*"],
     )
     app.mount("/uploads", StaticFiles(directory=str(config.upload_dir)), name="uploads")
 
+    dist_dir = PROJECT_ROOT / "dist"
+    index_html = dist_dir / "index.html"
+
     @app.get("/", tags=["Health"], summary="Backend service information")
-    def root():
+    def root(request: Request):
+        accept = request.headers.get("accept", "")
+        if index_html.is_file() and "text/html" in accept:
+            return FileResponse(index_html)
         return {
             "project": "FloraGuard",
             "api": "/api",
@@ -99,6 +150,7 @@ def create_app(
             "weather_provider": "Open-Meteo",
             "weather_lookup": "on demand; unavailable weather does not block reports",
             "risk_engine": "prototype rule-based",
+            "areas": list(config.areas),
         }
 
     @app.post(
@@ -125,28 +177,8 @@ def create_app(
                 status_code=422,
                 detail="Latitude and longitude must be supplied together.",
             )
-        mime_type = image.content_type or ""
-        image_type = IMAGE_TYPES.get(mime_type)
-        if image_type is None:
-            raise HTTPException(
-                status_code=status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                detail="Image must be JPEG, PNG, or WebP.",
-            )
-        content = await image.read(config.max_image_size_bytes + 1)
-        if len(content) > config.max_image_size_bytes:
-            raise HTTPException(
-                status_code=413,
-                detail="Image exceeds the configured size limit.",
-            )
-        extension, signature_check = image_type
-        if not signature_check(content):
-            raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Image content does not match its declared image type.",
-            )
-        file_path = config.upload_dir / f"{secrets.token_hex(16)}{extension}"
+        file_path = await _save_validated_image(image, config)
         try:
-            file_path.write_bytes(content)
             return await run_in_threadpool(
                 report_service.create_smartphone_report,
                 file_path,
@@ -309,6 +341,163 @@ def create_app(
             )
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    @app.post(
+        "/api/cases",
+        response_model=CaseCreateResponse,
+        status_code=status.HTTP_201_CREATED,
+        tags=["Recovery"],
+        summary="Start a plant recovery tracking case with an initial photo",
+    )
+    async def create_recovery_case(
+        image: UploadFile = File(..., description="Initial rose photo for the plant/branch"),
+        problem: str | None = Form(default=None, max_length=40),
+        area: str | None = Form(default=None, max_length=100),
+        new_spots: bool = Form(default=True),
+        infected_parts_removed: bool = Form(default=False),
+        actions_taken: str | None = Form(default=None, max_length=1000),
+        note: str | None = Form(default=None, max_length=500),
+        taken_at: str | None = Form(default=None, max_length=40),
+    ):
+        file_path = await _save_validated_image(image, config)
+        try:
+            return await run_in_threadpool(
+                recovery_service.create_case,
+                file_path,
+                problem,
+                area,
+                new_spots,
+                infected_parts_removed,
+                actions_taken,
+                note,
+                taken_at,
+            )
+        except ValueError as exc:
+            file_path.unlink(missing_ok=True)
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except Exception:
+            file_path.unlink(missing_ok=True)
+            logger.exception("Recovery case could not be created.")
+            raise HTTPException(
+                status_code=500,
+                detail="Recovery case could not be created. Please try again.",
+            )
+
+    @app.post(
+        "/api/cases/{code}/checkins",
+        response_model=CaseResponse,
+        status_code=status.HTTP_201_CREATED,
+        tags=["Recovery"],
+        summary="Add a follow-up check-in photo to a recovery case",
+    )
+    async def add_recovery_checkin(
+        code: str,
+        image: UploadFile = File(..., description="Follow-up photo of the same plant/branch"),
+        new_spots: bool = Form(default=False),
+        infected_parts_removed: bool = Form(default=False),
+        actions_taken: str | None = Form(default=None, max_length=1000),
+        note: str | None = Form(default=None, max_length=500),
+        taken_at: str | None = Form(default=None, max_length=40),
+        secret: str | None = Form(default=None, max_length=128),
+        x_case_secret: str | None = Header(default=None, alias="X-Case-Secret"),
+    ):
+        file_path = await _save_validated_image(image, config)
+        resolved_secret = x_case_secret or secret
+        try:
+            return await run_in_threadpool(
+                recovery_service.add_checkin,
+                code.strip().upper(),
+                file_path,
+                new_spots,
+                infected_parts_removed,
+                actions_taken,
+                note,
+                taken_at,
+                resolved_secret,
+            )
+        except CaseNotFoundError as exc:
+            file_path.unlink(missing_ok=True)
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except CaseSecretInvalidError as exc:
+            file_path.unlink(missing_ok=True)
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except ValueError as exc:
+            file_path.unlink(missing_ok=True)
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        except Exception:
+            file_path.unlink(missing_ok=True)
+            logger.exception("Recovery check-in could not be stored.")
+            raise HTTPException(
+                status_code=500,
+                detail="Recovery check-in could not be stored. Please try again.",
+            )
+
+    @app.get(
+        "/api/cases/{code}",
+        response_model=CaseResponse,
+        tags=["Recovery"],
+        summary="Get a recovery case and healing progress",
+    )
+    def get_recovery_case(code: str):
+        try:
+            return recovery_service.get_case(code.strip().upper())
+        except CaseNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+
+    @app.delete(
+        "/api/cases/{code}",
+        response_model=CaseDeleteResponse,
+        tags=["Recovery"],
+        summary="Delete a recovery case and its uploaded images (owner secret required)",
+    )
+    def delete_recovery_case(
+        code: str,
+        secret: str | None = Query(default=None, max_length=128),
+        x_case_secret: str | None = Header(default=None, alias="X-Case-Secret"),
+    ):
+        resolved_secret = x_case_secret or secret
+        try:
+            return recovery_service.delete_case(code.strip().upper(), resolved_secret)
+        except CaseNotFoundError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except CaseSecretMissingError as exc:
+            raise HTTPException(status_code=401, detail=str(exc)) from exc
+        except CaseSecretInvalidError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+    @app.get(
+        "/api/admin/recovery-summary",
+        response_model=RecoverySummaryResponse,
+        tags=["Recovery"],
+        summary="Return anonymous aggregate recovery metrics for managers",
+    )
+    def get_recovery_summary():
+        return recovery_service.get_summary()
+
+    if index_html.is_file():
+        assets_dir = dist_dir / "assets"
+        if assets_dir.is_dir():
+            app.mount("/assets", StaticFiles(directory=str(assets_dir)), name="frontend_assets")
+
+        @app.get("/{full_path:path}", include_in_schema=False)
+        def serve_spa(full_path: str):
+            normalized = full_path.lstrip("/")
+            if (
+                normalized == "api"
+                or normalized.startswith("api/")
+                or normalized == "uploads"
+                or normalized.startswith("uploads/")
+                or normalized in {"docs", "redoc", "openapi.json"}
+            ):
+                raise HTTPException(status_code=404, detail="Not found.")
+            candidate = (dist_dir / normalized).resolve()
+            if (
+                normalized
+                and str(candidate).startswith(str(dist_dir.resolve()))
+                and candidate.is_file()
+            ):
+                return FileResponse(candidate)
+            return FileResponse(index_html)
 
     return app
 
