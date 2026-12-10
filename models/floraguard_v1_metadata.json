@@ -1,0 +1,325 @@
+{
+  "experiment_id": "floraguard_v1_20261203T161732223728Z",
+  "model_version": "v1",
+  "training_date_utc": "2026-12-03T16:17:34.486869+00:00",
+  "dataset_version": "rose-data-1",
+  "dataset_manifest": "data/rose/split_manifest.csv",
+  "split_method": "validated split_manifest.csv; source groups and duplicate clusters are kept within one split",
+  "class_names": [
+    "black_spot",
+    "downy_mildew",
+    "healthy",
+    "powdery_mildew",
+    "spider_mite",
+    "thrips",
+    "grey_mould"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "model_architecture": "MobileNetV2",
+  "transfer_learning": {
+    "pretrained_weights": "ImageNet",
+    "base_trainable": false,
+    "augmentation": [
+      "horizontal_flip",
+      "rotation_0.04",
+      "zoom_0.08",
+      "brightness_0.08"
+    ]
+  },
+  "training_configuration": {
+    "seed": 42,
+    "maximum_epochs": 30,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "confidence_threshold": 0.6,
+    "optimizer": "Adam",
+    "loss": "sparse_categorical_crossentropy",
+    "early_stopping": {
+      "monitor": "val_loss",
+      "patience": 5
+    },
+    "fine_tuning": {
+      "enabled": false,
+      "requested_epochs": 0,
+      "requested_unfreeze_layers": 30,
+      "learning_rate": 1e-05,
+      "trainable_base_layers": 0,
+      "selected": false
+    }
+  },
+  "split_image_counts": {
+    "train": 339,
+    "validation": 216,
+    "test": 237
+  },
+  "evaluation": {
+    "accuracy": 0.924051,
+    "per_class": {
+      "black_spot": {
+        "precision": 0.833333,
+        "recall": 0.740741,
+        "f1_score": 0.784314,
+        "support": 27
+      },
+      "downy_mildew": {
+        "precision": 0.852941,
+        "recall": 0.935484,
+        "f1_score": 0.892308,
+        "support": 31
+      },
+      "healthy": {
+        "precision": 0.88,
+        "recall": 0.916667,
+        "f1_score": 0.897959,
+        "support": 24
+      },
+      "powdery_mildew": {
+        "precision": 1.0,
+        "recall": 0.882353,
+        "f1_score": 0.9375,
+        "support": 17
+      },
+      "spider_mite": {
+        "precision": 0.934783,
+        "recall": 0.977273,
+        "f1_score": 0.955556,
+        "support": 44
+      },
+      "thrips": {
+        "precision": 0.961538,
+        "recall": 0.943396,
+        "f1_score": 0.952381,
+        "support": 53
+      },
+      "grey_mould": {
+        "precision": 0.97561,
+        "recall": 0.97561,
+        "f1_score": 0.97561,
+        "support": 41
+      }
+    },
+    "macro_average": {
+      "precision": 0.919744,
+      "recall": 0.910218,
+      "f1_score": 0.913661
+    },
+    "weighted_average": {
+      "precision": 0.924697,
+      "recall": 0.924051,
+      "f1_score": 0.923406
+    },
+    "confusion_matrix": [
+      [
+        20,
+        5,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        29,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
+        22,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1,
+        15,
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        43,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        50,
+        1
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        40
+      ]
+    ],
+    "class_names_in_matrix_order": [
+      "black_spot",
+      "downy_mildew",
+      "healthy",
+      "powdery_mildew",
+      "spider_mite",
+      "thrips",
+      "grey_mould"
+    ],
+    "test_image_count": 237,
+    "incorrect_prediction_count": 18,
+    "incorrect_predictions_csv": "floraguard_v1_incorrect_predictions.csv",
+    "confidence_threshold": 0.6,
+    "confidence_threshold_metrics": {
+      "threshold": 0.6,
+      "test_count": 237,
+      "uncertain_count": 26,
+      "uncertain_rate": 0.109705,
+      "accepted_prediction_count": 211,
+      "accuracy_on_accepted_predictions": 0.962085
+    },
+    "training_history": {
+      "accuracy": [
+        0.28023597598075867,
+        0.6666666865348816,
+        0.8200590014457703,
+        0.8554572463035583,
+        0.8672566413879395,
+        0.9085545539855957,
+        0.9115044474601746,
+        0.9174041152000427,
+        0.9292035102844238,
+        0.9439527988433838,
+        0.9410029649734497,
+        0.9351032376289368,
+        0.9616519212722778,
+        0.9557521939277649,
+        0.9528023600578308,
+        0.9616519212722778,
+        0.9793510437011719,
+        0.9616519212722778,
+        0.9675516486167908,
+        0.9675516486167908,
+        0.976401150226593,
+        0.9646017551422119
+      ],
+      "loss": [
+        2.011340856552124,
+        0.9857003092765808,
+        0.5898833870887756,
+        0.44747811555862427,
+        0.3809676766395569,
+        0.32514888048171997,
+        0.27643847465515137,
+        0.25920265913009644,
+        0.2516084611415863,
+        0.22775748372077942,
+        0.20922671258449554,
+        0.1987946778535843,
+        0.17658978700637817,
+        0.1619323194026947,
+        0.1545584797859192,
+        0.1599641889333725,
+        0.1348671168088913,
+        0.14938780665397644,
+        0.13487301766872406,
+        0.13743828237056732,
+        0.1310538947582245,
+        0.14015300571918488
+      ],
+      "val_accuracy": [
+        0.5231481194496155,
+        0.7824074029922485,
+        0.7962962985038757,
+        0.8518518805503845,
+        0.8518518805503845,
+        0.8611111044883728,
+        0.8703703880310059,
+        0.8703703880310059,
+        0.8796296119689941,
+        0.875,
+        0.8796296119689941,
+        0.8703703880310059,
+        0.8703703880310059,
+        0.875,
+        0.875,
+        0.875,
+        0.8796296119689941,
+        0.8796296119689941,
+        0.8703703880310059,
+        0.875,
+        0.8703703880310059,
+        0.8703703880310059
+      ],
+      "val_loss": [
+        1.2927502393722534,
+        0.7319266200065613,
+        0.5842301845550537,
+        0.4913894832134247,
+        0.4431144595146179,
+        0.40738123655319214,
+        0.39122387766838074,
+        0.38703176379203796,
+        0.3812742829322815,
+        0.3554817736148834,
+        0.3504713773727417,
+        0.3570890426635742,
+        0.3508470058441162,
+        0.3441876173019409,
+        0.3375571668148041,
+        0.33733877539634705,
+        0.3371117115020752,
+        0.3416820466518402,
+        0.3416973352432251,
+        0.341147243976593,
+        0.3405703902244568,
+        0.3403322994709015
+      ],
+      "learning_rate": [
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0010000000474974513,
+        0.0002500000118743628,
+        0.0002500000118743628,
+        0.0002500000118743628,
+        0.0002500000118743628,
+        0.0002500000118743628,
+        0.0002500000118743628,
+        6.25000029685907e-05,
+        6.25000029685907e-05,
+        1.5625000742147677e-05
+      ]
+    }
+  },
+  "severity_method": "prototype_visual_coverage",
+  "experiment_notes": ""
+}
