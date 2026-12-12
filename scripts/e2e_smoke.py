@@ -18,7 +18,7 @@ from pathlib import Path
 
 import httpx
 
-BASE = "http://127.0.0.1:8010"
+BASE = os.environ.get("FG_E2E_BASE", "http://127.0.0.1:8010")
 ROOT = Path(__file__).resolve().parents[1]
 IMAGE = next(iter(sorted((ROOT / "data" / "rose" / "source" / "black_spot").glob("*.jpg"))))
 HEALTHY_IMAGE = next(iter(sorted((ROOT / "data" / "rose" / "source" / "healthy").glob("*.jpg"))))
