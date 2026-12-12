@@ -61,11 +61,12 @@ severity.py         prototype visible-damage severity estimation
 
 ## Prerequisites (Windows, VS Code)
 
-- Python 3.11 or 3.12 for the full AI stack. (Observation from the
-  integration machine: TensorFlow's wheel installs under Python 3.14, but its
-  native DLL failed to initialize at runtime — install the latest Microsoft
-  Visual C++ Redistributable (x64) and prefer Python 3.11/3.12 for AI work.)
-  The backend itself runs on 3.14. One venv per purpose is fine.
+- Python 3.11 or 3.12 for the full AI stack, with TensorFlow >= 2.16
+  (Keras 3). Verified locally: TensorFlow 2.17.0 on Python 3.11 loads the
+  committed Keras-3 model artifacts and returns real predictions; TensorFlow
+  2.15 cannot deserialize them, and on Python 3.14 the wheel installs but the
+  native DLL fails to initialize. The backend itself also runs on 3.14 with
+  AI disabled.
 - Node.js 18+ and npm (frontend).
 - Internet access is needed only for: Open-Meteo weather (optional),
   package installation, and model hosting if deployed online.
@@ -238,12 +239,12 @@ predictions are never fabricated: without the model, statuses say
 ## Known limitations
 
 1. MySQL data layer not implemented (see Database status).
-2. Live TensorFlow inference could not be executed on the integration machine:
-   the wheel installs, but the native DLL fails to initialize (`DllMain`
-   returned false). Smallest fixes: install the latest Microsoft Visual C++
-   Redistributable (x64), or run the AI venv on Python 3.11/3.12. Until then
-   the backend correctly reports `ai_model: unavailable` and stores reports
-   with an explicit uncertain status instead of inventing predictions.
+2. AI runtime constraint: use Python 3.11/3.12 with TensorFlow >= 2.16
+   (Keras 3). On this machine the verified combination is TensorFlow 2.17.0
+   under Python 3.11 (real inference executed for all seven classes — see
+   `reports/integration_inference_smoke.json`). Python 3.14 cannot initialize
+   TensorFlow's native DLL here, and TensorFlow 2.15 cannot load the Keras-3
+   `.keras` artifacts.
 3. USSD/IVR are provider-independent simulators; no telecom integration yet.
 4. Healing percent and severity fractions are labelled prototype visual
    estimates, not expert measurements.

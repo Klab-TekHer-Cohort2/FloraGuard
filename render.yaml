@@ -1,0 +1,30 @@
+# Render blueprint for the FloraGuard backend (free web service).
+# Frontend: deploy dist/ (npm run build) to Vercel/Netlify free tier with
+# VITE_API_BASE_URL set to the backend URL below after it is created.
+services:
+  - type: web
+    name: floraguard-api
+    runtime: python
+    plan: free
+    rootDir: /
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: FLORAGUARD_DATABASE_PATH
+        value: /var/data/floraguard.db
+      - key: FLORAGUARD_UPLOAD_DIR
+        value: /var/data/uploads
+      - key: FLORAGUARD_AREAS
+        value: Gishari Flower Park
+      - key: FLORAGUARD_CORS_ORIGINS
+        sync: false
+      - key: FLORAGUARD_AI_ENABLED
+        sync: false
+      - key: FLORAGUARD_PREDICTOR
+        sync: false
+    disk:
+      name: floraguard-data
+      mountPath: /var/data
+      sizeGB: 1

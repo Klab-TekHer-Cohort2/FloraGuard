@@ -1,0 +1,171 @@
+{
+  "active_model": {
+    "model_file": "models/floraguard_v2.keras",
+    "metadata_file": "models/floraguard_v2_metadata.json"
+  },
+  "classes_checked": 7,
+  "results": [
+    {
+      "class": "healthy",
+      "image": "data\\rose\\source\\healthy\\Fresh Leaf_1.jpg",
+      "backend_contract": {
+        "problem": "healthy",
+        "severity": "low",
+        "confidence": 0.9525,
+        "candidate_problem": null,
+        "model_version": "v2"
+      },
+      "top_class": "healthy",
+      "confidence": 0.9525,
+      "model_version": "v2",
+      "class_probabilities": {
+        "black_spot": 0.035709,
+        "downy_mildew": 0.002944,
+        "healthy": 0.95246,
+        "powdery_mildew": 0.005983,
+        "spider_mite": 0.001202,
+        "thrips": 0.001111,
+        "grey_mould": 0.00059
+      }
+    },
+    {
+      "class": "spider_mite",
+      "image": "data\\rose\\source\\spider_mite\\inat_103981290_0.jpg",
+      "backend_contract": {
+        "problem": "spider_mite",
+        "severity": "medium",
+        "confidence": 0.9874,
+        "candidate_problem": null,
+        "model_version": "v2"
+      },
+      "top_class": "spider_mite",
+      "confidence": 0.9874,
+      "model_version": "v2",
+      "class_probabilities": {
+        "black_spot": 0.00153,
+        "downy_mildew": 0.001402,
+        "healthy": 0.000346,
+        "powdery_mildew": 0.001751,
+        "spider_mite": 0.987409,
+        "thrips": 0.007453,
+        "grey_mould": 0.000109
+      }
+    },
+    {
+      "class": "thrips",
+      "image": "data\\rose\\source\\thrips\\inat_122223621_0.jpg",
+      "backend_contract": {
+        "problem": "thrips",
+        "severity": "high",
+        "confidence": 0.998,
+        "candidate_problem": null,
+        "model_version": "v2"
+      },
+      "top_class": "thrips",
+      "confidence": 0.998,
+      "model_version": "v2",
+      "class_probabilities": {
+        "black_spot": 0.000172,
+        "downy_mildew": 5.2e-05,
+        "healthy": 3.1e-05,
+        "powdery_mildew": 0.000226,
+        "spider_mite": 0.001303,
+        "thrips": 0.998028,
+        "grey_mould": 0.000187
+      }
+    },
+    {
+      "class": "powdery_mildew",
+      "image": "data\\rose\\source\\powdery_mildew\\inat_pm_112296600_0.jpg",
+      "backend_contract": {
+        "problem": "powdery_mildew",
+        "severity": "high",
+        "confidence": 0.8843,
+        "candidate_problem": null,
+        "model_version": "v2"
+      },
+      "top_class": "powdery_mildew",
+      "confidence": 0.8843,
+      "model_version": "v2",
+      "class_probabilities": {
+        "black_spot": 0.013958,
+        "downy_mildew": 0.074087,
+        "healthy": 0.015645,
+        "powdery_mildew": 0.88428,
+        "spider_mite": 0.00315,
+        "thrips": 0.003452,
+        "grey_mould": 0.005427
+      }
+    },
+    {
+      "class": "downy_mildew",
+      "image": "data\\rose\\source\\downy_mildew\\Downy_Mildew_1.jpg",
+      "backend_contract": {
+        "problem": "downy_mildew",
+        "severity": "high",
+        "confidence": 0.8299,
+        "candidate_problem": null,
+        "model_version": "v2"
+      },
+      "top_class": "downy_mildew",
+      "confidence": 0.8299,
+      "model_version": "v2",
+      "class_probabilities": {
+        "black_spot": 0.165947,
+        "downy_mildew": 0.829889,
+        "healthy": 0.003009,
+        "powdery_mildew": 0.000825,
+        "spider_mite": 0.000136,
+        "thrips": 9.9e-05,
+        "grey_mould": 9.6e-05
+      }
+    },
+    {
+      "class": "grey_mould",
+      "image": "data\\rose\\source\\grey_mould\\inat_10000649_0.jpg",
+      "backend_contract": {
+        "problem": "grey_mould",
+        "severity": "high",
+        "confidence": 0.9925,
+        "candidate_problem": null,
+        "model_version": "v2"
+      },
+      "top_class": "grey_mould",
+      "confidence": 0.9925,
+      "model_version": "v2",
+      "class_probabilities": {
+        "black_spot": 0.000504,
+        "downy_mildew": 0.000949,
+        "healthy": 0.000443,
+        "powdery_mildew": 0.004306,
+        "spider_mite": 0.000959,
+        "thrips": 0.000298,
+        "grey_mould": 0.992541
+      }
+    },
+    {
+      "class": "black_spot",
+      "image": "data\\rose\\source\\black_spot\\Black Spot_1.jpg",
+      "backend_contract": {
+        "problem": "black_spot",
+        "severity": "high",
+        "confidence": 0.9353,
+        "candidate_problem": null,
+        "model_version": "v2"
+      },
+      "top_class": "black_spot",
+      "confidence": 0.9353,
+      "model_version": "v2",
+      "class_probabilities": {
+        "black_spot": 0.935259,
+        "downy_mildew": 0.032335,
+        "healthy": 0.030645,
+        "powdery_mildew": 0.000625,
+        "spider_mite": 0.000694,
+        "thrips": 0.000368,
+        "grey_mould": 7.4e-05
+      }
+    }
+  ],
+  "failures": []
+}
