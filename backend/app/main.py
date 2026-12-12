@@ -88,7 +88,7 @@ def create_app(
     weather_service: OpenMeteoWeather | None = None,
 ) -> FastAPI:
     config = settings or Settings.from_env()
-    database = Database(config.database_path)
+    database = Database(config.database_path, database_url=config.database_url)
     database.initialize()
     config.upload_dir.mkdir(parents=True, exist_ok=True)
     predictor = Predictor(config, predict_function=predictor_function)
@@ -116,7 +116,7 @@ def create_app(
         
         # Test database connection
         try:
-            with database._connect() as conn:
+            with database.connect() as conn:
                 conn.execute("SELECT 1").fetchone()
             logger.info("Database connection: OK")
         except Exception as e:
@@ -187,7 +187,7 @@ def create_app(
         # Check if database is writable
         try:
             test_query = "SELECT COUNT(*) FROM reports LIMIT 1"
-            with database._connect() as conn:
+            with database.connect() as conn:
                 conn.execute(test_query).fetchone()
             database_writable = True
         except Exception as e:

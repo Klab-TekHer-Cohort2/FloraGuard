@@ -123,8 +123,25 @@ CREATE INDEX IF NOT EXISTS idx_case_checkins_case_taken
 
 
 class Database:
-    def __init__(self, path: str | Path):
-        self.path = str(path)
+    def __init__(self, path: str | Path, database_url: str | None = None):
+        if database_url:
+            scheme, _, location = database_url.partition("://")
+            normalized = scheme.lower()
+            if normalized == "sqlite":
+                if location in {":memory:", ""}:
+                    self.path = ":memory:"
+                else:
+                    cleaned = location.lstrip("/")
+                    self.path = cleaned if cleaned else ":memory:"
+            else:
+                raise RuntimeError(
+                    f"FLORAGUARD_DATABASE_URL scheme {normalized!r} requires the "
+                    "SQLAlchemy/MySQL data layer, which is not implemented in this "
+                    "release. Configure FLORAGUARD_DATABASE_PATH for the supported "
+                    "SQLite storage; see README for the documented MySQL migration path."
+                )
+        else:
+            self.path = str(path)
 
     def connect(self) -> sqlite3.Connection:
         if self.path != ":memory:":

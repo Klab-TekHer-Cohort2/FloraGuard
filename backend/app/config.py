@@ -58,6 +58,7 @@ class Settings:
     cors_origins: tuple[str, ...]
     ai_enabled: bool = False
     recovery_damage_threshold: float = 0.02
+    database_url: str | None = None
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -95,6 +96,7 @@ class Settings:
         return cls(
             database_path=database_path,
             upload_dir=upload_dir,
+            database_url=os.getenv("FLORAGUARD_DATABASE_URL") or None,
             areas=areas,
             area_coordinates=_area_coordinates(
                 os.getenv("FLORAGUARD_AREA_COORDINATES", "")

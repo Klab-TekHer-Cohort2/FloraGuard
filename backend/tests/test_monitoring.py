@@ -126,3 +126,20 @@ def test_progress_payload_carries_monitoring_fields():
     assert progress["status"] == "improving"
     assert progress["possibly_resolved"] is False
     assert progress["expert_review_requested"] is False
+
+
+def test_mysql_dsn_fails_fast_with_clear_error(tmp_path):
+    import pytest
+
+    from app.database import Database
+
+    with pytest.raises(RuntimeError) as excinfo:
+        Database(tmp_path / "floraguard.db", database_url="mysql+pymysql://u:p@h/db")
+    assert "SQLAlchemy/MySQL data layer" in str(excinfo.value)
+
+
+def test_sqlite_dsn_is_honoured(tmp_path):
+    from app.database import Database
+
+    database = Database(tmp_path / "ignored.db", database_url="sqlite:///:memory:")
+    assert database.path == ":memory:"

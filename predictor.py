@@ -55,9 +55,11 @@ def _resolve_model_bundle() -> tuple[Path, dict[str, Any]]:
         raise FileNotFoundError(f"Model metadata file not found: {manifest_path}")
     metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
     class_names = metadata.get("class_names")
-    if class_names != list(CLASS_NAMES):
+    if not isinstance(class_names, list) or not class_names:
+        raise ValueError("Model metadata must declare a non-empty class_names list.")
+    if set(class_names) != set(CLASS_NAMES):
         raise ValueError(
-            "Model metadata class_names must match the FloraGuard class order: "
+            "Model metadata class set must match the FloraGuard supported classes: "
             + ", ".join(CLASS_NAMES)
         )
     return model_path.resolve(), metadata
@@ -138,6 +140,7 @@ def predict_rose_problem(
 
     image = _load_image(photo_path)
     model_path, metadata = _resolve_model_bundle()
+    class_names = metadata["class_names"]
     image_size = tuple(metadata.get("image_size", IMAGE_SIZE))
     if (
         len(image_size) != 2
@@ -157,10 +160,10 @@ def predict_rose_problem(
         not isinstance(scores, (list, tuple))
         or len(scores) != 1
         or not isinstance(scores[0], (list, tuple))
-        or len(scores[0]) != len(CLASS_NAMES)
+        or len(scores[0]) != len(class_names)
     ):
         raise ValueError(
-            f"Model returned invalid output shape; expected (1, {len(CLASS_NAMES)})"
+            f"Model returned invalid output shape; expected (1, {len(class_names)})"
         )
     try:
         probabilities = [float(value) for value in scores[0]]
@@ -175,7 +178,7 @@ def predict_rose_problem(
 
     best_index = max(range(len(probabilities)), key=probabilities.__getitem__)
     confidence = float(probabilities[best_index])
-    candidate = CLASS_NAMES[best_index]
+    candidate = class_names[best_index]
     uncertain = confidence < threshold
     problem = "uncertain" if uncertain else candidate
     severity_result = estimate_severity(image, problem)
@@ -194,7 +197,7 @@ def predict_rose_problem(
         "confidence": round(confidence, 4),
         "class_probabilities": {
             class_name: round(probability, 6)
-            for class_name, probability in zip(CLASS_NAMES, probabilities)
+            for class_name, probability in zip(class_names, probabilities)
         },
         "uncertain": uncertain,
         "model_version": metadata.get("model_version", "legacy"),
