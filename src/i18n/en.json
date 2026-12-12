@@ -1,6 +1,5 @@
 {
   "_meta": "FloraGuard English translations. All keys must have a matching entry in rw.json.",
-
   "app": {
     "name": "FloraGuard",
     "tagline": "Spot rose problems early.",
@@ -8,7 +7,6 @@
     "demoData": "Demo data — not real",
     "demoDataDismiss": "Dismiss"
   },
-
   "nav": {
     "home": "Home",
     "check": "Check",
@@ -26,7 +24,6 @@
     "switchRole": "Switch role",
     "logoAlt": "FloraGuard logo — go to home"
   },
-
   "header": {
     "languageSwitcher": "Change language",
     "themeSwitcher": "Toggle dark mode",
@@ -36,12 +33,10 @@
     "roleGrowerShort": "Grower",
     "roleManagerShort": "Manager"
   },
-
   "offline": {
     "banner": "You are offline. Changes will sync when you reconnect.",
     "savedToQueue": "Saved — will send when back online."
   },
-
   "common": {
     "loading": "Loading…",
     "error": "Something went wrong.",
@@ -116,7 +111,6 @@
       "blackSpot": "Black spot"
     }
   },
-
   "welcome": {
     "hero": {
       "headline": "Spot rose problems early. Protect your neighbours.",
@@ -198,7 +192,6 @@
       "version": "Version"
     }
   },
-
   "grower": {
     "home": {
       "title": "My area",
@@ -325,7 +318,6 @@
       "generalGuidance": "Inspect plants carefully and contact a local agronomist if you see concerning symptoms."
     }
   },
-
   "dashboard": {
     "overview": {
       "title": "Overview",
@@ -497,7 +489,6 @@
     "reportConfirmed": "Confirmed",
     "reportDismissed": "Dismissed"
   },
-
   "about": {
     "title": "About FloraGuard",
     "intro": "FloraGuard helps rose growers in Rwanda submit photo reports and follow area-level risk indicators.",
@@ -508,13 +499,11 @@
     "version": "Version",
     "backHome": "Go to home"
   },
-
   "notFound": {
     "title": "Page not found",
     "message": "The page you are looking for does not exist.",
     "backHome": "Go to home"
   },
-
   "emptyState": {
     "noReports": {
       "title": "No reports yet",
@@ -532,7 +521,6 @@
       "action": "Try again"
     }
   },
-
   "errors": {
     "generic": "Something went wrong. Please try again.",
     "network": "Cannot reach the server. Check your connection.",
@@ -544,7 +532,6 @@
     "offline": "You are offline. This action will work when you reconnect.",
     "ariaError": "Error message"
   },
-
   "aria": {
     "loading": "Loading, please wait",
     "loadingData": "Loading data",
@@ -570,7 +557,6 @@
     "collapseNavigation": "Collapse navigation",
     "expandNavigation": "Expand navigation"
   },
-
   "toast": {
     "reportShared": "Report shared with the community.",
     "reportSaved": "Saved — will send when back online.",
@@ -582,12 +568,10 @@
     "error": "Something went wrong. Please try again.",
     "offline": "You are offline."
   },
-
   "language": {
     "en": "English",
     "rw": "Kinyarwanda"
   },
-
   "recovery": {
     "eyebrow": "Recovery tracker",
     "status": {
@@ -737,6 +721,18 @@
       "byProblem": "Cases by problem",
       "byZone": "Cases by zone",
       "empty": "No recovery cases recorded yet."
+    },
+    "monitoring": {
+      "title": "Latest change assessment",
+      "direction": {
+        "IMPROVING": "Improving",
+        "STABLE": "Stable",
+        "WORSENING": "Worsening",
+        "UNKNOWN": "Unknown — assessment unavailable"
+      },
+      "possiblyResolved": "Two consecutive healthy check-ins — possibly resolved (confirm with an agronomist; this is not a confirmed recovery).",
+      "expertReview": "Two consecutive check-ins could not be assessed — expert review recommended.",
+      "pending": "Add another check-in to compare against the previous assessment."
     }
   }
 }

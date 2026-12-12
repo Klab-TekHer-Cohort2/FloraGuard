@@ -126,6 +126,10 @@ class CaseResponse(BaseModel):
     recovery_threshold: float
     advice: RecoveryAdviceResponse
     checkins: list[CaseCheckinResponse]
+    change_direction: str | None = None
+    change_summary: str | None = None
+    possibly_resolved: bool = False
+    expert_review_requested: bool = False
     report_created: bool | None = None
     problem_change_detected: bool | None = None
     initial_report_id: int | None = None

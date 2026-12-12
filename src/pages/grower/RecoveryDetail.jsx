@@ -417,6 +417,27 @@ export default function RecoveryDetail() {
         </Card>
       )}
 
+      {caseData.changeDirection && (
+        <Card className="fg-monitor-card">
+          <span className="fg-eyebrow">{t('recovery.monitoring.title')}</span>
+          <h2 className="fg-healing-headline">
+            {t(`recovery.monitoring.direction.${caseData.changeDirection}`)}
+          </h2>
+          {caseData.changeSummary && (
+            <p className="text-muted">{caseData.changeSummary}</p>
+          )}
+          {caseData.possiblyResolved && (
+            <p className="fg-monitor-flag fg-monitor-flag-healthy">
+              <Sprout size={16} /> {t('recovery.monitoring.possiblyResolved')}
+            </p>
+          )}
+          {caseData.expertReviewRequested && (
+            <p className="fg-monitor-flag fg-monitor-flag-review">
+              <ShieldAlert size={16} /> {t('recovery.monitoring.expertReview')}
+            </p>
+          )}
+        </Card>
+      )}
       <section className="fg-recovery-summary-grid">
         <Card className="fg-healing-card">
           <span className="fg-eyebrow">{t('recovery.detail.healingCardTitle')}</span>

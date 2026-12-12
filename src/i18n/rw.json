@@ -1,6 +1,5 @@
 {
-  "_meta": "Kinyarwanda translations — keys marked TODO-native-review need review by a native speaker.",
-
+  "_meta": "Kinyarwanda translations — remaining values still benefit from review by a native speaker.",
   "app": {
     "name": "FloraGuard",
     "tagline": "Kurinda amaroza yawe",
@@ -8,11 +7,10 @@
     "demoData": "Iyi ni data yo kugerageza",
     "demoDataDismiss": "Ndabyumva"
   },
-
   "nav": {
     "home": "Ahabanza",
     "check": "Suzuma",
-    "recovery": "TODO-native-review",
+    "recovery": "Isubiriza",
     "map": "Ikarita",
     "alerts": "Imenyesha",
     "overview": "Incamake",
@@ -26,7 +24,6 @@
     "switchRole": "Hindura uruhare",
     "logoAlt": "Ifoto ya FloraGuard"
   },
-
   "header": {
     "languageSwitcher": "Hindura ururimi",
     "themeSwitcher": "Hindura insanganyamatsiko",
@@ -36,12 +33,10 @@
     "roleGrowerShort": "Umuhinzi",
     "roleManagerShort": "Umuyobozi"
   },
-
   "offline": {
     "banner": "Nta enterineti. Raporo yawe izabikwa.",
     "savedToQueue": "Byabitswe kuri akazu"
   },
-
   "common": {
     "loading": "Birimo gutangura",
     "error": "Ikosa",
@@ -116,7 +111,6 @@
       "blackSpot": "Imbeba nzizi"
     }
   },
-
   "welcome": {
     "hero": {
       "headline": "Kurinda amaroza yawe hamwe na AI",
@@ -198,7 +192,6 @@
       "version": "Verisiyo"
     }
   },
-
   "grower": {
     "home": {
       "title": "Agace kange",
@@ -325,7 +318,6 @@
       "generalGuidance": "Inama rusange"
     }
   },
-
   "dashboard": {
     "overview": {
       "title": "Incamake",
@@ -497,7 +489,6 @@
     "reportConfirmed": "Raporo yemejwe",
     "reportDismissed": "Raporo yanzwe"
   },
-
   "about": {
     "title": "Ibyerekeye FloraGuard",
     "intro": "FloraGuard ni aplikasiyo ikoresha ubuhanga bwa AI kugira ngo ifashe abahinzi b'amaroza menya indwara vuba.",
@@ -508,13 +499,11 @@
     "version": "Verisiyo",
     "backHome": "Subira ahabanza"
   },
-
   "notFound": {
     "title": "Paji itabonetse",
     "message": "Paji ushaka ntiyabonetse. Subira ahabanza cyangwa gerageza gushaka ibindi.",
     "backHome": "Subira ahabanza"
   },
-
   "emptyState": {
     "noReports": {
       "title": "Nta raporo",
@@ -532,7 +521,6 @@
       "action": "Ongera ugerageze"
     }
   },
-
   "errors": {
     "generic": "Ikosa ryabaye. Ongera ugerageze.",
     "network": "Ikibazo cy'enterineti. Reba niba uri kuri enterineti.",
@@ -544,7 +532,6 @@
     "offline": "Nta enterineti. Raporo yawe izabikwa.",
     "ariaError": "Ikosa ryabaye"
   },
-
   "aria": {
     "loading": "Birimo gutangura",
     "loadingData": "Birimo gutangura amakuru",
@@ -570,7 +557,6 @@
     "collapseNavigation": "Finyika navigasiyo",
     "expandNavigation": "Kurura navigasiyo"
   },
-
   "toast": {
     "reportShared": "Raporo yoherejwe neza",
     "reportSaved": "Raporo yabitswe neza",
@@ -582,161 +568,171 @@
     "error": "Ikosa ryabaye",
     "offline": "Nta enterineti"
   },
-
   "language": {
     "en": "Icyongereza",
     "rw": "Ikinyarwanda"
   },
-
   "recovery": {
-    "eyebrow": "TODO-native-review",
+    "eyebrow": "Gukurikirana isubiriza",
     "status": {
-      "active": "TODO-native-review",
-      "improving": "TODO-native-review",
-      "stalled": "TODO-native-review",
-      "worsening": "TODO-native-review",
-      "recovered": "TODO-native-review",
-      "closed": "TODO-native-review"
+      "active": "Gikora",
+      "improving": "Ari korohera",
+      "stalled": "Yahagaritse",
+      "worsening": "Ari kiyongera",
+      "recovered": "Yasubiwemo ubwatsi",
+      "closed": "Yafunzwe"
     },
     "reliability": {
-      "low": "TODO-native-review",
-      "moderate": "TODO-native-review"
+      "low": "Ubwizero budakomeye",
+      "moderate": "Ubwizero buringaniye"
     },
     "reliabilityReasons": {
-      "near_zero_baseline": "TODO-native-review",
-      "ai_model_unavailable": "TODO-native-review",
-      "brightness_difference": "TODO-native-review",
-      "colour_balance_difference": "TODO-native-review",
-      "no_checkins": "TODO-native-review"
+      "near_zero_baseline": "Ifoto ya mbere yerekanye ibimenyetso bike cyane",
+      "ai_model_unavailable": "Modelo ya AI ntiboneka",
+      "brightness_difference": "Itandukaniro ry'urumuri hagati y'amafoto",
+      "colour_balance_difference": "Impinduka y'ibara hagati y'amafoto",
+      "no_checkins": "Nta makuru y'ikurikirana yanditswe"
     },
     "practices": {
-      "pruned_infected_parts": "TODO-native-review",
-      "adjusted_watering": "TODO-native-review",
-      "improved_airflow": "TODO-native-review",
-      "cleaned_tools": "TODO-native-review",
-      "removed_fallen_debris": "TODO-native-review",
-      "consulted_agronomist": "TODO-native-review",
-      "monitored_only": "TODO-native-review"
+      "pruned_infected_parts": "Banyagije kandi batse ibyagize uburwayi",
+      "adjusted_watering": "Banyoye mu mpima (badahishje amazi hejuru)",
+      "improved_airflow": "Baneye intera n'umwuka",
+      "cleaned_tools": "Basukije ibikoresho byo gutema",
+      "removed_fallen_debris": "Batse ibyari byarahuye",
+      "consulted_agronomist": "Bahunze umuhanga w'ubuhinzi",
+      "monitored_only": "Gukurikirana gusa"
     },
     "tips": {
-      "title": "TODO-native-review",
-      "sameAngle": "TODO-native-review",
-      "daylight": "TODO-native-review",
-      "sameLeaf": "TODO-native-review"
+      "title": "Inama zo kufata amafoto ahungana",
+      "sameAngle": "Koresha intera n'akamera kimwe buri ukurikirana",
+      "daylight": "Fata amafoto ku muruhu w'izuba atavanzemo cybane",
+      "sameLeaf": "Erekana urubabi cyangwa isi rimwe ryagaragaye"
     },
     "offline": {
-      "pendingTitle": "TODO-native-review",
-      "pendingMessage": "TODO-native-review",
-      "queuedCount": "TODO-native-review",
-      "queuedToast": "TODO-native-review",
-      "syncedToast": "TODO-native-review",
-      "saveButton": "TODO-native-review"
+      "pendingTitle": "{{count}} y'ikurikirana iri mu kubikwa idatanzwe",
+      "pendingMessage": "Yabitswe kuri iki gikoresho; izoherezwa iyo uhujwe n'interineti.",
+      "queuedCount": "{{count}} iri mu kwerekeza",
+      "queuedToast": "Ikurikirana ryabitswe kuri iki gikoresho; ryoherezwa iyo uhujwe.",
+      "syncedToast": "{{count}} y'ikurikirana ryoherejwe.",
+      "saveButton": "Bika ikurikirana aho nta interineti"
     },
     "list": {
-      "title": "TODO-native-review",
-      "subtitle": "TODO-native-review",
-      "startCase": "TODO-native-review",
-      "deviceOnlyTitle": "TODO-native-review",
-      "deviceOnlyMessage": "TODO-native-review",
-      "deviceOnlyShort": "TODO-native-review",
-      "lookupLabel": "TODO-native-review",
-      "lookupPlaceholder": "TODO-native-review",
-      "lookupButton": "TODO-native-review",
-      "emptyTitle": "TODO-native-review",
-      "emptyMessage": "TODO-native-review",
-      "checkinCount": "TODO-native-review",
-      "checkDue": "TODO-native-review",
-      "openCase": "TODO-native-review"
+      "title": "Ibipimo byanjye by'isubiriza",
+      "subtitle": "Gukurikirana ikimera kimwe buri minsi 3–7.",
+      "startCase": "Tangira igipimo cy'isubiriza",
+      "deviceOnlyTitle": "Byabitswe kuri iki gikoresho gusa",
+      "deviceOnlyMessage": "Ikode z'ibipimo n'ubufunguzi bwa nyirabyo bibitswe muri iyi browser; gusiba ibya browser bisiba urutonde.",
+      "deviceOnlyShort": "Ubufunguzi bw'igipimo bwabitswe kuri iki gikoresho gusa.",
+      "lookupLabel": "Fungura igipimo ukoresheje kode",
+      "lookupPlaceholder": "urugero: FG-A2B3C4",
+      "lookupButton": "Fungura igipimo",
+      "emptyTitle": "Nta bipimo by'isubiriza kuri iki gikoresho",
+      "emptyMessage": "Fata ifoto ya mbere y'ikimera cyangwa igice cyagaragaye uburwayi kugira ngo ukurikirane impinduka.",
+      "checkinCount": "{{count}} y'ikurikirana",
+      "checkDue": "Ikurikirana rirasabwa",
+      "openCase": "Reba uko bigenda"
     },
     "new": {
-      "backToList": "TODO-native-review",
-      "title": "TODO-native-review",
-      "subtitle": "TODO-native-review",
-      "aiUnavailableNote": "TODO-native-review",
-      "offlineBlockedTitle": "TODO-native-review",
-      "offlineBlocked": "TODO-native-review",
-      "photoLabel": "TODO-native-review",
-      "photoRequired": "TODO-native-review",
-      "problemLabel": "TODO-native-review",
-      "problemHint": "TODO-native-review",
-      "zonePrivacyHint": "TODO-native-review",
-      "submitButton": "TODO-native-review",
-      "createSuccess": "TODO-native-review"
+      "backToList": "Subira ku bipimo byanjye",
+      "title": "Tangira igipimo cy'isubiriza",
+      "subtitle": "Fata ifoto ya mbere y'ikimera kimwe hanyuma wemeze ikibazo.",
+      "aiUnavailableNote": "Nta modelo ya AI ihujwe; emeza ikibazo cya rose mu buryo ubwite hasi kutangira gukurikirana.",
+      "offlineBlockedTitle": "Huzwa interineti gutangira igipimo gishya",
+      "offlineBlocked": "Gutangira igipimo gishya bisaba umurongo; seriveri itange kode yawe. Ikurikirana rishobora gukorwa nta interineti.",
+      "photoLabel": "Ifoto ya mbere",
+      "photoRequired": "Hitamo ifoto mbere yo komeza.",
+      "problemLabel": "Ikibazo cya rose cyemejwe",
+      "problemHint": "Hitamo ikibazo wabonye cyangwa umuhanga w'ubuhinzi yabonye.",
+      "zonePrivacyHint": "Akarere gatu gusa — nta izina ry'urugo cyangwa GPS.",
+      "submitButton": "Tangira gukurikirana igipimo",
+      "createSuccess": "Igipimo {{code}} cyatangiwe."
     },
     "checkin": {
-      "formTitle": "TODO-native-review",
-      "formSubtitle": "TODO-native-review",
-      "photoLabel": "TODO-native-review",
-      "newSpotsQuestion": "TODO-native-review",
-      "infectedPartsRemoved": "TODO-native-review",
-      "actionsTaken": "TODO-native-review",
-      "noteLabel": "TODO-native-review",
-      "notePlaceholder": "TODO-native-review",
-      "submitButton": "TODO-native-review",
-      "savedToast": "TODO-native-review"
+      "formTitle": "Ongeraho ikurikirana",
+      "formSubtitle": "Byagacwa buri minsi 3–7 ku kimera kimwe.",
+      "photoLabel": "Ifoto y'ikurikirana",
+      "newSpotsQuestion": "Haba hari ibimenyetso bishya byagaragaye?",
+      "infectedPartsRemoved": "Haba imbabi cyangwa intabyo byanyagijwe byakanitswe?",
+      "actionsTaken": "Ibikorwa by'ubwiza byakozwe kuva aho herutse",
+      "noteLabel": "Ibisobanuro by'uruhushya",
+      "notePlaceholder": "Ibyo wabonye ku bihingwa bishya, ikirere, cyangwa gutema",
+      "submitButton": "Bika ikurikirana",
+      "savedToast": "Ikurikirana ryanditswe."
     },
     "detail": {
-      "startedOn": "TODO-native-review",
-      "addCheckinButton": "TODO-native-review",
-      "deleteButton": "TODO-native-review",
-      "notFoundTitle": "TODO-native-review",
-      "aiFallbackNotice": "TODO-native-review",
-      "healingCardTitle": "TODO-native-review",
-      "healingSummary": "TODO-native-review",
-      "notEnoughDamage": "TODO-native-review",
-      "baselineDamage": "TODO-native-review",
-      "latestDamage": "TODO-native-review",
-      "nextCheckTitle": "TODO-native-review",
-      "recoveredTitle": "TODO-native-review",
-      "recoveredSubtitle": "TODO-native-review",
-      "checkOverdue": "TODO-native-review",
-      "checkWindowNote": "TODO-native-review",
-      "trendTitle": "TODO-native-review",
-      "trendSubtitle": "TODO-native-review",
-      "chartAria": "TODO-native-review",
-      "targetThreshold": "TODO-native-review",
-      "compareTitle": "TODO-native-review",
-      "compareSubtitle": "TODO-native-review",
-      "firstPhoto": "TODO-native-review",
-      "latestPhoto": "TODO-native-review",
-      "firstPhotoAlt": "TODO-native-review",
-      "latestPhotoAlt": "TODO-native-review",
-      "compareSliderLabel": "TODO-native-review",
-      "compareSliderAria": "TODO-native-review",
-      "timelineTitle": "TODO-native-review",
-      "checkinPhotoAlt": "TODO-native-review",
-      "visibleDamageValue": "TODO-native-review",
-      "newSpotsYes": "TODO-native-review",
-      "newSpotsNo": "TODO-native-review",
-      "infectedRemovedYes": "TODO-native-review",
-      "deleteModalTitle": "TODO-native-review",
-      "deleteModalMessage": "TODO-native-review",
-      "secretInputLabel": "TODO-native-review",
-      "secretInputPlaceholder": "TODO-native-review",
-      "deleteConfirmButton": "TODO-native-review",
-      "secretRequired": "TODO-native-review",
-      "deletedToast": "TODO-native-review"
+      "startedOn": "Yatangiye ku {{date}}",
+      "addCheckinButton": "Ongeraho ikurikirana",
+      "deleteButton": "Siba igipimo",
+      "notFoundTitle": "Igipimo nticyashoboye kuboneka",
+      "aiFallbackNotice": "Imenyekanisha rya AI ntiryagenze neza; ibimenyetso bipimwe ukoresheje ikibazo wemeje ({{problem}}).",
+      "healingCardTitle": "Ikigereranyo cy'isubiriza",
+      "healingSummary": "Ibimenyetso byagabanyijwe na {{percent}}% kuva ifoto ya mbere",
+      "notEnoughDamage": "Nta bimenyetso bihagije bapimwe",
+      "baselineDamage": "Ifoto ya mbere",
+      "latestDamage": "Ifoto iherutse",
+      "nextCheckTitle": "Ikurikirana rikurikira",
+      "recoveredTitle": "Ibisabwa by'isubiriza byuzuwe",
+      "recoveredSubtitle": "Ikurikirana indanga byerekanye ibimenyetso bike kandi nta bishya byagaragaye.",
+      "checkOverdue": "Ikurikirana rirasabwa — fata ifoto iyo ubishoboye.",
+      "checkWindowNote": "Byagacwa buri minsi 3–7 ku cyerekezo kimwe.",
+      "trendTitle": "Ibimenyetso ku gihe",
+      "trendSubtitle": "Ijanisha rya pixele zerekana ibimenyetso buri ukurikirana.",
+      "chartAria": "Ichati y'urubibi y'ibimenyetso ku kurikirana",
+      "targetThreshold": "Intumbi < {{value}}%",
+      "compareTitle": "Igereranya mbere na nyuma",
+      "compareSubtitle": "Kanda ku mutwara kugereranya ifoto ya mbere n'iherutse.",
+      "firstPhoto": "Iya mbere",
+      "latestPhoto": "Iherutse",
+      "firstPhotoAlt": "Ifoto ya mbere y'igipimo",
+      "latestPhotoAlt": "Ifoto iherutse y'ikurikirana",
+      "compareSliderLabel": "Gereranya ya mbere n'iherutse",
+      "compareSliderAria": "Umutwara wo kugereranya amafoto",
+      "timelineTitle": "Urutonde rw'ikurikirana",
+      "checkinPhotoAlt": "Ifoto y'ikurikirana {{n}}",
+      "visibleDamageValue": "Ibimenyetso bigaragara: {{value}}%",
+      "newSpotsYes": "Byagaragajwe ko hari ibimenyetso bishya",
+      "newSpotsNo": "Nta bimenyetso bishya",
+      "infectedRemovedYes": "Ibyagize uburwayi byanyagijwe",
+      "deleteModalTitle": "Siba iki gipimo?",
+      "deleteModalMessage": "Ibi bisiba burundu igipimo n'amafoto y'ikurikirana kuri seriveri.",
+      "secretInputLabel": "Ubufunguzi bwa nyirabyo (bwabitswe ku gikoresho cyatangiye)",
+      "secretInputPlaceholder": "Shyira ubufunguzi",
+      "deleteConfirmButton": "Yego, siba igipimo",
+      "secretRequired": "Ubufunguzi bwa nyirabyo busabwa kugira ngo usibe iki gipimo.",
+      "deletedToast": "Igipimo n'amafoto byasibwe."
     },
     "advice": {
-      "title": "TODO-native-review",
-      "agronomistTitle": "TODO-native-review",
-      "signsTitle": "TODO-native-review",
-      "signsSubtitle": "TODO-native-review"
+      "title": "Inama z'ubwiza n'isuku",
+      "agronomistTitle": "Kohereza ku muhanga w'ubuhinzi",
+      "signsTitle": "Ibimenyetso by'isubiriza ryuzuye",
+      "signsSubtitle": "Ibara bya mbabi bishobora kumara; reba ibihingwa bishya byiza."
     },
     "dashboard": {
-      "workspace": "TODO-native-review",
-      "title": "TODO-native-review",
-      "subtitle": "TODO-native-review",
-      "privacyTitle": "TODO-native-review",
-      "privacyMessage": "TODO-native-review",
-      "activeCases": "TODO-native-review",
-      "totalCases": "TODO-native-review",
-      "casesUnit": "TODO-native-review",
-      "medianDays": "TODO-native-review",
-      "medianDaysUnit": "TODO-native-review",
-      "byProblem": "TODO-native-review",
-      "byZone": "TODO-native-review",
-      "empty": "TODO-native-review"
+      "workspace": "Imiterere y'isubiriza rusange",
+      "title": "Isubiriza mu rusange",
+      "subtitle": "Imibare idatanga izina ku dutu dukurikiranijwe.",
+      "privacyTitle": "Imibare y'ibonera gusa",
+      "privacyMessage": "Nta kode, amazina y'imirimo, amafoto cyangwa GPS zigaragara kuri dashboard.",
+      "activeCases": "Ibipimo bikora",
+      "totalCases": "{{count}} by'ibipimo",
+      "casesUnit": "ibipimo",
+      "medianDays": "Iminsi y'ibanze y'isubiriza",
+      "medianDaysUnit": "iminsi (ibipimo byasubirijwe)",
+      "byProblem": "Ibipimo ukurikuye ikibazo",
+      "byZone": "Ibipimo ukurikuye akarere",
+      "empty": "Nta bipimo by'isubiriza byanditswe kugeza ubu."
+    },
+    "monitoring": {
+      "title": "Igereranya rya nyuma ry'impinduka",
+      "direction": {
+        "IMPROVING": "Ari korohera",
+        "STABLE": "Nta mpinduka ikaze",
+        "WORSENING": "Ari kiyongera",
+        "UNKNOWN": "Kitazwi — ipimo ryafunzwe"
+      },
+      "possiblyResolved": "Ikurikirana ribiri indanga byerekana ubwatsi — hashobora kuba byasubirijwe (emeza n'umuhanga w'ubuhinzi; si isubiriza ryemejwe).",
+      "expertReview": "Ikurikirana ribiri ntibyashoboye kupimwa — sagura umuhanga w'ubuhinzi.",
+      "pending": "Bika ifoto zindi kandi uongere ukgereranye."
     }
   }
 }

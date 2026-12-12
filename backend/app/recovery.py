@@ -5,6 +5,7 @@ from typing import Any
 
 from PIL import Image, ImageStat
 
+from .monitoring import evaluate_monitoring, map_monitoring_status
 from .recovery_advice import DEFAULT_RECHECK_DAYS, get_recovery_advice
 
 CASE_PROBLEM_CLASSES = (
@@ -240,6 +241,7 @@ def evaluate_case_progress(
     """Compute complete healing metrics, status, reliability, and advice for a case."""
     ordered = _sorted_checkins(checkins)
     advice = get_recovery_advice(problem)
+    monitoring = evaluate_monitoring(checkins, problem)
 
     if not ordered:
         return {
@@ -256,6 +258,10 @@ def evaluate_case_progress(
             "next_check_due": None,
             "advice": advice,
             "recovery_threshold": recovery_threshold,
+            "change_direction": monitoring["change_direction"],
+            "change_summary": monitoring["change_summary"],
+            "possibly_resolved": monitoring["possibly_resolved"],
+            "expert_review_requested": monitoring["expert_review_requested"],
         }
 
     baseline_fraction = float(ordered[0]["damage_fraction"])
@@ -268,6 +274,7 @@ def evaluate_case_progress(
         recovery_threshold=recovery_threshold,
         current_status=current_status,
     )
+    status = map_monitoring_status(status, monitoring["change_direction"])
     reliability, reliability_reasons = assess_reliability(
         ordered, baseline_fraction, min_baseline=min_baseline
     )
@@ -291,4 +298,8 @@ def evaluate_case_progress(
         "next_check_due": next_check_due,
         "advice": advice,
         "recovery_threshold": recovery_threshold,
+        "change_direction": monitoring["change_direction"],
+        "change_summary": monitoring["change_summary"],
+        "possibly_resolved": monitoring["possibly_resolved"],
+        "expert_review_requested": monitoring["expert_review_requested"],
     }
