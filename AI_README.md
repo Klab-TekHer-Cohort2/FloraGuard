@@ -11,11 +11,36 @@ visual-coverage estimate until expert-labelled severity data is available.
   `powdery_mildew`, `downy_mildew`, `grey_mould`, and `black_spot`.
 - The existing model design is MobileNetV2 transfer learning, initialized from
   ImageNet weights, with a 224 x 224 input and a seven-class softmax output.
-- No rose dataset, trained weights, or prior evaluation results were present
-  when the AI pipeline was inspected. No photographs, metrics, or expert review
-  claims have been fabricated.
-- The source-manifest template currently has zero image rows. Add real,
-  reviewed images and provenance before attempting a split or training.
+- 400 images are present from [Multifaceted Rose Leaf Disease Dataset
+  for AI-Driven Plant Pathology v3](https://data.mendeley.com/datasets/8jtfk9szbg/3)
+  by MD Hasan Ahmad: 100 each for
+  `black_spot`, `downy_mildew`, `healthy`, and `powdery_mildew`. The source
+  describes these as rose-leaf images and separates its original images from
+  augmented images; the imported files are from the original-image folders.
+- A visual audit found the 400 Mendeley images to be leaf-focused: no rose
+  blooms or whole rose plants were observed. The multi-scope policy permits
+  leaf images for supported leaf-disease classes; scope alone does not reject
+  them. The source describes rose leaves, but does not independently verify
+  every leaf's botanical identity.
+- `spider_mite`, `thrips`, and `grey_mould` each have zero images. The source's
+  `Insect hole` class was not mapped to any of them.
+- Dataset validation found 400 valid images (all 1024 x 1024), no corrupt or
+  invalid images, no exact duplicate groups, and nine possible near-duplicate
+  pairs involving 18 images. These are possible, not confirmed, duplicates and
+  remain flagged for manual review. Some powdery-mildew images visibly contain
+  Alamy watermarks; the exact per-image count and underlying rights are
+  unresolved, so that class is flagged for provenance review.
+- The manifest contains one row per image with source metadata, original and
+  mapped class, scope, SHA-256, dimensions, and review flags. Its
+  `source_verified` value records source/checksum verification, not expert
+  review. The source provides no per-image capture groups. The splitter uses
+  stratified fallback splitting and keeps duplicate clusters together, while
+  reporting that capture-level independence cannot be established.
+- The dataset is **not ready for training**: `spider_mite`, `thrips`, and
+  `grey_mould` have no verified examples; existing rows remain blocked by
+  image/duplicate and rights/watermark review; and 100 originals per class is
+  not met for the missing classes. No split, trained weights, or evaluation
+  results exist. Leaf scope is permitted for the compatible disease classes.
 - Until a model is trained and activated, an integrating backend should keep
   its own marked mock predictor.
 
@@ -28,8 +53,8 @@ The AI/Data implementation remains at the project root rather than being
 duplicated under another `ai_ml/src` tree:
 
 ```text
-data/rose/source/      genuine labelled source images (currently empty)
-data/rose/             source manifest and generated group-aware split manifest
+data/rose/source/      400 rose-leaf images across four of seven classes
+data/rose/             source manifest; no split has been created
 models/                versioned model and evaluation outputs (currently empty)
 experiments/           append-only experiment log
 notebooks/             Colab/VS Code training notebook
@@ -60,15 +85,16 @@ that first training run needs network access.
 ## Prepare and check the dataset
 
 Place genuine, correctly labelled images under `data/rose/source/<class>/`.
-Use only the seven supported class folder names. Do not copy test fixtures or
-sample/demo images into the real training dataset.
+Use only the seven supported class folder names and the documented
+class-specific image scopes in [DATASET.md](./DATASET.md). Disease evidence
+may appear on leaves, buds, stems, or flowers depending on the class; do not
+force every example to show a bloom. Do not copy test fixtures or sample/demo
+images into the real training dataset.
 
-For each image, add a row to `data/rose/source_manifest.csv`. Use a stable
-`group_id` for every photo of the same plant or photo session, set
-`group_basis` to `plant_record` or `session_record`, and cite the supporting
-record in `group_evidence_ref`. Record source type, source name, licence,
-source URL where applicable, and actual review status. Never invent group
-records or treat the manifest as proof that an expert review happened.
+For each image, add a row to `data/rose/source_manifest.csv`. Record source
+type/name/URL/licence, original and mapped class, label support, image scope,
+group ID, checksum, dimensions, source verification, duplicate status, and
+review status/flags. The source manifest is not proof of expert validation.
 
 Generate quality reports without changing or deleting any images:
 
@@ -83,7 +109,7 @@ corrupted/unsupported files, exact and possible near-duplicates, small images,
 class imbalance, and a heuristic blur flag. Review flagged images manually;
 the blur screen is not an expert judgement.
 
-Create a reproducible 70/15/15 group-aware split manifest:
+Create a reproducible 70/15/15 split manifest:
 
 ```powershell
 python dataset_tools.py split `
@@ -95,22 +121,21 @@ python dataset_tools.py split `
 ```
 
 `--source-manifest` must be the CSV **file**, not the `data/rose/` directory.
-The checked-in file has the required header but currently has zero image rows.
-Add one row per source image using the columns described in [DATASET.md](./DATASET.md).
+The current manifest is not training-ready even though the leaf scopes are
+compatible with several classes. See [DATASET.md](./DATASET.md) for source
+mapping, review blockers, and actual class inventory.
 
 This implementation intentionally writes paths and assignments to
 `data/rose/split_manifest.csv`; it does not copy photos or create
 `train/validation/test` directories. The trainer reads that manifest directly,
-avoiding duplicate image files. It refuses to split invalid data or flagged
-images not explicitly reviewed, and requires enough distinct groups for every
-class to appear in each split. Its JSON summary contains actual per-class
-counts for train, validation, and test. Exact and near-duplicate photos are
-kept in the same split. The test set is read only after training finishes; it
-is never used for fitting or callbacks. Keep related photos in one `group_id`
-to prevent leakage. The split manifest preserves each source group and its
-record reference, as well as `review_status`; training rejects missing
-provenance or any status other than `expert_reviewed`. References are checked
-for consistency but are not independently authenticated.
+avoiding duplicate image files. It refuses to split invalid data, unsupported
+scopes or labels, unverified sources, unresolved watermarks, and images still
+pending review. When documented capture groups exist, it keeps them together;
+when unavailable, it uses seeded stratification and keeps exact/near-duplicate
+clusters together. That fallback cannot prove capture-level independence.
+Its JSON summary contains actual per-class counts for train, validation, and
+test. The test set is read only after training finishes; it is never used for
+fitting or callbacks.
 
 ## Train and evaluate
 
@@ -175,9 +200,10 @@ Alternatively, set `FLORAGUARD_MODEL_PATH=models/floraguard_v1.keras` to select
 a particular model. `train_model.py --activate` is also available when you
 explicitly want a newly trained version to become active immediately.
 
-Training requires the reviewed group-aware split manifest. Legacy
-`train/validation/test` folders without it are rejected because source-group
-provenance and expert-review status cannot be checked.
+The trainer also accepts an existing `train/validation/test` folder layout when
+no split manifest exists. In that case, the group provenance cannot be checked;
+the manifest workflow above is preferred because it can verify source metadata,
+split assignments, and duplicate-cluster isolation.
 
 ## Predict a photograph
 

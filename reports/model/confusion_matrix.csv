@@ -1,0 +1,8 @@
+actual\predicted,black_spot,downy_mildew,healthy,powdery_mildew,spider_mite,thrips,grey_mould
+black_spot,20,5,2,0,0,0,0
+downy_mildew,2,29,0,0,0,0,0
+healthy,2,0,22,0,0,0,0
+powdery_mildew,0,0,1,15,0,1,0
+spider_mite,0,0,0,0,43,1,0
+thrips,0,0,0,0,2,50,1
+grey_mould,0,0,0,0,1,0,40

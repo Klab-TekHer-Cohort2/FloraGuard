@@ -1,0 +1,1454 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796323247.929710   24412 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796323258.933257   24412 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1796323261.475515   24412 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+G:\codes\FloweraAI\.venv\Lib\site-packages\keras\src\trainers\epoch_iterator.py:74: UserWarning: `shuffle=True` was passed, but will be ignored since the data `x` was provided as a tf.data.Dataset. The Dataset is expected to already be shuffled (via `.shuffle(buffer_size)`).
+  self.data_adapter = data_adapters.get_data_adapter(
+Epoch 1/30
+W0000 00:00:1796323298.883444   16556 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323300.643558   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m6:45[0m 41s/step - accuracy: 0.0312 - loss: 2.9369W0000 00:00:1796323308.612031   16556 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323310.379247   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323317.405148   16556 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323345.423754   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m6:27[0m 43s/step - accuracy: 0.0312 - loss: 2.7000W0000 00:00:1796323351.292516   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323368.860089   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m4:57[0m 37s/step - accuracy: 0.0938 - loss: 2.5035W0000 00:00:1796323384.896422   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323395.993281   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323397.310306   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323398.774738     968 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:35[0m 31s/step - accuracy: 0.1250 - loss: 2.3726W0000 00:00:1796323400.685829   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323411.481262     968 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323412.573765   16556 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:58[0m 30s/step - accuracy: 0.1437 - loss: 2.2845W0000 00:00:1796323443.135353     968 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:22[0m 29s/step - accuracy: 0.1562 - loss: 2.2255W0000 00:00:1796323455.106794     968 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323463.219111     968 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:50[0m 28s/step - accuracy: 0.1786 - loss: 2.1444W0000 00:00:1796323477.283651   16556 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323489.766769     968 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:19[0m 26s/step - accuracy: 0.1836 - loss: 2.1429W0000 00:00:1796323500.900039     968 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323502.008957   16556 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323503.193241   16556 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323528.142505     968 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m56s[0m 28s/step - accuracy: 0.2292 - loss: 2.0342 W0000 00:00:1796323551.470379   23108 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m28s[0m 28s/step - accuracy: 0.2500 - loss: 1.9902W0000 00:00:1796323565.261297     968 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 27s/step - accuracy: 0.2738 - loss: 1.9280 W0000 00:00:1796323616.754367   19664 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323617.412374   22796 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323619.683512   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323620.191533   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323629.239777   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323632.462153   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323635.954956   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323636.668389   19664 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323638.067332   19664 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323650.965338   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323651.514599   19664 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323654.860995   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323663.129453   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323669.146704   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323718.103883   13800 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796323740.886908   19664 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796323743.470938   19664 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323752.843961   13596 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323760.578640   19664 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 1: val_loss improved from None to 1.31263, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 1: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m496s[0m 46s/step - accuracy: 0.2738 - loss: 1.9280 - val_accuracy: 0.5142 - val_loss: 1.3126 - learning_rate: 0.0010
+Epoch 2/30
+W0000 00:00:1796323787.345663   11036 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:48[0m 29s/step - accuracy: 0.5312 - loss: 1.3964W0000 00:00:1796323795.508960   11036 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:05[0m 21s/step - accuracy: 0.5000 - loss: 1.3489W0000 00:00:1796323820.920708   23704 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m2:44[0m 21s/step - accuracy: 0.5521 - loss: 1.2341W0000 00:00:1796323848.615388   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323850.172193   11036 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:24[0m 21s/step - accuracy: 0.5547 - loss: 1.1743W0000 00:00:1796323858.079005   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323861.740324   11036 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323872.229019   11036 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796323872.858341   11036 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:09[0m 22s/step - accuracy: 0.5813 - loss: 1.1134W0000 00:00:1796323880.039185   11036 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323886.774012   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323887.983320   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m1:53[0m 23s/step - accuracy: 0.5990 - loss: 1.0711W0000 00:00:1796323910.639590   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323920.181952   14044 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323921.259567   14044 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323929.449190   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:32[0m 23s/step - accuracy: 0.6071 - loss: 1.0661W0000 00:00:1796323941.533112   23704 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796323941.928085   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:13[0m 24s/step - accuracy: 0.6289 - loss: 1.0295
+[1m 9/11[0m [32m================[0m[37m====[0m [1m47s[0m 24s/step - accuracy: 0.6250 - loss: 1.0241 W0000 00:00:1796323987.197405   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323988.639487   14044 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323992.306926   14044 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323997.333291   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796323998.622589   23704 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324001.419747   14044 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324002.016805   14044 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m23s[0m 24s/step - accuracy: 0.6438 - loss: 0.9819W0000 00:00:1796324013.816660   11036 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 23s/step - accuracy: 0.6513 - loss: 0.9572 W0000 00:00:1796324058.240138    6152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324058.918746    6152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324061.609515    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324062.116895    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324068.839756    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324072.634279    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324075.056526    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324075.401903    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324076.103582    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324087.374295    6152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324088.768587    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324092.794190    6152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324099.343972    6152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324104.796790    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324145.991225    7344 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796324165.278799    7344 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796324168.200881    6152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324176.531772    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324183.729260    7344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 2: val_loss improved from 1.31263 to 0.78651, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 2: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m422s[0m 39s/step - accuracy: 0.6513 - loss: 0.9572 - val_accuracy: 0.7449 - val_loss: 0.7865 - learning_rate: 0.0010
+Epoch 3/30
+W0000 00:00:1796324196.400498   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m3:42[0m 22s/step - accuracy: 0.7188 - loss: 0.7411
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:42[0m 25s/step - accuracy: 0.8125 - loss: 0.6589W0000 00:00:1796324247.277886   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324254.963724   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:14[0m 24s/step - accuracy: 0.7917 - loss: 0.6942W0000 00:00:1796324256.691196   21700 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324260.339510   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:36[0m 22s/step - accuracy: 0.8125 - loss: 0.6860W0000 00:00:1796324277.250502   21700 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324278.764591   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324279.555372   21700 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324283.521887   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324297.151744   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324299.686632   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324302.897393   21700 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:27[0m 25s/step - accuracy: 0.8125 - loss: 0.6500W0000 00:00:1796324317.101198   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324318.156980    6736 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:11[0m 26s/step - accuracy: 0.8021 - loss: 0.6646W0000 00:00:1796324345.450082    6736 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324348.137580   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324373.591947   24056 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:51[0m 28s/step - accuracy: 0.8080 - loss: 0.6519W0000 00:00:1796324384.276628    6736 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796324390.213754    6736 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324399.310396    6736 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:22[0m 28s/step - accuracy: 0.8086 - loss: 0.6334W0000 00:00:1796324418.256138    6736 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m56s[0m 28s/step - accuracy: 0.8229 - loss: 0.6199 W0000 00:00:1796324440.704248    6736 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324443.094794   21700 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324444.819898   24056 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m27s[0m 27s/step - accuracy: 0.8125 - loss: 0.6184W0000 00:00:1796324463.489417   21700 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324467.015463   21700 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 26s/step - accuracy: 0.8098 - loss: 0.6114 W0000 00:00:1796324507.415348   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324508.130741    4820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324510.053746   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324510.668063   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324517.009549    4820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324520.430795   16280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324522.723911   16280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324523.021958   16280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324523.661538   16280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324534.083612   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324534.653532   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324540.201411   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324545.269377   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324551.602730   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324592.253264   13272 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796324613.068124   12684 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796324614.960925   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324625.000745   13272 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324632.802857   12684 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 3: val_loss improved from 0.78651 to 0.60145, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 3: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m449s[0m 43s/step - accuracy: 0.8098 - loss: 0.6114 - val_accuracy: 0.8300 - val_loss: 0.6015 - learning_rate: 0.0010
+Epoch 4/30
+W0000 00:00:1796324635.757438    8484 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324637.223834   23204 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324650.552859   23204 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324653.916412    8484 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m3:46[0m 23s/step - accuracy: 0.8438 - loss: 0.4632W0000 00:00:1796324663.942994   23204 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324674.657512   23204 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:21[0m 22s/step - accuracy: 0.7812 - loss: 0.5552W0000 00:00:1796324693.374782   23204 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:55[0m 29s/step - accuracy: 0.8229 - loss: 0.5150
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:09[0m 27s/step - accuracy: 0.8125 - loss: 0.5736W0000 00:00:1796324739.794593    8484 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324750.844656    8484 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324759.418344     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:35[0m 26s/step - accuracy: 0.8250 - loss: 0.5410W0000 00:00:1796324764.091617     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324770.099302     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324772.911874     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:08[0m 26s/step - accuracy: 0.8281 - loss: 0.5387W0000 00:00:1796324787.620256     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324794.680668     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324806.873415   23204 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:41[0m 25s/step - accuracy: 0.8438 - loss: 0.5049W0000 00:00:1796324812.118763   23204 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796324818.157812     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324825.040303     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324825.631360     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:12[0m 24s/step - accuracy: 0.8516 - loss: 0.4942W0000 00:00:1796324827.359831     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324833.258119     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324837.798451     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324841.883327     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m47s[0m 24s/step - accuracy: 0.8403 - loss: 0.4932 W0000 00:00:1796324850.779475     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324872.416698     644 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m24s[0m 24s/step - accuracy: 0.8438 - loss: 0.4893
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 24s/step - accuracy: 0.8386 - loss: 0.4875 W0000 00:00:1796324922.976287   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324923.635944    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324925.501389    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324925.986098    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324932.146606    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324935.421614    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324937.405195    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324938.093490    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324938.830533    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324948.497613   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324949.208693   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324954.679896    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324959.342586   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796324966.128644    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325006.234824    3088 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325026.108482   15280 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325028.028780    3088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325036.691063   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325044.149356   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 4: val_loss improved from 0.60145 to 0.53802, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 4: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m411s[0m 39s/step - accuracy: 0.8386 - loss: 0.4875 - val_accuracy: 0.8381 - val_loss: 0.5380 - learning_rate: 0.0010
+Epoch 5/30
+W0000 00:00:1796325056.431359   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325058.968155    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325063.560095    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325064.281367    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m3:19[0m 20s/step - accuracy: 0.9688 - loss: 0.3012W0000 00:00:1796325066.880453    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325073.934821   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325080.574601    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325082.552307    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325083.799170   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:04[0m 20s/step - accuracy: 0.9219 - loss: 0.4170W0000 00:00:1796325087.023240   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325104.382877    9692 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325106.282239    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m2:44[0m 21s/step - accuracy: 0.9271 - loss: 0.3977
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:22[0m 20s/step - accuracy: 0.9219 - loss: 0.4112W0000 00:00:1796325136.918176    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:01[0m 20s/step - accuracy: 0.9062 - loss: 0.3981W0000 00:00:1796325162.472273    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m1:40[0m 20s/step - accuracy: 0.8958 - loss: 0.4055W0000 00:00:1796325166.875430    9692 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325167.627986   21220 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325169.137605   21220 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:20[0m 20s/step - accuracy: 0.9018 - loss: 0.3969W0000 00:00:1796325199.905810   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325207.417364   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:02[0m 21s/step - accuracy: 0.9023 - loss: 0.3909W0000 00:00:1796325220.178502   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325228.358391    9692 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m42s[0m 21s/step - accuracy: 0.8993 - loss: 0.3793 W0000 00:00:1796325254.483141    9692 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m21s[0m 21s/step - accuracy: 0.9000 - loss: 0.3716W0000 00:00:1796325263.995602   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325265.126260   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325265.725489   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325273.493055   11396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 21s/step - accuracy: 0.9020 - loss: 0.3629 W0000 00:00:1796325306.350321   20460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325307.066870   20460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325310.160911    7396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325312.233260    7396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325324.297066   20460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325329.840204   20460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325334.388578    7396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325334.911179    7396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325335.764968    7396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325347.735097    7396 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325348.640700   20460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325354.547145   20460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325360.229288   24284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325365.798865   20460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325413.230112   24284 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325431.196711   24284 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325434.730749   24284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325443.238228   24284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325449.103771   23624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 5: val_loss improved from 0.53802 to 0.47994, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 5: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m406s[0m 39s/step - accuracy: 0.9020 - loss: 0.3629 - val_accuracy: 0.8543 - val_loss: 0.4799 - learning_rate: 0.0010
+Epoch 6/30
+W0000 00:00:1796325455.363846   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325464.218243   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325468.176329   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m3:16[0m 20s/step - accuracy: 0.8125 - loss: 0.5247W0000 00:00:1796325476.309358   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:07[0m 21s/step - accuracy: 0.8906 - loss: 0.4028W0000 00:00:1796325496.368922   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325497.685325   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325503.386583   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325505.136623   20728 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325506.218253   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m2:51[0m 21s/step - accuracy: 0.8958 - loss: 0.4007W0000 00:00:1796325517.312183   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325528.769301   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:29[0m 21s/step - accuracy: 0.8906 - loss: 0.3731
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:05[0m 21s/step - accuracy: 0.8875 - loss: 0.3662W0000 00:00:1796325557.533224   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325566.527505   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m1:47[0m 21s/step - accuracy: 0.8958 - loss: 0.3583W0000 00:00:1796325596.698007   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:27[0m 22s/step - accuracy: 0.8884 - loss: 0.3626W0000 00:00:1796325612.146654   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325615.635093   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:04[0m 22s/step - accuracy: 0.8789 - loss: 0.3706W0000 00:00:1796325628.955571   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325635.412929   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325648.054020   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m44s[0m 22s/step - accuracy: 0.8889 - loss: 0.3541 W0000 00:00:1796325652.568672   22808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325666.485205   10080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325667.164108   10080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325670.304820   10080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325671.907819   10080 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m22s[0m 22s/step - accuracy: 0.8875 - loss: 0.3696W0000 00:00:1796325678.849559   10080 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325684.682628   20728 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 22s/step - accuracy: 0.8905 - loss: 0.3620 W0000 00:00:1796325723.465784   19956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325724.202599    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325726.723180    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325727.227238    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325733.271214    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325736.687461    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325738.956013   19956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325739.316815   19956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325740.139409    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325750.012697    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325750.800473    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325755.714431    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325760.445753    7716 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325766.461826   19956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325806.539882   19956 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325826.064347   19956 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325827.792687    4920 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325836.785872   19956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325843.692672   19956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 6: val_loss improved from 0.47994 to 0.44172, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 6: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m394s[0m 37s/step - accuracy: 0.8905 - loss: 0.3620 - val_accuracy: 0.8623 - val_loss: 0.4417 - learning_rate: 0.0010
+Epoch 7/30
+W0000 00:00:1796325847.900170   19588 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325867.149116   19588 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325867.486034   19588 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m3:40[0m 22s/step - accuracy: 0.9375 - loss: 0.1749W0000 00:00:1796325868.615958   19588 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325877.605212   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325879.511467   20264 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325880.669760   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m2:37[0m 18s/step - accuracy: 0.9375 - loss: 0.2280W0000 00:00:1796325888.778491   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325904.140171   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m2:30[0m 19s/step - accuracy: 0.9375 - loss: 0.2454W0000 00:00:1796325908.758562   19588 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325917.577791   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:13[0m 19s/step - accuracy: 0.9375 - loss: 0.2347W0000 00:00:1796325927.090990   19588 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325929.246399   19588 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325931.525263   20264 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796325945.807022   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m1:58[0m 20s/step - accuracy: 0.9438 - loss: 0.2105W0000 00:00:1796325957.646428   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325960.870816   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m1:38[0m 20s/step - accuracy: 0.9427 - loss: 0.2116W0000 00:00:1796325973.822241   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325976.299457   23520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325977.546095   23520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:17[0m 19s/step - accuracy: 0.9196 - loss: 0.2527W0000 00:00:1796325992.788536   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796325999.117226   23520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:00[0m 20s/step - accuracy: 0.9258 - loss: 0.2489W0000 00:00:1796326025.281552   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m40s[0m 20s/step - accuracy: 0.9132 - loss: 0.2842 
+[1m10/11[0m [32m==================[0m[37m==[0m [1m20s[0m 21s/step - accuracy: 0.9094 - loss: 0.2864W0000 00:00:1796326065.141249   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326066.623736   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326067.109625   20264 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 20s/step - accuracy: 0.9107 - loss: 0.2839 W0000 00:00:1796326100.972688   17792 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326101.407337   17792 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326103.549995   17792 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326104.341632   10444 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326111.018325   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326113.434863   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326117.626158   17792 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326118.260309   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326119.157124   17792 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326129.160519   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326129.722444   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326132.792389   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326139.429032   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326143.347191   16300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326183.696743   17792 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796326201.985203   10444 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796326205.292164   17792 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326216.596794   17792 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326226.885212   10444 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 7: val_loss improved from 0.44172 to 0.41203, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 7: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m384s[0m 36s/step - accuracy: 0.9107 - loss: 0.2839 - val_accuracy: 0.8704 - val_loss: 0.4120 - learning_rate: 0.0010
+Epoch 8/30
+W0000 00:00:1796326234.424787   18580 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326234.774997   18580 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326243.964073   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326246.306366   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m3:20[0m 20s/step - accuracy: 0.9062 - loss: 0.2780W0000 00:00:1796326256.995092   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326258.622052   20620 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326265.432328   15280 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796326265.650386   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m2:50[0m 19s/step - accuracy: 0.9062 - loss: 0.3277W0000 00:00:1796326278.010591   20620 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326280.631551   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m2:38[0m 20s/step - accuracy: 0.9167 - loss: 0.3112W0000 00:00:1796326292.875290   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326308.203206   18580 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:21[0m 20s/step - accuracy: 0.8906 - loss: 0.3117W0000 00:00:1796326316.540469   18580 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326328.349365   18580 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326330.295261   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:08[0m 21s/step - accuracy: 0.8938 - loss: 0.3156
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m1:48[0m 22s/step - accuracy: 0.9010 - loss: 0.2905W0000 00:00:1796326361.069492   15280 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796326363.645737   20620 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:26[0m 22s/step - accuracy: 0.9107 - loss: 0.2723W0000 00:00:1796326383.814129   18580 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326401.411488   18580 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:05[0m 22s/step - accuracy: 0.9062 - loss: 0.2740W0000 00:00:1796326406.444455   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326410.857449   20620 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326417.223348   20620 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m43s[0m 22s/step - accuracy: 0.9028 - loss: 0.2822 W0000 00:00:1796326424.341317   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326430.823216   15280 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326438.302956   20620 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m21s[0m 21s/step - accuracy: 0.9031 - loss: 0.2893W0000 00:00:1796326447.640202   18964 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 21s/step - accuracy: 0.8991 - loss: 0.2957 W0000 00:00:1796326489.816061   22400 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326490.242915   22400 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326492.321198   23488 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326493.378489   23488 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326499.462804   23488 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326501.846634   16432 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326503.855564   23488 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326504.146680   23488 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326505.806764   16432 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326520.527180   16432 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326521.566944   19448 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326525.336707   19448 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326532.692538   19448 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326536.421078   16432 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326573.682883   19448 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796326590.773176   19448 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796326592.786286   16432 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326600.643864   16432 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326605.311779   16432 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 8: val_loss improved from 0.41203 to 0.39387, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 8: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m377s[0m 36s/step - accuracy: 0.8991 - loss: 0.2957 - val_accuracy: 0.8826 - val_loss: 0.3939 - learning_rate: 0.0010
+Epoch 9/30
+W0000 00:00:1796326611.855236   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326614.558046    7936 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m3:40[0m 22s/step - accuracy: 0.8750 - loss: 0.3741W0000 00:00:1796326633.401069    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m2:52[0m 19s/step - accuracy: 0.9375 - loss: 0.2685W0000 00:00:1796326653.234057    7936 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796326654.547617    7936 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326658.355215    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326660.940327   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m2:14[0m 17s/step - accuracy: 0.9375 - loss: 0.2350W0000 00:00:1796326676.536813   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:05[0m 18s/step - accuracy: 0.9297 - loss: 0.2319W0000 00:00:1796326687.799929   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326694.815483    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m1:46[0m 18s/step - accuracy: 0.9312 - loss: 0.2396W0000 00:00:1796326706.360169   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326707.980626   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326714.904785   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326716.507541   13820 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m1:28[0m 18s/step - accuracy: 0.9271 - loss: 0.2397
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:11[0m 18s/step - accuracy: 0.9330 - loss: 0.2314W0000 00:00:1796326739.995242    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326747.765372    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326750.708029    7936 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326751.935341    7936 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m53s[0m 18s/step - accuracy: 0.9180 - loss: 0.2557 W0000 00:00:1796326758.505834    7936 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326764.087745    7936 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326767.864431    7936 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m35s[0m 18s/step - accuracy: 0.9132 - loss: 0.2618W0000 00:00:1796326774.213937   13820 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326786.626668    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m19s[0m 20s/step - accuracy: 0.9156 - loss: 0.2557W0000 00:00:1796326809.496855    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326815.085891    4876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326818.354630    4876 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 21s/step - accuracy: 0.9222 - loss: 0.2447 W0000 00:00:1796326872.339312   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326873.122397   20660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326876.720755   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326878.063161   20660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326886.120835   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326890.646829   20548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326893.813116   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326894.238049   20548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326895.019489   20548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326907.572255   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326909.051517   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326914.947001   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326921.455242   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326928.884452   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796326978.955511   11480 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796327003.094893   20548 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796327005.656689   20548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327016.666546   20548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327025.596830   11480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 9: val_loss did not improve from 0.39387
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m425s[0m 40s/step - accuracy: 0.9222 - loss: 0.2447 - val_accuracy: 0.8704 - val_loss: 0.4027 - learning_rate: 0.0010
+Epoch 10/30
+W0000 00:00:1796327051.523136    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327056.575903   23000 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327060.277144    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327065.172472   23000 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796327067.207035    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327071.362405   23000 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m6:45[0m 41s/step - accuracy: 0.9062 - loss: 0.3092W0000 00:00:1796327089.979158   23000 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327095.358045    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:33[0m 24s/step - accuracy: 0.9375 - loss: 0.2385W0000 00:00:1796327101.700453   19416 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327119.927695    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327126.299265   23000 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327137.257205    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m4:23[0m 33s/step - accuracy: 0.9479 - loss: 0.2231W0000 00:00:1796327145.148045    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327154.017815   19416 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327154.999213   19416 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:51[0m 33s/step - accuracy: 0.9609 - loss: 0.2110W0000 00:00:1796327178.270421    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327197.065303   23000 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m3:08[0m 31s/step - accuracy: 0.9688 - loss: 0.2044W0000 00:00:1796327204.372839    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327212.576077    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327216.327803   19416 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:30[0m 30s/step - accuracy: 0.9635 - loss: 0.2105W0000 00:00:1796327243.518139    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m2:01[0m 30s/step - accuracy: 0.9643 - loss: 0.2021
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:32[0m 31s/step - accuracy: 0.9648 - loss: 0.1974W0000 00:00:1796327305.801794    3376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m1:01[0m 31s/step - accuracy: 0.9479 - loss: 0.2353W0000 00:00:1796327341.242391   23000 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m30s[0m 30s/step - accuracy: 0.9469 - loss: 0.2397 W0000 00:00:1796327354.533440   19416 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327362.743550   19416 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327369.549539   23000 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 31s/step - accuracy: 0.9510 - loss: 0.2280 W0000 00:00:1796327418.566143    9472 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327419.576205   14984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327422.613314   14984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327423.586452    9472 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327432.486274   14984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327435.932505    9472 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327439.454116   14984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327440.148064   14984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327441.698122    9472 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327455.209560    9472 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327456.012812   14984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327459.816759    9472 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327467.900516    9472 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327474.198954    9352 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327525.961592   14984 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796327554.925733   14984 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796327558.106271    9352 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327569.739547   14984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327580.297914    9352 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 10: val_loss improved from 0.39387 to 0.38074, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 10: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m551s[0m 51s/step - accuracy: 0.9510 - loss: 0.2280 - val_accuracy: 0.8785 - val_loss: 0.3807 - learning_rate: 0.0010
+Epoch 11/30
+W0000 00:00:1796327614.651129   10840 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327615.328709   10068 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796327616.119838   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327620.391090   10840 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m9:20[0m 56s/step - accuracy: 0.9688 - loss: 0.1570W0000 00:00:1796327666.589170   10840 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:57[0m 33s/step - accuracy: 0.9844 - loss: 0.1487W0000 00:00:1796327674.417149   10840 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327680.796142   16636 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327682.511988   16636 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796327700.963849   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m4:36[0m 35s/step - accuracy: 0.9792 - loss: 0.1468W0000 00:00:1796327713.638243   16636 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:59[0m 34s/step - accuracy: 0.9766 - loss: 0.1601W0000 00:00:1796327749.085304   16636 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327769.287422   16636 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m3:16[0m 33s/step - accuracy: 0.9750 - loss: 0.1972W0000 00:00:1796327779.718057   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327784.230016   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327785.024343   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:35[0m 31s/step - accuracy: 0.9740 - loss: 0.2013W0000 00:00:1796327804.992729   16636 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327814.138187   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327815.156174   16636 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m2:02[0m 31s/step - accuracy: 0.9732 - loss: 0.1978W0000 00:00:1796327824.859565   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327826.290420   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327848.307101   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:30[0m 30s/step - accuracy: 0.9648 - loss: 0.2052W0000 00:00:1796327851.481670   16636 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327863.070599   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327864.732013   10840 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m59s[0m 30s/step - accuracy: 0.9688 - loss: 0.2067 W0000 00:00:1796327890.947182   16636 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327895.903273   10068 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m30s[0m 30s/step - accuracy: 0.9688 - loss: 0.1984
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 31s/step - accuracy: 0.9683 - loss: 0.1949 W0000 00:00:1796327985.649462    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327986.078545    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327988.830844    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796327990.231780   17180 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328000.925842   17180 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328006.019697   15088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328010.200109    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328010.575047    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328012.097220    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328035.779494   17180 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328036.968084    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328041.215410    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328049.783577   17180 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328056.771501   17180 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328112.074925   15088 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796328143.691472   15088 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796328146.549329   15088 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328158.059846    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328166.659588    5848 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 11: val_loss improved from 0.38074 to 0.35926, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 11: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m586s[0m 53s/step - accuracy: 0.9683 - loss: 0.1949 - val_accuracy: 0.8785 - val_loss: 0.3593 - learning_rate: 0.0010
+Epoch 12/30
+W0000 00:00:1796328174.704935    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328179.705440    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328186.927239   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:08[0m 25s/step - accuracy: 0.8750 - loss: 0.3523W0000 00:00:1796328200.031219    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328214.563445   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328215.190528   10152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328218.293439   10152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:16[0m 28s/step - accuracy: 0.9062 - loss: 0.2589W0000 00:00:1796328237.767702   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:30[0m 26s/step - accuracy: 0.9375 - loss: 0.2031W0000 00:00:1796328260.359900   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328268.889653   10152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328270.148732   10152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:10[0m 27s/step - accuracy: 0.9453 - loss: 0.2063W0000 00:00:1796328283.315911    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328302.012714    6344 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:48[0m 28s/step - accuracy: 0.9438 - loss: 0.1976W0000 00:00:1796328308.686361    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328311.245969    6344 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:21[0m 28s/step - accuracy: 0.9427 - loss: 0.1989
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:57[0m 29s/step - accuracy: 0.9464 - loss: 0.1899W0000 00:00:1796328377.148622    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328378.329981   18844 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796328382.871667   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328389.655174   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:27[0m 29s/step - accuracy: 0.9453 - loss: 0.1960W0000 00:00:1796328420.671650   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m58s[0m 29s/step - accuracy: 0.9410 - loss: 0.1958 W0000 00:00:1796328435.271494   10152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328443.605350   10152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m28s[0m 29s/step - accuracy: 0.9438 - loss: 0.1924W0000 00:00:1796328459.741184   10152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328461.387280    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328467.556915    6344 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328470.263034   18844 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 29s/step - accuracy: 0.9481 - loss: 0.1863 W0000 00:00:1796328535.381025   12780 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328536.375824    8172 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328539.406658    8172 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328540.939865   12780 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328550.815318   10460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328555.344007    8172 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328559.498565   12780 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328559.957737   10460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328560.772882   10460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328576.728267    8172 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328578.175859   12992 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328582.976026   12992 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328591.600626   12992 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328597.517646   12992 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328650.288335   12992 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796328673.978914   10460 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796328678.250005   10460 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328689.819997   12992 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328698.264610   12992 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 12: val_loss improved from 0.35926 to 0.35369, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 12: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m531s[0m 51s/step - accuracy: 0.9481 - loss: 0.1863 - val_accuracy: 0.8826 - val_loss: 0.3537 - learning_rate: 0.0010
+Epoch 13/30
+W0000 00:00:1796328707.075398   12076 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796328715.249599    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328717.199772    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328719.629071   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:23[0m 26s/step - accuracy: 1.0000 - loss: 0.1845W0000 00:00:1796328739.649588   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:29[0m 23s/step - accuracy: 0.9688 - loss: 0.1951
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m2:58[0m 22s/step - accuracy: 0.9792 - loss: 0.1641W0000 00:00:1796328773.570220    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328780.922640   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328788.979431   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:44[0m 23s/step - accuracy: 0.9844 - loss: 0.1482W0000 00:00:1796328800.289243    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328804.571958   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328808.534187   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328820.213751    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:26[0m 24s/step - accuracy: 0.9750 - loss: 0.1629W0000 00:00:1796328826.215643    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328830.344186   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328840.029142    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:07[0m 25s/step - accuracy: 0.9688 - loss: 0.1661W0000 00:00:1796328871.970557    3212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:42[0m 26s/step - accuracy: 0.9732 - loss: 0.1598W0000 00:00:1796328890.575717   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328899.720314   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328902.583650   12076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328903.437940   12076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:20[0m 27s/step - accuracy: 0.9766 - loss: 0.1526W0000 00:00:1796328919.440451   12076 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796328931.341447   12076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328950.645469   12076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m56s[0m 28s/step - accuracy: 0.9688 - loss: 0.1792 W0000 00:00:1796328978.356286   19648 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m28s[0m 28s/step - accuracy: 0.9719 - loss: 0.1709W0000 00:00:1796328983.619067   19648 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796328993.471455   12076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 28s/step - accuracy: 0.9712 - loss: 0.1732 W0000 00:00:1796329043.083606   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329043.851644   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329045.812870   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329046.542660   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329055.955514   19176 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329058.651238   19176 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329063.573171   19176 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329064.380326   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329065.937565   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329078.343839   19176 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329079.112761   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329083.602245   19176 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329090.770927   19176 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329098.209760   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329148.935043   19176 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796329174.377536    5496 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796329177.752291   19176 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329189.227388    5496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329197.924883   16788 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 13: val_loss improved from 0.35369 to 0.35150, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 13: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m499s[0m 47s/step - accuracy: 0.9712 - loss: 0.1732 - val_accuracy: 0.8866 - val_loss: 0.3515 - learning_rate: 0.0010
+Epoch 14/30
+W0000 00:00:1796329202.140046   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329212.421937   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329223.515654   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329226.316191   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:59[0m 30s/step - accuracy: 0.9062 - loss: 0.2518W0000 00:00:1796329236.939765   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329241.028426   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329242.886060   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329243.720794   22660 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:06[0m 21s/step - accuracy: 0.9375 - loss: 0.2065W0000 00:00:1796329269.793203   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:18[0m 25s/step - accuracy: 0.9167 - loss: 0.2226W0000 00:00:1796329293.964712   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329295.161559   10960 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329299.075466   10960 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:54[0m 25s/step - accuracy: 0.9062 - loss: 0.2405W0000 00:00:1796329318.444270   10960 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329330.586732   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:34[0m 26s/step - accuracy: 0.9125 - loss: 0.2269W0000 00:00:1796329345.970166   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329346.350027   10960 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329351.200116   10960 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329355.312866   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:10[0m 26s/step - accuracy: 0.9271 - loss: 0.2088W0000 00:00:1796329367.494946   13052 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:45[0m 26s/step - accuracy: 0.9330 - loss: 0.2022W0000 00:00:1796329394.004669   13052 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:19[0m 26s/step - accuracy: 0.9375 - loss: 0.2014W0000 00:00:1796329420.686297   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329429.037004   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m52s[0m 26s/step - accuracy: 0.9444 - loss: 0.1864 W0000 00:00:1796329450.347985   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329452.770872   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m26s[0m 27s/step - accuracy: 0.9469 - loss: 0.1772W0000 00:00:1796329494.695214   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329499.167596   22660 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 27s/step - accuracy: 0.9510 - loss: 0.1696 W0000 00:00:1796329563.882293   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329564.403338   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329567.411778   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329568.826904   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329578.292601   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329583.616597   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329587.004598   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329587.495287   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329588.427257   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329603.649200   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329605.129324   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329609.180194   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329618.264646   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329624.982691   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329679.986378   12320 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796329707.330655   17576 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796329710.088676   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329721.514924   17576 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329730.943886   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 14: val_loss did not improve from 0.35150
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m534s[0m 50s/step - accuracy: 0.9510 - loss: 0.1696 - val_accuracy: 0.8785 - val_loss: 0.3544 - learning_rate: 0.0010
+Epoch 15/30
+W0000 00:00:1796329734.722531    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329744.305720    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329752.651627    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329763.815924   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m5:20[0m 32s/step - accuracy: 1.0000 - loss: 0.0891W0000 00:00:1796329778.030543    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329779.357684   19076 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:41[0m 31s/step - accuracy: 1.0000 - loss: 0.0947W0000 00:00:1796329825.538110   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m4:25[0m 33s/step - accuracy: 0.9896 - loss: 0.1316W0000 00:00:1796329840.056096   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329849.414690   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329853.301524    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329855.443081    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:36[0m 31s/step - accuracy: 0.9609 - loss: 0.1667W0000 00:00:1796329859.276988    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m3:03[0m 31s/step - accuracy: 0.9688 - loss: 0.1593W0000 00:00:1796329896.836613   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329899.672053    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:27[0m 29s/step - accuracy: 0.9740 - loss: 0.1477W0000 00:00:1796329921.877339   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329923.388461    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:57[0m 29s/step - accuracy: 0.9732 - loss: 0.1468W0000 00:00:1796329954.839149    5328 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796329956.345480    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:28[0m 29s/step - accuracy: 0.9727 - loss: 0.1492W0000 00:00:1796329973.161479    7400 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329978.376890    7400 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329979.891936   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796329993.497255    7400 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m59s[0m 30s/step - accuracy: 0.9722 - loss: 0.1496 W0000 00:00:1796330004.245622    7400 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330010.776550   19076 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796330018.190662    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330022.076177   19076 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m29s[0m 30s/step - accuracy: 0.9656 - loss: 0.1569
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 30s/step - accuracy: 0.9683 - loss: 0.1499 W0000 00:00:1796330103.605946   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330104.481785    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330107.069678   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330107.782897   24520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330116.907370   24520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330120.265464   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330125.248634   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330125.746226   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330126.727827    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330139.344758   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330140.044554   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330146.416877   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330152.497900   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330159.080563   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330214.973568   11008 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796330239.398455   24520 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796330243.284402   24520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330254.369265   24520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330262.494454   11008 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 15: val_loss improved from 0.35150 to 0.34899, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 15: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m534s[0m 50s/step - accuracy: 0.9683 - loss: 0.1499 - val_accuracy: 0.8785 - val_loss: 0.3490 - learning_rate: 0.0010
+Epoch 16/30
+W0000 00:00:1796330273.123972   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330275.342653   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330278.156881   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330291.067622   15236 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:22[0m 26s/step - accuracy: 0.9688 - loss: 0.1339
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:13[0m 28s/step - accuracy: 0.9844 - loss: 0.1147W0000 00:00:1796330324.954358   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330338.637368   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:28[0m 26s/step - accuracy: 0.9896 - loss: 0.1159W0000 00:00:1796330347.359556   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330357.893046   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m2:59[0m 26s/step - accuracy: 0.9766 - loss: 0.1236W0000 00:00:1796330371.976808   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330393.173539   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:40[0m 27s/step - accuracy: 0.9688 - loss: 0.1327W0000 00:00:1796330402.844804    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330415.165499   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330426.486700   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:13[0m 27s/step - accuracy: 0.9688 - loss: 0.1373W0000 00:00:1796330430.174723   24336 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796330437.750042   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:47[0m 27s/step - accuracy: 0.9732 - loss: 0.1326W0000 00:00:1796330459.037948    5856 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796330470.890516   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:20[0m 27s/step - accuracy: 0.9609 - loss: 0.1494W0000 00:00:1796330484.813516   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330495.308876   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m52s[0m 26s/step - accuracy: 0.9653 - loss: 0.1490 W0000 00:00:1796330508.443056   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330510.497332    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330515.277819   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330532.705693   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m26s[0m 27s/step - accuracy: 0.9656 - loss: 0.1480W0000 00:00:1796330540.296408   15236 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330547.035815   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330551.038488   24336 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 27s/step - accuracy: 0.9683 - loss: 0.1432 W0000 00:00:1796330596.071732   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330596.593043   20376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330598.445097   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330599.244290   20376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330608.565770   20376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330611.803134   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330616.555780   20376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330617.117196   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330618.194703   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330630.373603   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330631.078850   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330637.232837   20376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330643.452234   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330650.351123   20376 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330700.180832    1956 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796330737.686849    1956 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796330742.545762   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330755.870680   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330769.586239   10200 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 16: val_loss improved from 0.34899 to 0.33609, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 16: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m505s[0m 48s/step - accuracy: 0.9683 - loss: 0.1432 - val_accuracy: 0.8785 - val_loss: 0.3361 - learning_rate: 0.0010
+Epoch 17/30
+W0000 00:00:1796330840.818193   13300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330849.494245   13300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330852.246802   11548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330853.420059   11548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m14:58[0m 90s/step - accuracy: 1.0000 - loss: 0.0727W0000 00:00:1796330880.191368   13300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:43[0m 32s/step - accuracy: 0.9844 - loss: 0.1002 W0000 00:00:1796330905.215883    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330919.195534    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330927.218905    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m4:25[0m 33s/step - accuracy: 0.9896 - loss: 0.1024W0000 00:00:1796330951.443540   13300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796330952.989912    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:34[0m 31s/step - accuracy: 0.9922 - loss: 0.1064W0000 00:00:1796330956.338322    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m3:05[0m 31s/step - accuracy: 0.9937 - loss: 0.0989W0000 00:00:1796331005.419878   13300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331007.101157   13300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:29[0m 30s/step - accuracy: 0.9896 - loss: 0.1118W0000 00:00:1796331013.124372   13300 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331028.074872    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331037.623746   11548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:59[0m 30s/step - accuracy: 0.9911 - loss: 0.1022W0000 00:00:1796331046.402201    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331053.828681   11548 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331059.004359   13300 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331062.402746    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331065.104749    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:29[0m 30s/step - accuracy: 0.9922 - loss: 0.1010
+[1m 9/11[0m [32m================[0m[37m====[0m [1m58s[0m 29s/step - accuracy: 0.9896 - loss: 0.1061 W0000 00:00:1796331106.592938   11548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331109.816495   11548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331118.107487    5328 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331121.244753    5328 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331122.224772   11548 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m29s[0m 29s/step - accuracy: 0.9875 - loss: 0.1120
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 29s/step - accuracy: 0.9856 - loss: 0.1240 W0000 00:00:1796331194.458624   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331195.615914   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331198.553064   23784 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331199.355267   23784 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331209.370118   23784 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331213.173205   23784 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331217.954465   23784 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331218.342707   23784 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331219.223139   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331233.241415   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331234.473738    3808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331244.755295   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331252.769715   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331260.494460   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331314.138891   23784 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331338.109315    3808 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331342.179518   23784 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331352.960291    3808 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331361.533827   13288 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 17: val_loss improved from 0.33609 to 0.33332, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 17: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m592s[0m 50s/step - accuracy: 0.9856 - loss: 0.1240 - val_accuracy: 0.8826 - val_loss: 0.3333 - learning_rate: 0.0010
+Epoch 18/30
+W0000 00:00:1796331371.699929    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331389.304501   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:51[0m 29s/step - accuracy: 1.0000 - loss: 0.1418W0000 00:00:1796331394.921929    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331415.025397   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:22[0m 29s/step - accuracy: 0.9844 - loss: 0.1652W0000 00:00:1796331427.106993   22824 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331437.446399   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331443.921332   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:28[0m 26s/step - accuracy: 0.9896 - loss: 0.1484W0000 00:00:1796331449.742340   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331455.101981    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331455.428765    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:07[0m 27s/step - accuracy: 0.9922 - loss: 0.1354W0000 00:00:1796331480.666383   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331484.944284    5168 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331487.577166   12284 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331493.497560    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:35[0m 26s/step - accuracy: 0.9937 - loss: 0.1226W0000 00:00:1796331510.345873    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:14[0m 27s/step - accuracy: 0.9896 - loss: 0.1338W0000 00:00:1796331550.359088    5168 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331555.570644    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:50[0m 28s/step - accuracy: 0.9911 - loss: 0.1232
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:20[0m 27s/step - accuracy: 0.9922 - loss: 0.1146W0000 00:00:1796331597.609133    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331601.918128    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331603.644189   22824 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331604.634698   22824 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m54s[0m 27s/step - accuracy: 0.9931 - loss: 0.1157 W0000 00:00:1796331613.327523   22824 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331615.339831    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331619.731401    5168 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331635.595883   22824 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m27s[0m 28s/step - accuracy: 0.9906 - loss: 0.1260W0000 00:00:1796331644.749002    5168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 28s/step - accuracy: 0.9914 - loss: 0.1202 W0000 00:00:1796331707.050391    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331707.597227   10388 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331709.303900   10388 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331709.885656   10388 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331722.842436    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331729.668925    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331734.821305   22688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331735.379256    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331736.718025    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331751.935198   22688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331753.063131    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331757.475822    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331765.834004    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331771.779877    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331823.256965    8412 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331848.846610   22688 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796331851.767011    8412 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331862.703194   22688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331871.800090   22688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 18: val_loss improved from 0.33332 to 0.33246, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 18: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m509s[0m 48s/step - accuracy: 0.9914 - loss: 0.1202 - val_accuracy: 0.8866 - val_loss: 0.3325 - learning_rate: 0.0010
+Epoch 19/30
+W0000 00:00:1796331888.461907    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331897.548349    2984 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:50[0m 29s/step - accuracy: 1.0000 - loss: 0.0898W0000 00:00:1796331926.806904    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:14[0m 28s/step - accuracy: 0.9531 - loss: 0.1298W0000 00:00:1796331932.534070   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331936.759607    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331952.074992    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331955.654247   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:38[0m 27s/step - accuracy: 0.9688 - loss: 0.1180W0000 00:00:1796331973.566001   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331976.857477    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331977.748641    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331978.020977   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331979.767025   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796331988.249129   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:30[0m 30s/step - accuracy: 0.9609 - loss: 0.1363W0000 00:00:1796331995.753000   17956 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:56[0m 29s/step - accuracy: 0.9688 - loss: 0.1216W0000 00:00:1796332023.535672    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:34[0m 31s/step - accuracy: 0.9740 - loss: 0.1220W0000 00:00:1796332084.435882    2984 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m2:10[0m 33s/step - accuracy: 0.9732 - loss: 0.1246W0000 00:00:1796332115.432078   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:36[0m 32s/step - accuracy: 0.9766 - loss: 0.1211W0000 00:00:1796332132.235914   10484 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332147.333533   10484 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332148.481500   17956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332150.562243   17956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332154.102143   17956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m1:03[0m 32s/step - accuracy: 0.9792 - loss: 0.1199W0000 00:00:1796332171.695081   10484 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332180.256319   23944 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m31s[0m 31s/step - accuracy: 0.9781 - loss: 0.1219 W0000 00:00:1796332187.853606   17956 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332194.498085   10484 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 30s/step - accuracy: 0.9769 - loss: 0.1264 W0000 00:00:1796332241.137456    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332241.838511    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332243.898876   22928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332244.510329    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332253.862880    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332256.420474    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332261.676409    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332262.331293   22928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332263.848288   22928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332275.903803    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332276.614498    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332282.391547    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332289.687633   22928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332297.017580   22928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332348.936563    9004 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332375.059095    9004 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332378.233871   22928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332388.943455    9004 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332399.236749    5480 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 19: val_loss improved from 0.33246 to 0.32733, saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+Epoch 19: finished saving model to G:\codes\FloweraAI\models\floraguard_v2.keras
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m529s[0m 50s/step - accuracy: 0.9769 - loss: 0.1264 - val_accuracy: 0.8785 - val_loss: 0.3273 - learning_rate: 0.0010
+Epoch 20/30
+W0000 00:00:1796332451.304049    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m9:49[0m 59s/step - accuracy: 1.0000 - loss: 0.0930W0000 00:00:1796332463.067553   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332464.788972    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332486.768992   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:13[0m 28s/step - accuracy: 0.9844 - loss: 0.0999W0000 00:00:1796332495.402691    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m4:22[0m 33s/step - accuracy: 0.9792 - loss: 0.1007W0000 00:00:1796332539.929252    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332545.961942    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332549.042939   16928 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332549.996507   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:41[0m 32s/step - accuracy: 0.9844 - loss: 0.0988W0000 00:00:1796332560.876415    2688 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332584.211728    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332593.666282   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m3:20[0m 33s/step - accuracy: 0.9875 - loss: 0.0965W0000 00:00:1796332606.081887    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332607.040110   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332621.197455   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332631.274162   21684 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:54[0m 35s/step - accuracy: 0.9844 - loss: 0.1003W0000 00:00:1796332645.969679   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332661.497441   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332667.409733   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m2:18[0m 35s/step - accuracy: 0.9866 - loss: 0.0995W0000 00:00:1796332671.614469   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332688.895026    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:43[0m 34s/step - accuracy: 0.9844 - loss: 0.1069W0000 00:00:1796332723.094927   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m1:06[0m 33s/step - accuracy: 0.9826 - loss: 0.1064W0000 00:00:1796332757.483194   16928 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332759.260296    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m33s[0m 33s/step - accuracy: 0.9812 - loss: 0.1104 W0000 00:00:1796332775.303967    2688 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332777.402214    2688 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 33s/step - accuracy: 0.9827 - loss: 0.1076 W0000 00:00:1796332822.689154   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332823.337128   17912 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332826.446520   17912 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332827.274004   17912 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332835.390013   17912 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332839.337845   17912 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332842.292677   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332842.829852   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332844.122846   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332857.368832   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332858.514598   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332862.621810   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332870.178407   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332876.776884   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332927.198055   17912 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332950.578984   18916 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796332953.035436   17912 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332964.349723   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796332972.848055   18916 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 20: val_loss did not improve from 0.32733
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m571s[0m 51s/step - accuracy: 0.9827 - loss: 0.1076 - val_accuracy: 0.8745 - val_loss: 0.3329 - learning_rate: 0.0010
+Epoch 21/30
+W0000 00:00:1796333002.662582   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m5:17[0m 32s/step - accuracy: 0.9688 - loss: 0.0972W0000 00:00:1796333027.675271   19920 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:38[0m 24s/step - accuracy: 0.9844 - loss: 0.0714W0000 00:00:1796333034.872194    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333037.868741    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333039.001099    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333045.430635   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:35[0m 27s/step - accuracy: 0.9792 - loss: 0.0723W0000 00:00:1796333065.978578   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333067.507133    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333072.664847    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333081.148506   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:14[0m 28s/step - accuracy: 0.9844 - loss: 0.0735W0000 00:00:1796333089.293865    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333100.080900   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:43[0m 27s/step - accuracy: 0.9875 - loss: 0.0802W0000 00:00:1796333121.238112   19920 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333130.881529   16168 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333144.008645   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:20[0m 28s/step - accuracy: 0.9844 - loss: 0.0829W0000 00:00:1796333151.133930   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333171.516346   16168 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:52[0m 28s/step - accuracy: 0.9821 - loss: 0.0908
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:21[0m 27s/step - accuracy: 0.9844 - loss: 0.0907W0000 00:00:1796333200.070213   22360 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333201.996427    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333204.641018    2212 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m54s[0m 27s/step - accuracy: 0.9826 - loss: 0.0987 W0000 00:00:1796333239.718998    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m27s[0m 27s/step - accuracy: 0.9750 - loss: 0.1107W0000 00:00:1796333256.686150    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333258.864664   19920 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333264.361490    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333264.834780   19920 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333272.253379    2212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 27s/step - accuracy: 0.9769 - loss: 0.1102 W0000 00:00:1796333317.753183   23876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333318.557499   23876 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333322.469535   14080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333323.614577   14080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333332.036175   14080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333335.964165   14080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333338.774491   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333339.443650   14080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333341.163628   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333361.759910   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333365.143853   14080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333371.968729   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333383.023839   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333391.329706   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333458.974480   14080 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333484.646741   18260 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333487.820615   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333499.758720   14080 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333511.520170   20624 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 21: val_loss did not improve from 0.32733
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m540s[0m 51s/step - accuracy: 0.9769 - loss: 0.1102 - val_accuracy: 0.8826 - val_loss: 0.3336 - learning_rate: 0.0010
+Epoch 22/30
+W0000 00:00:1796333519.822436    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333522.019263    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333539.315902    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m4:52[0m 29s/step - accuracy: 0.9688 - loss: 0.0682W0000 00:00:1796333548.093835   20436 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333562.109639   20436 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m4:07[0m 27s/step - accuracy: 0.9844 - loss: 0.0795W0000 00:00:1796333578.119736   20436 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:25[0m 26s/step - accuracy: 0.9896 - loss: 0.0822W0000 00:00:1796333615.580337    5520 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333617.625709    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:14[0m 28s/step - accuracy: 0.9688 - loss: 0.1366W0000 00:00:1796333633.363567    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333645.298171    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:44[0m 27s/step - accuracy: 0.9688 - loss: 0.1286W0000 00:00:1796333656.675496   20436 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333657.315845   20436 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:19[0m 28s/step - accuracy: 0.9740 - loss: 0.1169W0000 00:00:1796333701.785791    5520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:52[0m 28s/step - accuracy: 0.9777 - loss: 0.1067W0000 00:00:1796333717.557509    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333723.792376    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333732.746895    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333735.443725    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:24[0m 28s/step - accuracy: 0.9766 - loss: 0.1074W0000 00:00:1796333744.768237    5520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333754.283237    5520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333758.070203    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333761.789880    5520 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m56s[0m 28s/step - accuracy: 0.9792 - loss: 0.1025 W0000 00:00:1796333768.851151    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333775.794075    5856 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333785.137104    5520 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333794.957853   20436 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m28s[0m 28s/step - accuracy: 0.9781 - loss: 0.1104W0000 00:00:1796333818.373245   20436 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 28s/step - accuracy: 0.9798 - loss: 0.1084 W0000 00:00:1796333859.217857    9612 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333859.935852    9612 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333862.122616   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333863.106102    9612 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333872.187006    9612 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333875.738236   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333880.808614   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333881.263225   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333882.179370   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333894.648808   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333895.836297   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333902.116134    9612 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333909.774923    9612 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333915.485756   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796333969.759335   17256 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333993.577339   17256 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796333998.049265   14212 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334009.430593   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334018.308350   17256 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 22: val_loss did not improve from 0.32733
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m506s[0m 48s/step - accuracy: 0.9798 - loss: 0.1084 - val_accuracy: 0.8826 - val_loss: 0.3286 - learning_rate: 2.5000e-04
+Epoch 23/30
+W0000 00:00:1796334090.417149   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m12:30[0m 75s/step - accuracy: 1.0000 - loss: 0.0610W0000 00:00:1796334104.849710    7496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334105.840348   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334106.634424   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m3:13[0m 21s/step - accuracy: 1.0000 - loss: 0.0715 W0000 00:00:1796334117.436182   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334124.950079    7496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334132.491522   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334135.613383    7496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 3/11[0m [32m=====[0m[37m===============[0m [1m3:26[0m 26s/step - accuracy: 1.0000 - loss: 0.0779W0000 00:00:1796334154.981427   19816 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796334157.853859   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334158.896797   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334168.663927   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334172.383451   19816 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 4/11[0m [32m=======[0m[37m=============[0m [1m3:04[0m 26s/step - accuracy: 1.0000 - loss: 0.0740W0000 00:00:1796334177.101184    7496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334195.034798    7496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 5/11[0m [32m=========[0m[37m===========[0m [1m2:39[0m 27s/step - accuracy: 0.9937 - loss: 0.0795W0000 00:00:1796334205.220996   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334215.762204    7496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 6/11[0m [32m==========[0m[37m==========[0m [1m2:11[0m 26s/step - accuracy: 0.9896 - loss: 0.0824W0000 00:00:1796334229.981229   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 7/11[0m [32m============[0m[37m========[0m [1m1:46[0m 27s/step - accuracy: 0.9911 - loss: 0.0783W0000 00:00:1796334277.487150   19816 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334279.397148    7496 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 8/11[0m [32m==============[0m[37m======[0m [1m1:21[0m 27s/step - accuracy: 0.9922 - loss: 0.0785W0000 00:00:1796334286.065268    7496 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796334293.077839   19816 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 9/11[0m [32m================[0m[37m====[0m [1m51s[0m 26s/step - accuracy: 0.9931 - loss: 0.0832 W0000 00:00:1796334324.861626   11800 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796334333.641784   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m10/11[0m [32m==================[0m[37m==[0m [1m27s[0m 28s/step - accuracy: 0.9937 - loss: 0.0834W0000 00:00:1796334347.987487   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334366.476645   11800 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m0s[0m 27s/step - accuracy: 0.9914 - loss: 0.0884 W0000 00:00:1796334406.732089    3352 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334407.514816   24152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334409.879852    3352 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334410.585879   24152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334420.227616   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334423.940417   24152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334427.021268   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334427.395190   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334428.191072   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334442.025112   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334443.127559   24152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334449.504330   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334457.626018   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334465.055247   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334519.694963   23244 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796334545.049617   24152 png_io.cc:96] PNG warning: iCCP: profile 'ICC Profile': 0h: PCS illuminant is not D50
+W0000 00:00:1796334549.971460   24152 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334561.799764   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334572.403570   23244 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+Epoch 23: val_loss did not improve from 0.32733
+
+[1m11/11[0m [32m====================[0m[37m[0m [1m555s[0m 48s/step - accuracy: 0.9914 - loss: 0.0884 - val_accuracy: 0.8866 - val_loss: 0.3278 - learning_rate: 2.5000e-04
+Epoch 24/30
+W0000 00:00:1796334619.726003   24516 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 1/11[0m [32m=[0m[37m===================[0m [1m7:55[0m 48s/step - accuracy: 1.0000 - loss: 0.0663W0000 00:00:1796334622.664882   24516 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+W0000 00:00:1796334637.985717   12312 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+
+[1m 2/11[0m [32m===[0m[37m=================[0m [1m6:12[0m 41s/step - accuracy: 0.9844 - loss: 0.0882W0000 00:00:1796334668.612158   16404 png_io.cc:96] PNG warning: iCCP: known incorrect sRGB profile
+EXIT_CODE=1073807364 

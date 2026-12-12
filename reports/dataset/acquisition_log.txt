@@ -1,0 +1,782 @@
+
+============================================================
+FloraGuard data acquisition run: 2026-12-02
+============================================================
+Existing candidate observations: 0
+
+--- spider_mite: Tetranychus urticae ---
+  iNat Tetranychus urticae page 1: 50 obs (total so far: 50 / 673669)
+  iNat Tetranychus urticae page 2: 50 obs (total so far: 100 / 673669)
+  iNat Tetranychus urticae page 3: 50 obs (total so far: 150 / 673669)
+  iNat Tetranychus urticae page 4: 50 obs (total so far: 200 / 673669)
+  iNat Tetranychus urticae page 5: 50 obs (total so far: 250 / 673669)
+  iNat Tetranychus urticae page 6: 50 obs (total so far: 300 / 673669)
+  iNat Tetranychus urticae page 7: 50 obs (total so far: 350 / 673669)
+  iNat Tetranychus urticae page 8: 50 obs (total so far: 400 / 673669)
+  iNat Tetranychus urticae page 9: 50 obs (total so far: 450 / 673669)
+  iNat Tetranychus urticae page 10: 50 obs (total so far: 500 / 673669)
+  iNat Tetranychus urticae page 11: 50 obs (total so far: 550 / 673669)
+  iNat Tetranychus urticae page 12: 50 obs (total so far: 600 / 673669)
+  iNat Tetranychus urticae page 13: 50 obs (total so far: 650 / 673670)
+  iNat Tetranychus urticae page 14: 50 obs (total so far: 700 / 673670)
+  iNat Tetranychus urticae page 15: 50 obs (total so far: 750 / 673670)
+  iNat Tetranychus urticae page 16: 50 obs (total so far: 800 / 673670)
+  iNat Tetranychus urticae page 17: 50 obs (total so far: 850 / 673670)
+  iNat Tetranychus urticae page 18: 50 obs (total so far: 900 / 673671)
+  iNat Tetranychus urticae page 19: 50 obs (total so far: 950 / 673671)
+  iNat Tetranychus urticae page 20: 50 obs (total so far: 1000 / 673671)
+  Total observations fetched: 1000
+    Downloading obs 19068005 photo 0 (cc-by) ...
+    Downloading obs 19068005 photo 1 (cc-by) ...
+    Downloading obs 19068005 photo 2 (cc-by) ...
+    Downloading obs 45439922 photo 0 (cc-by-sa) ...
+    Downloading obs 45439922 photo 1 (cc-by-sa) ...
+    Downloading obs 45439922 photo 2 (cc-by-sa) ...
+    Downloading obs 4735295 photo 0 (cc-by) ...
+    Downloading obs 4735295 photo 1 (cc-by) ...
+    Downloading obs 4735295 photo 2 (cc-by) ...
+    Downloading obs 54378630 photo 0 (cc-by) ...
+    Downloading obs 54378630 photo 1 (cc-by) ...
+    Downloading obs 54378630 photo 2 (cc-by) ...
+    Downloading obs 965691 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 965691 photo 1 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 5877 photo 0 (cc-by) ...
+    Downloading obs 5877 photo 1 (cc-by) ...
+    Downloading obs 5877 photo 2 (cc-by) ...
+    Downloading obs 5995434 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 5995434 photo 1 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 14544983 photo 0 (cc0) ...
+    SKIP too small: 75x75
+    Downloading obs 47695536 photo 0 (cc-by-nc) ...
+    Downloading obs 47695536 photo 1 (cc-by-nc) ...
+    Downloading obs 47695536 photo 2 (cc-by-nc) ...
+    Downloading obs 38871209 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 38871209 photo 1 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 38871209 photo 2 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 49810062 photo 0 (cc-by-nc) ...
+    Downloading obs 49810062 photo 1 (cc-by-nc) ...
+    Downloading obs 49810062 photo 2 (cc-by-nc) ...
+    Downloading obs 279799139 photo 0 (cc-by) ...
+    Downloading obs 279799139 photo 1 (cc-by) ...
+    Downloading obs 146262591 photo 0 (cc-by-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 16562964 photo 0 (cc-by) ...
+    Downloading obs 39866816 photo 0 (cc-by-sa) ...
+    Downloading obs 39866816 photo 1 (cc-by-sa) ...
+    Downloading obs 39866816 photo 2 (cc-by-sa) ...
+    Downloading obs 35434850 photo 0 (cc-by-nc-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 35434850 photo 1 (cc-by-nc-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 35434850 photo 2 (cc-by-nc-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 27882270 photo 0 (cc-by) ...
+    Downloading obs 27882270 photo 1 (cc-by) ...
+    Downloading obs 27882270 photo 2 (cc-by) ...
+    Downloading obs 190578522 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 190578522 photo 1 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 190578522 photo 2 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 185893189 photo 0 (cc0) ...
+    SKIP too small: 75x75
+    Downloading obs 40637972 photo 0 (cc-by) ...
+    Downloading obs 40637972 photo 1 (cc-by) ...
+    Downloading obs 40637972 photo 2 (cc-by) ...
+    Downloading obs 103981290 photo 0 (cc-by) ...
+    Downloading obs 103981290 photo 1 (cc-by) ...
+    Downloading obs 103981290 photo 2 (cc-by) ...
+    Downloading obs 83632830 photo 0 (cc-by-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 83632830 photo 1 (cc-by-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 83632830 photo 2 (cc-by-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 99504379 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 99504379 photo 1 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 38725726 photo 0 (cc0) ...
+    Downloading obs 38725726 photo 1 (cc0) ...
+    Downloading obs 80803516 photo 0 (cc-by) ...
+    Downloading obs 80803516 photo 1 (cc-by) ...
+    Downloading obs 80803516 photo 2 (cc-by) ...
+    Downloading obs 29950455 photo 0 (cc-by) ...
+    Downloading obs 37780453 photo 0 (cc-by-nc) ...
+    Downloading obs 244604963 photo 0 (cc-by) ...
+    Downloading obs 11407938 photo 0 (cc-by) ...
+    Downloading obs 109347956 photo 0 (cc-by) ...
+    Downloading obs 109347956 photo 1 (cc-by) ...
+    Downloading obs 109347956 photo 2 (cc-by) ...
+    Downloading obs 69815108 photo 0 (cc0) ...
+    SKIP too small: 75x75
+    Downloading obs 69815108 photo 1 (cc0) ...
+    SKIP too small: 75x75
+    Downloading obs 69815108 photo 2 (cc0) ...
+    SKIP too small: 75x75
+    Downloading obs 113579675 photo 0 (cc-by-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 113579675 photo 1 (cc-by-sa) ...
+    SKIP too small: 75x75
+    Downloading obs 6677395 photo 0 (cc0) ...
+    Downloading obs 6677395 photo 1 (cc0) ...
+    Downloading obs 6677395 photo 2 (cc0) ...
+    Downloading obs 198268426 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 198268426 photo 1 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 198268426 photo 2 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 19161789 photo 0 (cc-by) ...
+    Downloading obs 19161789 photo 1 (cc-by) ...
+    Downloading obs 19161789 photo 2 (cc-by) ...
+    Downloading obs 14469017 photo 0 (cc-by) ...
+    Downloading obs 14469017 photo 1 (cc-by) ...
+    Downloading obs 14469017 photo 2 (cc-by) ...
+    Downloading obs 63399135 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 80993075 photo 0 (cc-by-nc) ...
+    Downloading obs 80993075 photo 1 (cc-by-nc) ...
+    Downloading obs 97440 photo 0 (cc-by) ...
+    Downloading obs 97440 photo 1 (cc-by) ...
+    Downloading obs 200329285 photo 0 (cc-by) ...
+    Downloading obs 200329285 photo 1 (cc-by) ...
+    Downloading obs 104892970 photo 0 (cc0) ...
+    Downloading obs 104892970 photo 1 (cc0) ...
+    Downloading obs 104892970 photo 2 (cc0) ...
+    Downloading obs 92249632 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 92249632 photo 1 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 92249632 photo 2 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 123456789 photo 0 (cc-by) ...
+    SKIP too small: 75x75
+    Downloading obs 71343078 photo 0 (cc-by-sa) ...
+    Downloading obs 71343078 photo 1 (cc-by-sa) ...
+    Downloading obs 39479141 photo 0 (cc-by-nc-sa) ...
+    Downloading obs 37671396 photo 0 (cc-by-nc) ...
+    Downloading obs 37671396 photo 1 (cc-by-nc) ...
+    Downloading obs 37671396 photo 2 (cc-by-nc) ...
+    Downloading obs 21748040 photo 0 (cc0) ...
+    Downloading obs 21748040 photo 1 (cc0) ...
+    Downloading obs 12388070 photo 0 (cc0) ...
+    Downloading obs 12388070 photo 1 (cc0) ...
+    Downloading obs 12388070 photo 2 (cc0) ...
+    Downloading obs 65265647 photo 0 (cc-by) ...
+    Downloading obs 65265647 photo 1 (cc-by) ...
+    Downloading obs 65265647 photo 2 (cc-by) ...
+
+Continuation run 2026-12-02 — existing manifest rows: 0
+
+--- spider_mite: current=79 target=150 ---
+  Query: TSSM all hosts CC-BY research-grade
+    page 1: 50 obs, total=673674
+    DL obs 965691 photo 0 (cc-by)
+    DL obs 965691 photo 1 (cc-by)
+    DL obs 5995434 photo 0 (cc-by)
+    DL obs 5995434 photo 1 (cc-by)
+    DL obs 14544983 photo 0 (cc0)
+    DL obs 38871209 photo 0 (cc-by)
+    DL obs 38871209 photo 1 (cc-by)
+    DL obs 146262591 photo 0 (cc-by-sa)
+    DL obs 35434850 photo 0 (cc-by-nc-sa)
+    DL obs 35434850 photo 1 (cc-by-nc-sa)
+    DL obs 190578522 photo 0 (cc-by)
+    DL obs 190578522 photo 1 (cc-by)
+    DL obs 185893189 photo 0 (cc0)
+    DL obs 83632830 photo 0 (cc-by-sa)
+    DL obs 83632830 photo 1 (cc-by-sa)
+    DL obs 99504379 photo 0 (cc-by)
+    DL obs 99504379 photo 1 (cc-by)
+    DL obs 69815108 photo 0 (cc0)
+    DL obs 69815108 photo 1 (cc0)
+    DL obs 113579675 photo 0 (cc-by-sa)
+    DL obs 113579675 photo 1 (cc-by-sa)
+    DL obs 198268426 photo 0 (cc-by)
+    DL obs 198268426 photo 1 (cc-by)
+    DL obs 63399135 photo 0 (cc-by)
+    DL obs 92249632 photo 0 (cc-by)
+    DL obs 92249632 photo 1 (cc-by)
+    DL obs 123456789 photo 0 (cc-by)
+    page 2: 50 obs, total=673674
+    DL obs 19018736 photo 0 (cc-by)
+    DL obs 19018736 photo 1 (cc-by)
+    DL obs 16907797 photo 0 (cc-by)
+    DL obs 14776537 photo 0 (cc-by)
+    DL obs 14776537 photo 1 (cc-by)
+    DL obs 314253397 photo 0 (cc-by)
+    DL obs 314253397 photo 1 (cc-by)
+    DL obs 18849461 photo 0 (cc-by)
+    DL obs 8498848 photo 0 (cc-by)
+    DL obs 8498848 photo 1 (cc-by)
+    DL obs 38346133 photo 0 (cc-by)
+    DL obs 128636099 photo 0 (cc-by)
+    DL obs 128636099 photo 1 (cc-by)
+  -> 71 new images for spider_mite
+
+--- thrips: current=0 target=150 ---
+  Query: Frankliniella occidentalis all CC
+    page 1: 50 obs, total=20734
+    DL obs 94934037 photo 0 (cc-by-sa)
+    DL obs 94934037 photo 1 (cc-by-sa)
+    DL obs 413562620 photo 0 (cc-by-nc)
+    DL obs 413562620 photo 1 (cc-by-nc)
+    DL obs 254011385 photo 0 (cc-by)
+    DL obs 254011385 photo 1 (cc-by)
+    DL obs 25085400 photo 0 (cc-by)
+    DL obs 228259873 photo 0 (cc-by-nc)
+    DL obs 228259873 photo 1 (cc-by-nc)
+    DL obs 163237059 photo 0 (cc-by-nc)
+    DL obs 163237059 photo 1 (cc-by-nc)
+    DL obs 370899550 photo 0 (cc-by-nc)
+    DL obs 372439447 photo 0 (cc-by-nc)
+    DL obs 191819765 photo 0 (cc-by-nc-sa)
+    DL obs 193746549 photo 0 (cc-by-nc-sa)
+    DL obs 356075973 photo 0 (cc-by-nc)
+    DL obs 356075973 photo 1 (cc-by-nc)
+    DL obs 380523605 photo 0 (cc-by)
+    DL obs 195738061 photo 0 (cc-by-nc-sa)
+    DL obs 25645260 photo 0 (cc-by)
+    DL obs 25645260 photo 1 (cc-by)
+    DL obs 391831636 photo 0 (cc-by-nc)
+    DL obs 391831636 photo 1 (cc-by-nc)
+    DL obs 25537735 photo 0 (cc-by-sa)
+    DL obs 25537735 photo 1 (cc-by-sa)
+    DL obs 122223621 photo 0 (cc-by)
+    DL obs 122223621 photo 1 (cc-by)
+    DL obs 3466577 photo 0 (cc-by-nc)
+    DL obs 3466577 photo 1 (cc-by-nc)
+    DL obs 298517342 photo 0 (cc-by-nc)
+    DL obs 298517342 photo 1 (cc-by-nc)
+    DL obs 190622660 photo 0 (cc-by-nc)
+    DL obs 300460649 photo 0 (cc-by-nc)
+    DL obs 300460649 photo 1 (cc-by-nc)
+    DL obs 385431169 photo 0 (cc-by-nc)
+    DL obs 326353888 photo 0 (cc-by-nc)
+    DL obs 356065959 photo 0 (cc-by-nc)
+    DL obs 356065959 photo 1 (cc-by-nc)
+    DL obs 376127340 photo 0 (cc-by)
+    DL obs 376127340 photo 1 (cc-by)
+    DL obs 326540183 photo 0 (cc-by-nc)
+    DL obs 223556799 photo 0 (cc0)
+    DL obs 369984005 photo 0 (cc-by-nc)
+    DL obs 83624535 photo 0 (cc-by-nc)
+    DL obs 119856883 photo 0 (cc-by-nc)
+    DL obs 119856883 photo 1 (cc-by-nc)
+    DL obs 181131286 photo 0 (cc-by-nc)
+    DL obs 181131286 photo 1 (cc-by-nc)
+    DL obs 254369888 photo 0 (cc-by)
+    DL obs 254369888 photo 1 (cc-by)
+    DL obs 61641638 photo 0 (cc-by)
+    DL obs 61641638 photo 1 (cc-by)
+    DL obs 227529420 photo 0 (cc-by-nc)
+    DL obs 146311819 photo 0 (cc-by-nc)
+    DL obs 146311819 photo 1 (cc-by-nc)
+    DL obs 313961795 photo 0 (cc-by-nc)
+    DL obs 372625656 photo 0 (cc-by-nc)
+    DL obs 28247858 photo 0 (cc-by-nc)
+    DL obs 28247858 photo 1 (cc-by-nc)
+    DL obs 304330564 photo 0 (cc-by-nc)
+    DL obs 66099723 photo 0 (cc-by-nc)
+    DL obs 66099723 photo 1 (cc-by-nc)
+    DL obs 258724615 photo 0 (cc-by)
+    DL obs 258724615 photo 1 (cc-by)
+    DL obs 326793312 photo 0 (cc-by-nc)
+    DL obs 372628839 photo 0 (cc-by-nc)
+    DL obs 165742449 photo 0 (cc-by-nc)
+    DL obs 388418166 photo 0 (cc-by-nc)
+    DL obs 303972474 photo 0 (cc-by-nc)
+    DL obs 382744014 photo 0 (cc-by-nc)
+    DL obs 6407358 photo 0 (cc0)
+    DL obs 219886862 photo 0 (cc-by-nc)
+    DL obs 316256434 photo 0 (cc-by-nc)
+    page 2: 50 obs, total=20734
+    DL obs 260531208 photo 0 (cc-by-nc)
+    DL obs 260531208 photo 1 (cc-by-nc)
+    DL obs 372630312 photo 0 (cc-by-nc)
+    DL obs 220095312 photo 0 (cc-by-nc)
+    DL obs 220095312 photo 1 (cc-by-nc)
+    DL obs 105376919 photo 0 (cc-by-nc)
+    DL obs 110525917 photo 0 (cc-by-nc)
+    DL obs 110525917 photo 1 (cc-by-nc)
+    DL obs 91547691 photo 0 (cc-by-nc)
+    DL obs 382228253 photo 0 (cc-by-nc)
+    DL obs 382228253 photo 1 (cc-by-nc)
+    DL obs 404840892 photo 0 (cc-by)
+    DL obs 18977306 photo 0 (cc-by-nc)
+    DL obs 27154064 photo 0 (cc-by-nc)
+    DL obs 356981127 photo 0 (cc-by-sa)
+    DL obs 329321993 photo 0 (cc-by)
+    DL obs 329321993 photo 1 (cc-by)
+    DL obs 412919591 photo 0 (cc-by)
+    DL obs 78686039 photo 0 (cc-by-nc)
+    DL obs 78686039 photo 1 (cc-by-nc)
+    DL obs 79397645 photo 0 (cc-by-nc)
+    DL obs 168528603 photo 0 (cc-by-nc)
+    DL obs 79497226 photo 0 (cc-by-nc)
+    DL obs 79749289 photo 0 (cc-by-nc)
+    DL obs 163721454 photo 0 (cc-by-nc)
+    DL obs 75021852 photo 0 (cc-by-nc)
+    DL obs 163352613 photo 0 (cc-by-nc)
+    DL obs 79131485 photo 0 (cc-by-nc)
+    DL obs 166661940 photo 0 (cc-by-nc)
+    DL obs 166661940 photo 1 (cc-by-nc)
+    DL obs 166397208 photo 0 (cc-by-nc)
+    DL obs 168753007 photo 0 (cc-by-nc)
+    DL obs 169700625 photo 0 (cc-by-nc)
+    DL obs 75861116 photo 0 (cc-by-nc)
+    DL obs 75861116 photo 1 (cc-by-nc)
+    DL obs 169806307 photo 0 (cc-by-nc)
+    DL obs 170277031 photo 0 (cc-by-nc)
+    DL obs 169851663 photo 0 (cc-by-nc)
+    DL obs 169852918 photo 0 (cc-by-nc)
+    DL obs 168891429 photo 0 (cc0)
+    DL obs 167575848 photo 0 (cc-by-nc)
+    DL obs 168709320 photo 0 (cc-by-nc)
+    DL obs 168839316 photo 0 (cc-by-nc)
+    DL obs 174647562 photo 0 (cc0)
+    DL obs 174877132 photo 0 (cc-by-nc)
+    DL obs 174673389 photo 0 (cc-by-nc)
+    DL obs 174673389 photo 1 (cc-by-nc)
+    DL obs 174061583 photo 0 (cc-by-nc)
+    DL obs 174236654 photo 0 (cc-by-nc)
+    DL obs 171309857 photo 0 (cc-by)
+    DL obs 171309857 photo 1 (cc-by)
+    DL obs 170386441 photo 0 (cc-by-nc)
+    DL obs 171354326 photo 0 (cc-by-nc)
+    DL obs 170781942 photo 0 (cc-by-nc)
+    DL obs 170781942 photo 1 (cc-by-nc)
+    DL obs 175615290 photo 0 (cc-by-nc)
+    DL obs 176320920 photo 0 (cc-by)
+    DL obs 177237125 photo 0 (cc-by-nc)
+    DL obs 69717246 photo 0 (cc-by-nc)
+    DL obs 69717246 photo 1 (cc-by-nc)
+    DL obs 70238920 photo 0 (cc-by-nc-sa)
+    DL obs 69040321 photo 0 (cc-by-nc-sa)
+    page 3: 50 obs, total=20734
+    DL obs 232782403 photo 0 (cc-by-nc)
+    DL obs 232782403 photo 1 (cc-by-nc)
+    DL obs 283648928 photo 0 (cc0)
+    DL obs 229994233 photo 0 (cc-by-nc)
+    DL obs 229994233 photo 1 (cc-by-nc)
+    DL obs 229994566 photo 0 (cc-by-nc)
+    DL obs 229994566 photo 1 (cc-by-nc)
+    DL obs 281921567 photo 0 (cc-by-nc)
+    DL obs 281921567 photo 1 (cc-by-nc)
+    DL obs 281267472 photo 0 (cc-by-nc)
+    DL obs 282423525 photo 0 (cc-by-nc)
+    DL obs 282423525 photo 1 (cc-by-nc)
+    DL obs 282189356 photo 0 (cc-by-nc)
+    DL obs 282189356 photo 1 (cc-by-nc)
+    DL obs 282223755 photo 0 (cc-by-nc)
+    DL obs 230222672 photo 0 (cc-by)
+    DL obs 230222672 photo 1 (cc-by)
+    DL obs 230770285 photo 0 (cc-by)
+    DL obs 230770285 photo 1 (cc-by)
+    DL obs 282687264 photo 0 (cc-by-nc)
+    DL obs 285971654 photo 0 (cc-by-nc)
+    DL obs 285971654 photo 1 (cc-by-nc)
+    DL obs 286401457 photo 0 (cc-by-nc)
+    DL obs 286264226 photo 0 (cc-by)
+    DL obs 286264226 photo 1 (cc-by)
+    DL obs 287389256 photo 0 (cc-by-nc)
+    DL obs 286628966 photo 0 (cc-by-nc)
+    DL obs 286628966 photo 1 (cc-by-nc)
+    DL obs 287644022 photo 0 (cc-by-nc)
+    DL obs 287531739 photo 0 (cc-by-nc)
+    DL obs 287926451 photo 0 (cc-by-nc)
+    DL obs 287926451 photo 1 (cc-by-nc)
+    DL obs 236025548 photo 0 (cc-by-nc)
+    DL obs 236025548 photo 1 (cc-by-nc)
+    DL obs 287797991 photo 0 (cc-by-nc)
+    DL obs 288168365 photo 0 (cc-by-nc)
+    DL obs 236709486 photo 0 (cc-by-nc)
+    DL obs 236709486 photo 1 (cc-by-nc)
+    DL obs 288445750 photo 0 (cc-by)
+    DL obs 288766774 photo 0 (cc-by-nc)
+    DL obs 288766774 photo 1 (cc-by-nc)
+    DL obs 288254724 photo 0 (cc-by-nc)
+    DL obs 289015294 photo 0 (cc-by-nc)
+    DL obs 289465915 photo 0 (cc-by-nc)
+    DL obs 289115625 photo 0 (cc-by-nc)
+    DL obs 289313768 photo 0 (cc-by-nc)
+    DL obs 289264390 photo 0 (cc-by-nc)
+    DL obs 288879485 photo 0 (cc-by-nc)
+    DL obs 237424746 photo 0 (cc-by)
+    DL obs 237424746 photo 1 (cc-by)
+    DL obs 289062314 photo 0 (cc-by-nc)
+    DL obs 234837468 photo 0 (cc0)
+    DL obs 287113058 photo 0 (cc-by-nc)
+    DL obs 286751660 photo 0 (cc-by)
+    DL obs 286865503 photo 0 (cc-by-nc)
+    DL obs 287218695 photo 0 (cc-by-nc)
+    DL obs 287218695 photo 1 (cc-by-nc)
+    DL obs 289796477 photo 0 (cc-by-nc)
+    DL obs 289919893 photo 0 (cc-by-nc)
+    DL obs 289940703 photo 0 (cc-by-nc)
+    DL obs 289752270 photo 0 (cc-by-nc)
+    DL obs 237830178 photo 0 (cc-by-nc)
+    DL obs 82465432 photo 0 (cc-by-nc)
+    DL obs 82852263 photo 0 (cc-by-nc)
+    DL obs 3414681 photo 0 (cc-by-nc)
+    DL obs 3379544 photo 0 (cc0)
+    DL obs 3379544 photo 1 (cc0)
+    DL obs 80406249 photo 0 (cc0)
+    page 4: 50 obs, total=20734
+    DL obs 178422290 photo 0 (cc-by-nc)
+    DL obs 177467180 photo 0 (cc-by-nc)
+    DL obs 177467180 photo 1 (cc-by-nc)
+    DL obs 178063739 photo 0 (cc0)
+    DL obs 174061583 photo 0 (cc-by-nc)
+    DL obs 174236654 photo 0 (cc-by-nc)
+    DL obs 170781942 photo 0 (cc-by-nc)
+    DL obs 170781942 photo 1 (cc-by-nc)
+    DL obs 170386441 photo 0 (cc-by-nc)
+    DL obs 183847860 photo 0 (cc-by-nc)
+    DL obs 183847860 photo 1 (cc-by-nc)
+    DL obs 183954614 photo 0 (cc-by-nc)
+    DL obs 183954614 photo 1 (cc-by-nc)
+    DL obs 180562821 photo 0 (cc-by-nc)
+    DL obs 180562821 photo 1 (cc-by-nc)
+    DL obs 179549876 photo 0 (cc-by-nc)
+    DL obs 185875730 photo 0 (cc-by-nc)
+    DL obs 185875730 photo 1 (cc-by-nc)
+    DL obs 185261730 photo 0 (cc-by-nc)
+    DL obs 185261730 photo 1 (cc-by-nc)
+    DL obs 189918303 photo 0 (cc-by-nc)
+    DL obs 189918303 photo 1 (cc-by-nc)
+    DL obs 242469429 photo 0 (cc-by)
+    DL obs 190228985 photo 0 (cc-by-nc)
+    DL obs 190228985 photo 1 (cc-by-nc)
+    DL obs 191246345 photo 0 (cc-by-nc-sa)
+    DL obs 191265239 photo 0 (cc-by)
+    DL obs 191265239 photo 1 (cc-by)
+  -> 150 new images for thrips
+
+--- grey_mould: current=0 target=150 ---
+  Query: Botrytis cinerea CC-BY research
+    page 1: 50 obs, total=151
+    DL obs 4368378 photo 0 (cc-by)
+    DL obs 1581647 photo 0 (cc-by)
+    DL obs 1581647 photo 1 (cc-by)
+    DL obs 58508911 photo 0 (cc-by-nc)
+    DL obs 5294612 photo 0 (cc-by-nc)
+    DL obs 5294612 photo 1 (cc-by-nc)
+    DL obs 106807028 photo 0 (cc-by-nc)
+    DL obs 106807028 photo 1 (cc-by-nc)
+    DL obs 232065694 photo 0 (cc-by-nc)
+    DL obs 232065694 photo 1 (cc-by-nc)
+    DL obs 288545781 photo 0 (cc0)
+    DL obs 288545781 photo 1 (cc0)
+    DL obs 4367295 photo 0 (cc-by-nc)
+    DL obs 4367295 photo 1 (cc-by-nc)
+    DL obs 194203571 photo 0 (cc-by-nc)
+    DL obs 194203571 photo 1 (cc-by-nc)
+    DL obs 194714057 photo 0 (cc-by-nc)
+    DL obs 9606813 photo 0 (cc-by-nc)
+    DL obs 9606813 photo 1 (cc-by-nc)
+    DL obs 147501181 photo 0 (cc-by-nc)
+    DL obs 100167122 photo 0 (cc-by-nc)
+    DL obs 199759476 photo 0 (cc0)
+    DL obs 204874890 photo 0 (cc0)
+    DL obs 198253729 photo 0 (cc0)
+    DL obs 198253729 photo 1 (cc0)
+    DL obs 28470046 photo 0 (cc-by-nc)
+    DL obs 183273426 photo 0 (cc-by-nc)
+    DL obs 183273426 photo 1 (cc-by-nc)
+    DL obs 263553776 photo 0 (cc0)
+    DL obs 28406069 photo 0 (cc-by-nc)
+    DL obs 100167123 photo 0 (cc-by-nc)
+    DL obs 10604783 photo 0 (cc-by-nc)
+    DL obs 24873649 photo 0 (cc-by-nc)
+    DL obs 24873649 photo 1 (cc-by-nc)
+    DL obs 174400822 photo 0 (cc-by-nc)
+    DL obs 174400822 photo 1 (cc-by-nc)
+    DL obs 379481984 photo 0 (cc-by-nc)
+    DL obs 389100394 photo 0 (cc-by-nc)
+    DL obs 206513771 photo 0 (cc0)
+    DL obs 151692570 photo 0 (cc-by-nc)
+    DL obs 151692570 photo 1 (cc-by-nc)
+    DL obs 12656372 photo 0 (cc-by-nc)
+    DL obs 380883955 photo 0 (cc-by-nc)
+    DL obs 182952289 photo 0 (cc-by-nc)
+  FAIL https://inaturalist-open-data.s3.amazonaws.com/photos/319087240/square.jpeg: <urlopen error [Errno 11001] getaddrinfo failed>
+    DL obs 1719836 photo 0 (cc-by-nc)
+    DL obs 1719836 photo 1 (cc-by-nc)
+    DL obs 232071003 photo 0 (cc-by-nc)
+    DL obs 312334305 photo 0 (cc0)
+    DL obs 245498103 photo 0 (cc0)
+    DL obs 199028146 photo 0 (cc0)
+    DL obs 7708249 photo 0 (cc-by-nc)
+    DL obs 7295373 photo 0 (cc-by-nc)
+    DL obs 7439098 photo 0 (cc-by-nc)
+    DL obs 29988060 photo 0 (cc-by-nc)
+    DL obs 29988060 photo 1 (cc-by-nc)
+    DL obs 75097657 photo 0 (cc-by)
+    DL obs 149190109 photo 0 (cc-by-nc)
+    DL obs 149190109 photo 1 (cc-by-nc)
+    DL obs 190827277 photo 0 (cc0)
+    DL obs 29502688 photo 0 (cc-by-nc)
+    DL obs 412003616 photo 0 (cc0)
+    DL obs 249693054 photo 0 (cc-by)
+    DL obs 249693054 photo 1 (cc-by)
+    DL obs 9246456 photo 0 (cc-by-nc)
+    DL obs 39992341 photo 0 (cc-by)
+    DL obs 39992341 photo 1 (cc-by)
+    page 2: 50 obs, total=151
+    DL obs 39992341 photo 0 (cc-by)
+    DL obs 39992341 photo 1 (cc-by)
+    DL obs 149194081 photo 0 (cc0)
+    DL obs 149194081 photo 1 (cc0)
+    DL obs 125456427 photo 0 (cc-by-nc)
+    DL obs 35070289 photo 0 (cc-by-nc)
+    DL obs 5229643 photo 0 (cc-by-nc)
+    DL obs 5229643 photo 1 (cc-by-nc)
+    DL obs 379542579 photo 0 (cc-by-nc)
+    DL obs 379542579 photo 1 (cc-by-nc)
+    DL obs 21817089 photo 0 (cc-by-nc)
+    DL obs 21817089 photo 1 (cc-by-nc)
+    DL obs 267268354 photo 0 (cc0)
+    DL obs 18926285 photo 0 (cc-by-nc)
+    DL obs 178271388 photo 0 (cc-by-nc)
+    DL obs 178271388 photo 1 (cc-by-nc)
+    DL obs 178276110 photo 0 (cc-by-nc)
+    DL obs 178276110 photo 1 (cc-by-nc)
+    DL obs 199011930 photo 0 (cc0)
+    DL obs 361242333 photo 0 (cc0)
+    DL obs 390370199 photo 0 (cc-by-nc)
+    DL obs 390370199 photo 1 (cc-by-nc)
+    DL obs 70594094 photo 0 (cc-by-nc)
+    DL obs 4239749 photo 0 (cc-by-nc)
+    DL obs 100167124 photo 0 (cc-by-nc)
+    DL obs 204801660 photo 0 (cc-by-nc)
+    DL obs 401695273 photo 0 (cc-by-nc)
+    DL obs 183173898 photo 0 (cc-by-nc)
+    DL obs 183173898 photo 1 (cc-by-nc)
+    DL obs 289393758 photo 0 (cc-by-nc)
+    DL obs 289393758 photo 1 (cc-by-nc)
+    DL obs 10194185 photo 0 (cc-by-nc)
+    DL obs 3437314 photo 0 (cc-by-nc)
+    DL obs 288485123 photo 0 (cc0)
+    DL obs 288485123 photo 1 (cc0)
+    DL obs 200436254 photo 0 (cc-by-nc)
+    DL obs 265334276 photo 0 (cc0)
+    DL obs 265334276 photo 1 (cc0)
+    DL obs 147083194 photo 0 (cc-by-nc)
+    DL obs 115739651 photo 0 (cc-by-nc)
+    DL obs 18929595 photo 0 (cc-by-nc)
+    DL obs 119832218 photo 0 (cc-by-nc)
+    DL obs 93795677 photo 0 (cc0)
+    DL obs 148065495 photo 0 (cc-by-nc)
+    DL obs 148065495 photo 1 (cc-by-nc)
+    DL obs 9244668 photo 0 (cc-by-nc)
+    DL obs 9244668 photo 1 (cc-by-nc)
+    DL obs 9286378 photo 0 (cc-by-nc)
+    DL obs 9286378 photo 1 (cc-by-nc)
+    DL obs 14923633 photo 0 (cc-by-nc)
+    DL obs 14923633 photo 1 (cc-by-nc)
+    DL obs 329933534 photo 0 (cc0)
+    DL obs 218870257 photo 0 (cc-by-nc)
+    DL obs 218870257 photo 1 (cc-by-nc)
+    DL obs 217811277 photo 0 (cc0)
+    DL obs 227025361 photo 0 (cc0)
+    DL obs 237399174 photo 0 (cc-by-nc)
+    DL obs 237399174 photo 1 (cc-by-nc)
+    DL obs 202985442 photo 0 (cc-by-nc)
+    DL obs 93795681 photo 0 (cc0)
+    DL obs 93795681 photo 1 (cc0)
+    DL obs 211068524 photo 0 (cc-by-nc)
+    DL obs 200789417 photo 0 (cc-by-nc)
+    DL obs 8459469 photo 0 (cc-by-nc)
+    DL obs 8459469 photo 1 (cc-by-nc)
+    DL obs 203672162 photo 0 (cc0)
+    DL obs 326907168 photo 0 (cc-by-nc)
+    DL obs 326907168 photo 1 (cc-by-nc)
+    DL obs 29993989 photo 0 (cc-by-nc)
+    DL obs 125358804 photo 0 (cc-by-nc)
+    DL obs 125358804 photo 1 (cc-by-nc)
+    DL obs 101159164 photo 0 (cc-by-nc)
+    page 3: 50 obs, total=151
+    DL obs 8459990 photo 0 (cc-by-nc)
+    DL obs 8459990 photo 1 (cc-by-nc)
+    DL obs 10004681 photo 0 (cc-by-nc)
+    DL obs 11026211 photo 0 (cc-by-nc)
+    DL obs 11026211 photo 1 (cc-by-nc)
+    DL obs 230780172 photo 0 (cc0)
+    DL obs 15102366 photo 0 (cc-by-nc)
+    DL obs 211067956 photo 0 (cc-by-nc)
+    DL obs 198341896 photo 0 (cc0)
+    DL obs 198341896 photo 1 (cc0)
+    DL obs 157924713 photo 0 (cc-by-nc)
+    DL obs 157924713 photo 1 (cc-by-nc)
+    DL obs 194793202 photo 0 (cc0)
+    DL obs 171026435 photo 0 (cc-by-nc)
+    DL obs 171026435 photo 1 (cc-by-nc)
+    DL obs 195800721 photo 0 (cc-by)
+    DL obs 195800721 photo 1 (cc-by)
+    DL obs 288485040 photo 0 (cc0)
+    DL obs 288485040 photo 1 (cc0)
+    DL obs 120246867 photo 0 (cc-by-nc)
+    DL obs 11573114 photo 0 (cc-by-nc)
+    DL obs 9984308 photo 0 (cc-by-nc)
+    DL obs 9984308 photo 1 (cc-by-nc)
+    DL obs 8516440 photo 0 (cc-by-nc)
+    DL obs 8516440 photo 1 (cc-by-nc)
+    DL obs 251608372 photo 0 (cc-by-nc)
+    DL obs 251608372 photo 1 (cc-by-nc)
+    DL obs 150784455 photo 0 (cc-by-nc)
+    DL obs 150784455 photo 1 (cc-by-nc)
+    DL obs 4492388 photo 0 (cc-by)
+    DL obs 8515037 photo 0 (cc-by-nc)
+    DL obs 8515037 photo 1 (cc-by-nc)
+    DL obs 265924247 photo 0 (cc0)
+    DL obs 225626338 photo 0 (cc0)
+    DL obs 193669207 photo 0 (cc0)
+    DL obs 232948675 photo 0 (cc-by-nc)
+    DL obs 232948675 photo 1 (cc-by-nc)
+    DL obs 219442282 photo 0 (cc0)
+    DL obs 358109222 photo 0 (cc0)
+    DL obs 16025537 photo 0 (cc-by-nc)
+    DL obs 16025537 photo 1 (cc-by-nc)
+    DL obs 9983633 photo 0 (cc-by-nc)
+    DL obs 4509153 photo 0 (cc-by-nc)
+    DL obs 4509153 photo 1 (cc-by-nc)
+    DL obs 5226272 photo 0 (cc-by-nc)
+    DL obs 5226272 photo 1 (cc-by-nc)
+    DL obs 38200663 photo 0 (cc-by-nc)
+    DL obs 38200663 photo 1 (cc-by-nc)
+    DL obs 197564266 photo 0 (cc0)
+    DL obs 412441305 photo 0 (cc-by-nc)
+    DL obs 38200662 photo 0 (cc-by-nc)
+    DL obs 38200662 photo 1 (cc-by-nc)
+    DL obs 4203611 photo 0 (cc-by)
+    DL obs 4203611 photo 1 (cc-by)
+    DL obs 151692573 photo 0 (cc-by-nc)
+  FAIL https://inaturalist-open-data.s3.amazonaws.com/photos/261771540/square.jpeg: <urlopen error [Errno 11001] getaddrinfo failed>
+    DL obs 10000649 photo 0 (cc-by-nc)
+    DL obs 10004679 photo 0 (cc-by-nc)
+    DL obs 99909966 photo 0 (cc-by-nc)
+    DL obs 99909966 photo 1 (cc-by-nc)
+    DL obs 225847084 photo 0 (cc-by-nc)
+    DL obs 225847084 photo 1 (cc-by-nc)
+    DL obs 206715023 photo 0 (cc-by-nc)
+    DL obs 206715023 photo 1 (cc-by-nc)
+    DL obs 206019293 photo 0 (cc-by-nc)
+    DL obs 206019293 photo 1 (cc-by-nc)
+    DL obs 124951298 photo 0 (cc-by-nc)
+    DL obs 124951298 photo 1 (cc-by-nc)
+    DL obs 100121180 photo 0 (cc-by-nc)
+    DL obs 100121180 photo 1 (cc-by-nc)
+    DL obs 288036857 photo 0 (cc0)
+    DL obs 247845904 photo 0 (cc0)
+    DL obs 389082653 photo 0 (cc0)
+    page 4: 1 obs, total=151
+    DL obs 263582655 photo 0 (cc-by-nc)
+    DL obs 263582655 photo 1 (cc-by-nc)
+  Query: Botrytis cinerea any grade CC
+    page 1: 50 obs, total=317
+    DL obs 110634886 photo 0 (cc-by-nc)
+    DL obs 110634886 photo 1 (cc-by-nc)
+    DL obs 5294612 photo 0 (cc-by-nc)
+    DL obs 5294612 photo 1 (cc-by-nc)
+    DL obs 417157741 photo 0 (cc-by-nc)
+    DL obs 417157741 photo 1 (cc-by-nc)
+    DL obs 301619610 photo 0 (cc-by-nc)
+    DL obs 301619610 photo 1 (cc-by-nc)
+    DL obs 397414387 photo 0 (cc-by-nc)
+    DL obs 276217546 photo 0 (cc-by)
+    DL obs 276217546 photo 1 (cc-by)
+    DL obs 75614915 photo 0 (cc-by-nc)
+    DL obs 75614915 photo 1 (cc-by-nc)
+    DL obs 323908307 photo 0 (cc-by-nc)
+    DL obs 323908307 photo 1 (cc-by-nc)
+    DL obs 4367295 photo 0 (cc-by-nc)
+    DL obs 4367295 photo 1 (cc-by-nc)
+    DL obs 194203571 photo 0 (cc-by-nc)
+    DL obs 194203571 photo 1 (cc-by-nc)
+    DL obs 194714057 photo 0 (cc-by-nc)
+    DL obs 9606813 photo 0 (cc-by-nc)
+    DL obs 9606813 photo 1 (cc-by-nc)
+    DL obs 101116421 photo 0 (cc-by-nc)
+    DL obs 101116421 photo 1 (cc-by-nc)
+    DL obs 147501181 photo 0 (cc-by-nc)
+    DL obs 183273426 photo 0 (cc-by-nc)
+    DL obs 183273426 photo 1 (cc-by-nc)
+    DL obs 410648651 photo 0 (cc-by)
+    DL obs 410648651 photo 1 (cc-by)
+    DL obs 207708838 photo 0 (cc-by-nc)
+    DL obs 207708838 photo 1 (cc-by-nc)
+    DL obs 204874890 photo 0 (cc0)
+    DL obs 100167122 photo 0 (cc-by-nc)
+    DL obs 393395027 photo 0 (cc-by-nc)
+    DL obs 118868258 photo 0 (cc-by-nc)
+    DL obs 118868258 photo 1 (cc-by-nc)
+    DL obs 308360303 photo 0 (cc-by-nc)
+    DL obs 198253729 photo 0 (cc0)
+    DL obs 198253729 photo 1 (cc0)
+    DL obs 199022782 photo 0 (cc-by-nc)
+    DL obs 199022782 photo 1 (cc-by-nc)
+    DL obs 199759476 photo 0 (cc0)
+    DL obs 338663833 photo 0 (cc-by-nc)
+    DL obs 338663833 photo 1 (cc-by-nc)
+    DL obs 158479801 photo 0 (cc-by-nc)
+    DL obs 158479801 photo 1 (cc-by-nc)
+    DL obs 416668934 photo 0 (cc-by-nc)
+    DL obs 416668934 photo 1 (cc-by-nc)
+    DL obs 417350774 photo 0 (cc-by-nc)
+    DL obs 20714815 photo 0 (cc-by-nc)
+    DL obs 20714815 photo 1 (cc-by-nc)
+    DL obs 290166811 photo 0 (cc0)
+    DL obs 100167123 photo 0 (cc-by-nc)
+    DL obs 99910102 photo 0 (cc-by-nc)
+    DL obs 99910102 photo 1 (cc-by-nc)
+    DL obs 147081889 photo 0 (cc-by-nc)
+    DL obs 147081889 photo 1 (cc-by-nc)
+    DL obs 24873649 photo 0 (cc-by-nc)
+    DL obs 24873649 photo 1 (cc-by-nc)
+    DL obs 356678804 photo 0 (cc-by-nc)
+    DL obs 403476915 photo 0 (cc-by)
+    DL obs 275058895 photo 0 (cc-by-nc)
+    DL obs 174400822 photo 0 (cc-by-nc)
+    DL obs 174400822 photo 1 (cc-by-nc)
+    page 2: 50 obs, total=317
+    DL obs 174400822 photo 0 (cc-by-nc)
+    DL obs 174400822 photo 1 (cc-by-nc)
+    DL obs 1719836 photo 0 (cc-by-nc)
+    DL obs 1719836 photo 1 (cc-by-nc)
+    DL obs 182952289 photo 0 (cc-by-nc)
+    DL obs 183251989 photo 0 (cc-by-nc)
+    DL obs 183251989 photo 1 (cc-by-nc)
+    DL obs 232071003 photo 0 (cc-by-nc)
+    DL obs 310373824 photo 0 (cc-by-nc)
+    DL obs 291577492 photo 0 (cc-by-nc)
+    DL obs 151692570 photo 0 (cc-by-nc)
+    DL obs 151692570 photo 1 (cc-by-nc)
+    DL obs 315930564 photo 0 (cc-by-nc)
+    DL obs 350604116 photo 0 (cc-by-nc)
+    DL obs 350604116 photo 1 (cc-by-nc)
+    DL obs 382178817 photo 0 (cc-by-nc)
+    DL obs 382178817 photo 1 (cc-by-nc)
+    DL obs 257311539 photo 0 (cc-by-nc)
+    DL obs 286671977 photo 0 (cc-by-nc)
+    DL obs 373973122 photo 0 (cc-by-nc)
+    DL obs 125095898 photo 0 (cc-by-nc)
+    DL obs 44688218 photo 0 (cc-by-nc)
+    DL obs 44688218 photo 1 (cc-by-nc)
+    DL obs 7708249 photo 0 (cc-by-nc)
+    DL obs 7439098 photo 0 (cc-by-nc)
+    DL obs 7295373 photo 0 (cc-by-nc)
+    DL obs 198734514 photo 0 (cc-by)
+    DL obs 245498103 photo 0 (cc0)
+    DL obs 417381968 photo 0 (cc-by-nc)
+    DL obs 417381968 photo 1 (cc-by-nc)
+    DL obs 395984997 photo 0 (cc-by-nc)

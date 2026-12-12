@@ -1,0 +1,9 @@
+class,original_images_on_disk,manifest_rows,split_ready,review_pending,watermark_resolved,excluded,notes
+healthy,100,100,yes,0,100,0,cleared for split pending missing classes
+spider_mite,0,0,no,0,0,0,MISSING CLASS - no verified source found
+thrips,0,0,no,0,0,0,MISSING CLASS - no verified source found
+powdery_mildew,88,88,no,84,4,12,84 images pending full-resolution watermark review
+downy_mildew,100,100,yes,0,100,0,cleared for split pending missing classes
+grey_mould,0,0,no,0,0,0,MISSING CLASS - no verified source found
+black_spot,100,100,yes,0,100,0,cleared for split pending missing classes
+TOTAL,388,388,no,84,,12,

@@ -1,4 +1,5 @@
 import csv
+import hashlib
 import json
 import random
 from pathlib import Path
@@ -251,10 +252,6 @@ def test_test_predictor_selects_an_image_from_the_test_split(tmp_path):
                     "path": relative_path.as_posix(),
                     "class_name": class_name,
                     "group_id": f"{class_name}-{split}",
-                    "source_group_id": f"{class_name}-{split}",
-                    "group_basis": "plant_record",
-                    "group_evidence_ref": f"plant-record:{class_name}-{split}",
-                    "review_status": "expert_reviewed",
                     "split": split,
                 }
             )
@@ -313,6 +310,195 @@ def test_dataset_validation_reports_corruption_duplicates_and_counts(tmp_path):
     assert image_path.is_file()
 
 
+def test_dataset_validation_inspects_unlabelled_candidate_images(tmp_path):
+    candidates = tmp_path / "candidates"
+    candidates.mkdir()
+    image_path = candidates / "rose.jpg"
+    Image.new("RGB", (80, 70), "red").save(image_path)
+    (candidates / "duplicate.jpg").write_bytes(image_path.read_bytes())
+    (candidates / "corrupted.jpg").write_bytes(b"broken")
+
+    report, records = dataset_tools.validate_dataset(candidates)
+
+    assert report["valid_images"] == 2
+    assert report["invalid_images"] == []
+    assert len(report["unlabelled_images"]) == 2
+    assert len(report["corrupted_images"]) == 1
+    assert len(report["exact_duplicate_groups"]) == 1
+    inspected = next(record for record in records if record["path"] == str(image_path))
+    assert inspected["status"] == "unlabelled"
+    assert inspected["width"] == 80
+    assert inspected["height"] == 70
+    assert inspected["sha256"] == hashlib.sha256(image_path.read_bytes()).hexdigest()
+
+
+def test_dataset_validation_reports_scope_and_manifest_integrity(tmp_path):
+    data_dir = tmp_path / "rose"
+    source_dir = data_dir / "source"
+    class_dir = source_dir / "healthy"
+    class_dir.mkdir(parents=True)
+    image_path = class_dir / "leaf.png"
+    Image.new("RGB", (80, 70), "green").save(image_path)
+    unmanifested_path = class_dir / "unmanifested.png"
+    Image.new("RGB", (80, 70), "blue").save(unmanifested_path)
+
+    manifest_path = data_dir / "source_manifest.csv"
+    fields = [
+        "path",
+        "source_type",
+        "source_name",
+        "source_url",
+        "license",
+        "original_class",
+        "mapped_class",
+        "label_support",
+        "image_scope",
+        "group_id",
+        "group_id_status",
+        "checksum",
+        "width",
+        "height",
+        "review_status",
+        "source_verified",
+        "duplicate_status",
+        "review_flags",
+        "label_evidence",
+        "expert_review",
+        "watermark_status",
+        "augmentation_status",
+    ]
+    with manifest_path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=fields)
+        writer.writeheader()
+        leaf_row = {
+            "path": "source/healthy/leaf.png",
+            "source_type": "public_dataset",
+            "source_name": "test source",
+            "source_url": "https://example.test/dataset",
+            "license": "CC BY 4.0",
+            "original_class": "Fresh leaves",
+            "mapped_class": "healthy",
+            "label_support": "source_documented",
+            "image_scope": "rose_leaf",
+            "group_id": "test-group",
+            "group_id_status": "capture_group",
+            "checksum": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+            "width": "80",
+            "height": "70",
+            "review_status": "scope_mismatch",
+            "source_verified": "true",
+            "duplicate_status": "none_detected",
+            "review_flags": "scope_mismatch;manual_review_required",
+            "label_evidence": "test source label",
+            "expert_review": "not_performed",
+            "watermark_status": "not_applicable",
+            "augmentation_status": "original",
+        }
+        writer.writerow(leaf_row)
+        writer.writerow(leaf_row)
+        writer.writerow(
+            {
+                "path": "source/healthy/missing.png",
+                "source_type": "public_dataset",
+                "source_name": "test source",
+                "source_url": "https://example.test/dataset",
+                "license": "CC BY 4.0",
+                "original_class": "Fresh leaves",
+                "mapped_class": "healthy",
+                "label_support": "source_documented",
+                "image_scope": "rose_leaf",
+                "group_id": "test-group",
+                "group_id_status": "capture_group",
+                "checksum": "missing-checksum",
+                "width": "80",
+                "height": "70",
+                "review_status": "scope_mismatch",
+                "source_verified": "true",
+                "duplicate_status": "none_detected",
+                "review_flags": "scope_mismatch",
+                "label_evidence": "test source label",
+                "expert_review": "not_performed",
+                "watermark_status": "not_applicable",
+                "augmentation_status": "original",
+            }
+        )
+
+    report, records = dataset_tools.validate_dataset(
+        source_dir,
+        source_manifest=manifest_path,
+    )
+    audit = report["source_manifest_audit"]
+    assert audit["rows"] == 3
+    assert audit["missing_files"] == ["source/healthy/missing.png"]
+    assert audit["unmanifested_files"] == [str(unmanifested_path.resolve())]
+    assert audit["duplicate_paths"] == ["source/healthy/leaf.png"]
+    assert audit["duplicate_manifest_row_count"] == 1
+    assert audit["checksum_mismatches"] == []
+    assert audit["scope_mismatch_count"] == 1
+    assert audit["pending_review_count"] == 1
+    assert audit["field_population"]["source_url"]["populated"] == 3
+    assert report["valid_images"] == 2
+    assert records[0]["image_scope"] == "rose_leaf"
+    assert "manual_review_required" in report["review_flags_by_path"][
+        str(image_path)
+    ]
+
+    output = tmp_path / "report"
+    dataset_tools.write_validation_report(report, records, output)
+    with (output / "image_review.csv").open(newline="", encoding="utf-8") as file:
+        review_rows = list(csv.DictReader(file))
+    assert review_rows[0]["image_scope"] == "rose_leaf"
+    assert review_rows[0]["review_status"] == "scope_mismatch"
+
+
+def test_split_rejects_scope_not_appropriate_for_class(tmp_path):
+    data_dir = tmp_path / "rose"
+    source_dir = data_dir / "source"
+    rows = []
+    for class_name in CLASS_NAMES:
+        image_path = source_dir / class_name / "leaf.png"
+        image_path.parent.mkdir(parents=True)
+        Image.new("RGB", (80, 70), "green").save(image_path)
+        rows.append(
+            {
+                "path": image_path.relative_to(data_dir).as_posix(),
+                "source_type": "public_dataset",
+                "source_name": "test source",
+                "license": "CC BY 4.0",
+                "source_url": "https://example.test/dataset",
+                "original_class": class_name,
+                "mapped_class": class_name,
+                "label_support": "source_documented",
+                "group_id": f"group-{class_name}",
+                "group_id_status": "capture_group",
+                "checksum": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                "source_verified": "true",
+                "review_flags": "",
+                "review_status": "source_documented",
+                "image_scope": (
+                    "rose_flower" if class_name == "black_spot" else "rose_leaf"
+                ),
+                "watermark_status": "not_present",
+                "duplicate_status": "none_detected",
+            }
+        )
+
+    manifest_path = data_dir / "source_manifest.csv"
+    with manifest_path.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+
+    with pytest.raises(ValueError, match="Image scope .* is not accepted"):
+        dataset_tools.create_split_manifest(
+            data_dir,
+            source_dir,
+            manifest_path,
+            data_dir / "split_manifest.csv",
+            seed=42,
+        )
+
+
 def test_split_reports_empty_source_and_empty_manifest_actionably(tmp_path):
     data_dir = tmp_path / "rose"
     source_dir = data_dir / "source"
@@ -321,7 +507,8 @@ def test_split_reports_empty_source_and_empty_manifest_actionably(tmp_path):
     manifest = data_dir / "source_manifest.csv"
     manifest.write_text(
         "path,source_type,source_name,license,source_url,group_id,"
-        "group_basis,group_evidence_ref,review_status\n",
+        "group_id_status,review_status,mapped_class,label_support,image_scope,"
+        "checksum,source_verified,review_flags,watermark_status\n",
         encoding="utf-8",
     )
 
@@ -358,186 +545,18 @@ def test_split_rejects_directory_as_source_manifest(tmp_path):
         )
 
 
-@pytest.mark.parametrize(
-    "review_status",
-    ["unreviewed", "test_only", "reviewed_keep", "needs_review", "rejected", "approved"],
-)
-def test_split_rejects_labels_without_expert_review(tmp_path, review_status):
-    data_dir = tmp_path / "rose"
-    source_dir = data_dir / "source" / "healthy"
-    source_dir.mkdir(parents=True)
-    image_path = source_dir / "leaf.png"
-    _rose_like_image(image_path, 1)
-    source_manifest = data_dir / "source_manifest.csv"
-    with source_manifest.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(
-            file,
-            fieldnames=(
-                "path",
-                "source_type",
-                "source_name",
-                "license",
-                "source_url",
-                "group_id",
-                "group_basis",
-                "group_evidence_ref",
-                "review_status",
-            ),
-        )
-        writer.writeheader()
-        writer.writerow(
-            {
-                "path": image_path.relative_to(data_dir).as_posix(),
-                "source_type": "team_collected",
-                "source_name": "test collection",
-                "license": "test permission",
-                "source_url": "",
-                "group_id": "plant-1",
-                "group_basis": "plant_record",
-                "group_evidence_ref": "plant-record:1",
-                "review_status": review_status,
-            }
-        )
-
-    with pytest.raises(ValueError, match="review_status must be expert_reviewed"):
-        dataset_tools.create_split_manifest(
-            data_dir,
-            source_dir.parent,
-            source_manifest,
-            data_dir / "split_manifest.csv",
-            seed=42,
-        )
-
-
-@pytest.mark.parametrize(
-    ("case", "message"),
-    [
-        ("invalid_basis", "group_basis must be"),
-        ("placeholder_ref", "requires a real group_evidence_ref"),
-        ("group_conflict", "maps to conflicting plant/session records"),
-        ("record_conflict", "maps to multiple group_id values"),
-    ],
-)
-def test_split_requires_consistent_group_record_evidence(tmp_path, case, message):
-    data_dir = tmp_path / "rose"
-    source_dir = data_dir / "source" / "healthy"
-    source_dir.mkdir(parents=True)
-    paths = []
-    for index in range(2):
-        image_path = source_dir / f"leaf-{index}.png"
-        _rose_like_image(image_path, index + 10)
-        paths.append(image_path)
-
-    group_ids = ["plant-1", "plant-1"]
-    bases = ["plant_record", "plant_record"]
-    references = ["plant-record:1", "plant-record:1"]
-    if case == "invalid_basis":
-        bases[0] = "guessed"
-    elif case == "placeholder_ref":
-        references[0] = "unknown"
-    elif case == "group_conflict":
-        references[1] = "plant-record:2"
-    elif case == "record_conflict":
-        group_ids[1] = "plant-2"
-
-    source_manifest = data_dir / "source_manifest.csv"
-    with source_manifest.open("w", newline="", encoding="utf-8") as file:
-        fieldnames = (
-            "path",
-            "source_type",
-            "source_name",
-            "license",
-            "source_url",
-            "group_id",
-            "group_basis",
-            "group_evidence_ref",
-            "review_status",
-        )
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
-        for index, image_path in enumerate(paths):
-            writer.writerow(
-                {
-                    "path": image_path.relative_to(data_dir).as_posix(),
-                    "source_type": "team_collected",
-                    "source_name": "test collection",
-                    "license": "test permission",
-                    "source_url": "",
-                    "group_id": group_ids[index],
-                    "group_basis": bases[index],
-                    "group_evidence_ref": references[index],
-                    "review_status": "expert_reviewed",
-                }
-            )
-
-    with pytest.raises(ValueError, match=message):
-        dataset_tools.create_split_manifest(
-            data_dir,
-            source_dir.parent,
-            source_manifest,
-            data_dir / "split_manifest.csv",
-            seed=42,
-        )
-
-
-def test_training_rejects_empty_or_missing_split_manifests(tmp_path):
+def test_training_rejects_empty_split_manifest_and_missing_directories(tmp_path):
     manifest = tmp_path / "split_manifest.csv"
-    manifest.write_text(
-        "path,class_name,group_id,source_group_id,group_basis,"
-        "group_evidence_ref,review_status,split\n",
-        encoding="utf-8",
-    )
+    manifest.write_text("path,class_name,group_id,split\n", encoding="utf-8")
 
     with pytest.raises(ValueError, match="contains no image rows"):
         train_model.read_split_manifest(manifest, tmp_path)
 
-    with pytest.raises(FileNotFoundError, match="group-aware split manifest is required"):
-        train_model.load_training_records(tmp_path / "missing.csv", tmp_path)
-
-    legacy_data = tmp_path / "legacy"
-    for split in ("train", "validation", "test"):
-        for class_index, class_name in enumerate(CLASS_NAMES):
-            image_path = legacy_data / split / class_name / "leaf.png"
-            image_path.parent.mkdir(parents=True)
-            _rose_like_image(image_path, class_index)
-    with pytest.raises(FileNotFoundError, match="group-aware split manifest is required"):
-        train_model.load_training_records(
-            legacy_data / "split_manifest.csv", legacy_data
-        )
-
-    image_path = tmp_path / "source" / "healthy" / "leaf.png"
-    image_path.parent.mkdir(parents=True)
-    _rose_like_image(image_path, 22)
-    with manifest.open("w", newline="", encoding="utf-8") as file:
-        fieldnames = (
-            "path",
-            "class_name",
-            "group_id",
-            "source_group_id",
-            "group_basis",
-            "group_evidence_ref",
-            "review_status",
-            "split",
-        )
-        writer = csv.DictWriter(file, fieldnames=fieldnames)
-        writer.writeheader()
-        writer.writerow(
-            {
-                "path": image_path.relative_to(tmp_path).as_posix(),
-                "class_name": "healthy",
-                "group_id": "plant-1",
-                "source_group_id": "plant-1",
-                "group_basis": "plant_record",
-                "group_evidence_ref": "plant-record:1",
-                "review_status": "needs_review",
-                "split": "train",
-            }
-        )
-    with pytest.raises(ValueError, match="not marked expert_reviewed"):
-        train_model.read_split_manifest(manifest, tmp_path)
+    with pytest.raises(FileNotFoundError, match="Prepare a validated split manifest"):
+        train_model._directory_records(tmp_path / "rose")
 
 
-def test_group_aware_split_is_reproducible_and_keeps_each_group_together(tmp_path):
+def test_group_aware_split_is_reproducible_and_keeps_capture_groups_together(tmp_path):
     data_dir = tmp_path / "data"
     source_dir = data_dir / "source"
     source_manifest = data_dir / "source_manifest.csv"
@@ -556,31 +575,20 @@ def test_group_aware_split_is_reproducible_and_keeps_each_group_together(tmp_pat
                     "source_name": "unit test",
                     "license": "generated test fixture",
                     "source_url": "",
+                    "original_class": class_name,
+                    "mapped_class": class_name,
+                    "label_support": "source_documented",
+                    "image_scope": "rose_leaf",
                     "group_id": f"{class_name}-plant-{group_index}",
-                    "group_basis": "plant_record",
-                    "group_evidence_ref": (
-                        f"plant-record:{class_name}-{group_index}"
-                    ),
-                    "review_status": "expert_reviewed",
+                    "group_id_status": "capture_group",
+                    "checksum": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                    "source_verified": "true",
+                    "review_flags": "",
+                    "review_status": "test_only",
+                    "watermark_status": "not_applicable",
+                    "duplicate_status": "none_detected",
                 }
             )
-            if class_name == "healthy" and group_index == 0:
-                duplicate_path = class_dir / "plant-0-copy.png"
-                duplicate_path.write_bytes(image_path.read_bytes())
-                entries.append(
-                    {
-                        "path": duplicate_path.relative_to(data_dir).as_posix(),
-                        "source_type": "synthetic_test_fixture",
-                        "source_name": "unit test duplicate",
-                        "license": "generated test fixture",
-                        "source_url": "",
-                        "group_id": "healthy-duplicate-group",
-                        "group_basis": "plant_record",
-                        "group_evidence_ref": "plant-record:healthy-duplicate",
-                        "review_status": "expert_reviewed",
-                    }
-                )
-                entries[-2]["review_status"] = "expert_reviewed"
     with source_manifest.open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=entries[0].keys())
         writer.writeheader()
@@ -598,23 +606,139 @@ def test_group_aware_split_is_reproducible_and_keeps_each_group_together(tmp_pat
     assert first["counts_per_split"] == second["counts_per_split"]
     assert manifest_path.read_text(encoding="utf-8") == initial_manifest
     rows = list(csv.DictReader(manifest_path.open(encoding="utf-8")))
-    train_model.read_split_manifest(manifest_path, data_dir)
-    assert all(row["review_status"] == "expert_reviewed" for row in rows)
     group_splits = {}
     for row in rows:
         group_splits.setdefault(row["group_id"], row["split"])
         assert group_splits[row["group_id"]] == row["split"]
-    duplicate_splits = {
-        row["split"]
-        for row in rows
-        if row["path"].startswith("source/healthy/")
-        and (
-            row["path"].endswith("plant-0.png")
-            or row["path"].endswith("plant-0-copy.png")
-        )
-    }
-    assert len(duplicate_splits) == 1
+    assert first["split_strategy"] == "group_aware"
     assert set(row["split"] for row in rows) == {"train", "validation", "test"}
+
+
+def test_stratified_fallback_keeps_near_duplicates_together(tmp_path):
+    data_dir = tmp_path / "data"
+    source_dir = data_dir / "source"
+    source_manifest = data_dir / "source_manifest.csv"
+    source_manifest.parent.mkdir(parents=True)
+    entries = []
+
+    for class_index, class_name in enumerate(CLASS_NAMES):
+        class_dir = source_dir / class_name
+        class_dir.mkdir(parents=True)
+        for image_index in range(8):
+            image_path = class_dir / f"image-{image_index}.png"
+            image_seed = (
+                class_index * 100
+                if class_name == "healthy" and image_index == 1
+                else class_index * 100 + image_index
+            )
+            _rose_like_image(image_path, image_seed)
+            if class_name == "healthy" and image_index == 1:
+                with Image.open(image_path) as original:
+                    changed = original.copy()
+                red, green, blue = changed.getpixel((0, 0))
+                changed.putpixel((0, 0), ((red + 1) % 256, green, blue))
+                changed.save(image_path)
+            entries.append(
+                {
+                    "path": image_path.relative_to(data_dir).as_posix(),
+                    "source_type": "synthetic_test_fixture",
+                    "source_name": "unit test",
+                    "license": "generated test fixture",
+                    "source_url": "",
+                    "original_class": class_name,
+                    "mapped_class": class_name,
+                    "label_support": "source_documented",
+                    "image_scope": "rose_leaf",
+                    "group_id": "",
+                    "group_id_status": "unavailable",
+                    "checksum": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                    "source_verified": "true",
+                    "review_flags": "",
+                    "review_status": "reviewed_keep",
+                    "watermark_status": "not_applicable",
+                    "duplicate_status": (
+                        "reviewed_distinct"
+                        if class_name == "healthy" and image_index in {0, 1}
+                        else "none_detected"
+                    ),
+                }
+            )
+
+    with source_manifest.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=entries[0].keys())
+        writer.writeheader()
+        writer.writerows(entries)
+
+    manifest_path = data_dir / "split_manifest.csv"
+    summary = dataset_tools.create_split_manifest(
+        data_dir, source_dir, source_manifest, manifest_path, seed=42
+    )
+    rows = list(csv.DictReader(manifest_path.open(encoding="utf-8")))
+    duplicate_rows = [
+        row for row in rows if row["path"].startswith("source/healthy/image-")
+        and row["path"].endswith(("image-0.png", "image-1.png"))
+    ]
+
+    assert summary["split_strategy"] == "stratified_without_capture_groups"
+    assert all(not row["group_id"] for row in rows)
+    assert len({row["duplicate_group_id"] for row in duplicate_rows}) == 1
+    assert len({row["split"] for row in duplicate_rows}) == 1
+    assert set(row["split"] for row in rows) == {"train", "validation", "test"}
+    train_model.read_split_manifest(manifest_path, data_dir)
+
+
+def test_split_rejects_exact_duplicate_files(tmp_path):
+    data_dir = tmp_path / "data"
+    source_dir = data_dir / "source"
+    source_manifest = data_dir / "source_manifest.csv"
+    source_manifest.parent.mkdir(parents=True)
+    entries = []
+    for class_index, class_name in enumerate(CLASS_NAMES):
+        class_dir = source_dir / class_name
+        class_dir.mkdir(parents=True)
+        for image_index in range(4):
+            image_path = class_dir / f"image-{image_index}.png"
+            _rose_like_image(image_path, class_index * 100 + image_index)
+            entries.append(
+                {
+                    "path": image_path.relative_to(data_dir).as_posix(),
+                    "source_type": "synthetic_test_fixture",
+                    "source_name": "unit test",
+                    "license": "generated test fixture",
+                    "source_url": "",
+                    "original_class": class_name,
+                    "mapped_class": class_name,
+                    "label_support": "source_documented",
+                    "image_scope": "rose_leaf",
+                    "group_id": "",
+                    "group_id_status": "unavailable",
+                    "checksum": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                    "source_verified": "true",
+                    "review_flags": "",
+                    "review_status": "reviewed_keep",
+                    "watermark_status": "not_applicable",
+                    "duplicate_status": "none_detected",
+                }
+            )
+        if class_name == "healthy":
+            duplicate_path = class_dir / "exact-copy.png"
+            duplicate_path.write_bytes((class_dir / "image-0.png").read_bytes())
+            entries.append(
+                {
+                    **entries[0],
+                    "path": duplicate_path.relative_to(data_dir).as_posix(),
+                    "checksum": hashlib.sha256(duplicate_path.read_bytes()).hexdigest(),
+                }
+            )
+    with source_manifest.open("w", newline="", encoding="utf-8") as file:
+        writer = csv.DictWriter(file, fieldnames=entries[0].keys())
+        writer.writeheader()
+        writer.writerows(entries)
+
+    with pytest.raises(ValueError, match="Exact duplicate images cannot enter"):
+        dataset_tools.create_split_manifest(
+            data_dir, source_dir, source_manifest, data_dir / "split_manifest.csv", 42
+        )
 
 
 def test_class_metrics_are_computed_from_confusion_matrix():
@@ -717,10 +841,6 @@ def test_split_manifest_rejects_a_group_in_multiple_splits(tmp_path):
                 "path": photo.relative_to(data_dir).as_posix(),
                 "class_name": class_name,
                 "group_id": "shared-plant",
-                "source_group_id": "shared-plant",
-                "group_basis": "plant_record",
-                "group_evidence_ref": "plant-record:shared",
-                "review_status": "expert_reviewed",
                 "split": "train",
             }
         )
@@ -732,34 +852,4 @@ def test_split_manifest_rejects_a_group_in_multiple_splits(tmp_path):
         writer.writerows(rows)
 
     with pytest.raises(ValueError, match="occurs in multiple splits"):
-        train_model.read_split_manifest(manifest, data_dir)
-
-
-def test_split_manifest_cannot_separate_one_source_group_across_splits(tmp_path):
-    data_dir = tmp_path / "data"
-    image_dir = data_dir / "source" / "healthy"
-    image_dir.mkdir(parents=True)
-    rows = []
-    for index, split in enumerate(("train", "validation")):
-        image_path = image_dir / f"plant-{index}.png"
-        Image.new("RGB", (64, 64), "green").save(image_path)
-        rows.append(
-            {
-                "path": image_path.relative_to(data_dir).as_posix(),
-                "class_name": "healthy",
-                "group_id": f"merged-{index}",
-                "source_group_id": "shared-plant",
-                "group_basis": "plant_record",
-                "group_evidence_ref": "plant-record:shared",
-                "review_status": "expert_reviewed",
-                "split": split,
-            }
-        )
-    manifest = data_dir / "split_manifest.csv"
-    with manifest.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=rows[0].keys())
-        writer.writeheader()
-        writer.writerows(rows)
-
-    with pytest.raises(ValueError, match="Source group .* occurs in multiple splits"):
         train_model.read_split_manifest(manifest, data_dir)

@@ -1,0 +1,3 @@
+source,test_images,correct,errors,accuracy,classes,host_plant_confirmed
+mendeley,99,86,13,0.8687,"black_spot, downy_mildew, healthy, powdery_mildew",yes (Mendeley source documents rose leaf)
+inaturalist,138,133,5,0.9638,"spider_mite, thrips, grey_mould","NO — plant_host_unconfirmed_rosa flag; organism (taxon) is confirmed, Rosa host is not"

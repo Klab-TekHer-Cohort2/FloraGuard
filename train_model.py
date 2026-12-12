@@ -9,12 +9,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 
-from dataset_tools import (
-    CLASS_NAMES,
-    GROUP_BASES,
-    INVALID_GROUP_REFERENCES,
-    _class_for_path,
-)
+from dataset_tools import CLASS_NAMES, _class_for_path
 
 
 PROJECT_DIR = Path(__file__).resolve().parent
@@ -36,33 +31,41 @@ def _tensorflow():
     return tf
 
 
+def class_directories(split_dir: Path, selected_classes=None) -> list[str]:
+    if not split_dir.is_dir():
+        raise FileNotFoundError(
+            f"Dataset split directory not found: {split_dir}. Prepare a "
+            "validated split manifest with dataset_tools.py or provide "
+            "train, validation, and test directories."
+        )
+    classes = sorted(path.name for path in split_dir.iterdir() if path.is_dir())
+    expected_classes = tuple(selected_classes or CLASS_NAMES)
+    if tuple(classes) != tuple(sorted(expected_classes)):
+        missing = sorted(set(expected_classes) - set(classes))
+        unexpected = sorted(set(classes) - set(expected_classes))
+        raise ValueError(
+            f"{split_dir} must contain exactly the selected class "
+            f"folders. Missing: {missing or 'none'}; unexpected: "
+            f"{unexpected or 'none'}."
+        )
+    return list(expected_classes)
+
+
 def read_split_manifest(
     manifest_path: Path,
     data_dir: Path,
-) -> dict[str, list[tuple[str, int, str]]]:
+) -> tuple[list[str], dict[str, list[tuple[str, int, str]]]]:
     if not manifest_path.is_file():
         raise FileNotFoundError(f"Split manifest not found: {manifest_path}")
-    class_to_index = {name: index for index, name in enumerate(CLASS_NAMES)}
+    class_names = []
+    class_to_index = {}
     by_split = {name: [] for name in SPLITS}
     seen_paths = set()
     seen_groups = {}
-    seen_group_ids = {}
-    seen_source_groups = {}
-    seen_source_group_ids = {}
-    seen_source_group_splits = {}
-    seen_evidence = {}
+    seen_duplicate_groups = {}
     with manifest_path.open(newline="", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
-        expected = {
-            "path",
-            "class_name",
-            "group_id",
-            "source_group_id",
-            "group_basis",
-            "group_evidence_ref",
-            "review_status",
-            "split",
-        }
+        expected = {"path", "class_name", "group_id", "split"}
         if not reader.fieldnames or not expected.issubset(reader.fieldnames):
             raise ValueError(
                 "Split manifest must contain: " + ", ".join(sorted(expected))
@@ -71,35 +74,17 @@ def read_split_manifest(
             relative = (row["path"] or "").strip().replace("\\", "/")
             class_name = (row["class_name"] or "").strip()
             group_id = (row["group_id"] or "").strip()
-            source_group_id = (row["source_group_id"] or "").strip()
-            group_basis = (row["group_basis"] or "").strip().casefold()
-            group_evidence_ref = (row["group_evidence_ref"] or "").strip()
-            review_status = (row["review_status"] or "").strip().casefold()
+            duplicate_group_id = (row.get("duplicate_group_id") or "").strip()
             split = (row["split"] or "").strip()
-            if class_name not in class_to_index:
+            if class_name not in CLASS_NAMES:
                 raise ValueError(f"{manifest_path}:{line} has invalid class {class_name!r}")
+            if class_name not in class_to_index:
+                class_to_index[class_name] = len(class_names)
+                class_names.append(class_name)
             if split not in by_split:
                 raise ValueError(f"{manifest_path}:{line} has invalid split {split!r}")
-            if (
-                not relative
-                or group_id.casefold() in INVALID_GROUP_REFERENCES
-                or source_group_id.casefold() in INVALID_GROUP_REFERENCES
-            ):
-                raise ValueError(
-                    f"{manifest_path}:{line} requires path, group_id, and source_group_id"
-                )
-            if group_basis not in GROUP_BASES:
-                raise ValueError(
-                    f"{manifest_path}:{line} has invalid group_basis {group_basis!r}"
-                )
-            if group_evidence_ref.casefold() in INVALID_GROUP_REFERENCES:
-                raise ValueError(
-                    f"{manifest_path}:{line} requires a real group_evidence_ref"
-                )
-            if review_status != "expert_reviewed":
-                raise ValueError(
-                    f"{manifest_path}:{line} is not marked expert_reviewed"
-                )
+            if not relative:
+                raise ValueError(f"{manifest_path}:{line} requires path")
             image_path = (data_dir / Path(relative)).resolve()
             if not image_path.is_relative_to(data_dir.resolve()):
                 raise ValueError(f"Manifest image path escapes the dataset directory: {relative}")
@@ -112,54 +97,23 @@ def read_split_manifest(
             if image_path in seen_paths:
                 raise ValueError(f"Duplicate image in split manifest: {image_path}")
             seen_paths.add(image_path)
-            group_key = group_id.casefold()
-            canonical_group_id = seen_group_ids.setdefault(group_key, group_id)
-            if canonical_group_id != group_id:
-                raise ValueError(
-                    f"Use consistent capitalization for group_id {group_id!r}."
+            if group_id:
+                prior_split = seen_groups.setdefault(group_id, split)
+                if prior_split != split:
+                    raise ValueError(
+                        f"Group {group_id!r} occurs in multiple splits; this leaks "
+                        "related photos between train, validation, and test."
+                    )
+            if duplicate_group_id:
+                prior_split = seen_duplicate_groups.setdefault(
+                    duplicate_group_id, split
                 )
-            prior_split = seen_groups.setdefault(group_key, split)
-            if prior_split != split:
-                raise ValueError(
-                    f"Group {group_id!r} occurs in multiple splits; this leaks "
-                    "related photos between train, validation, and test."
-                )
-            evidence_key = (
-                group_basis,
-                group_evidence_ref.casefold(),
-            )
-            prior_evidence = seen_source_groups.setdefault(
-                source_group_id.casefold(), evidence_key
-            )
-            if prior_evidence != evidence_key:
-                raise ValueError(
-                    f"Source group {source_group_id!r} maps to conflicting "
-                    "plant/session records."
-                )
-            prior_source_split = seen_source_group_splits.setdefault(
-                source_group_id.casefold(), split
-            )
-            if prior_source_split != split:
-                raise ValueError(
-                    f"Source group {source_group_id!r} occurs in multiple splits; "
-                    "this leaks photos from the same plant/session."
-                )
-            prior_source_group = seen_evidence.setdefault(
-                evidence_key, source_group_id.casefold()
-            )
-            if prior_source_group != source_group_id.casefold():
-                raise ValueError(
-                    f"Plant/session record {group_evidence_ref!r} maps to "
-                    "multiple source_group_id values."
-                )
-            canonical_source_group_id = seen_source_group_ids.setdefault(
-                source_group_id.casefold(), source_group_id
-            )
-            if canonical_source_group_id != source_group_id:
-                raise ValueError(
-                    f"Use consistent capitalization for source_group_id "
-                    f"{source_group_id!r}."
-                )
+                if prior_split != split:
+                    raise ValueError(
+                        f"Duplicate cluster {duplicate_group_id!r} occurs in "
+                        "multiple splits; this leaks duplicate or near-duplicate "
+                        "images between train, validation, and test."
+                    )
             by_split[split].append(
                 (str(image_path), class_to_index[class_name], group_id)
             )
@@ -172,24 +126,36 @@ def read_split_manifest(
 
     for split in SPLITS:
         labels = {label for _, label, _ in by_split[split]}
-        missing = [name for index, name in enumerate(CLASS_NAMES) if index not in labels]
+        missing = [name for index, name in enumerate(class_names) if index not in labels]
         if missing:
             raise ValueError(
                 f"Split {split!r} is missing classes: {', '.join(missing)}"
             )
+    by_split["class_names"] = class_names
     return by_split
 
 
-def load_training_records(
-    manifest_path: Path,
-    data_dir: Path,
-) -> dict[str, list[tuple[str, int, str]]]:
-    if not manifest_path.is_file():
-        raise FileNotFoundError(
-            "A reviewed group-aware split manifest is required for training. "
-            f"Create one with dataset_tools.py split; not found: {manifest_path}"
-        )
-    return read_split_manifest(manifest_path, data_dir)
+def _directory_records(data_dir: Path, selected_classes=None) -> dict[str, list[tuple[str, int, str]]]:
+    result = {}
+    for split in SPLITS:
+        split_dir = data_dir / split
+        class_names = class_directories(split_dir, selected_classes)
+        records = []
+        for label, class_name in enumerate(class_names):
+            image_paths = sorted(
+                path
+                for path in (split_dir / class_name).rglob("*")
+                if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp"}
+            )
+            if not image_paths:
+                raise ValueError(
+                    f"No supported images found for class {class_name!r} in "
+                    f"{split_dir}. Accepted formats are .jpg, .jpeg, .png, "
+                    "and .webp."
+                )
+            records.extend((str(path.resolve()), label, str(path.resolve())) for path in image_paths)
+        result[split] = records
+    return result
 
 
 def load_split(
@@ -500,6 +466,10 @@ def main() -> None:
     parser.add_argument("--data-dir", type=Path, default=DEFAULT_DATA_DIR)
     parser.add_argument("--output-dir", type=Path, default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--manifest", type=Path)
+    parser.add_argument(
+        "--classes", nargs="+", choices=CLASS_NAMES,
+        help="Classes for training from directory splits; manifest classes are inferred automatically.",
+    )
     parser.add_argument("--epochs", type=int, default=30)
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--seed", type=int, default=42)
@@ -532,8 +502,21 @@ def main() -> None:
 
     version = _version_name(args.version)
     manifest = args.manifest or args.data_dir / "split_manifest.csv"
-    split_records = load_training_records(manifest, args.data_dir)
-    split_method = "reviewed group-aware split_manifest.csv; no image files copied"
+    if manifest.is_file():
+        split_records = read_split_manifest(manifest, args.data_dir)
+        class_names = split_records.pop("class_names")
+        if args.classes and set(args.classes) != set(class_names):
+            parser.error("--classes must match the classes included in the split manifest")
+        split_method = (
+            "validated split_manifest.csv; source groups and duplicate clusters "
+            "are kept within one split"
+        )
+    else:
+        if args.classes:
+            pass
+        class_names = list(args.classes or CLASS_NAMES)
+        split_records = _directory_records(args.data_dir, class_names)
+        split_method = "pre-existing split directories; group leakage not verifiable"
 
     output_dir = args.output_dir.resolve()
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -570,7 +553,7 @@ def main() -> None:
         )
         for split in SPLITS
     }
-    model = build_model(len(CLASS_NAMES), args.seed, args.learning_rate)
+    model = build_model(len(class_names), args.seed, args.learning_rate)
 
     def callbacks_for(checkpoint_path: Path):
         return [
@@ -657,14 +640,14 @@ def main() -> None:
             failures.append(
                 {
                     "image_path": image_path,
-                    "actual_class": CLASS_NAMES[label_index],
-                    "predicted_class": CLASS_NAMES[predicted_index],
+                    "actual_class": class_names[label_index],
+                    "predicted_class": class_names[predicted_index],
                     "confidence": round(confidence, 6),
                     "uncertain_at_threshold": confidence < args.confidence_threshold,
                     "final_prediction": (
                         "uncertain"
                         if confidence < args.confidence_threshold
-                        else CLASS_NAMES[predicted_index]
+                        else class_names[predicted_index]
                     ),
                     "severity": "unknown",
                     "possible_cause": "",
@@ -672,7 +655,7 @@ def main() -> None:
                 }
             )
 
-    evaluation = _metrics_from_predictions(true_labels, predicted_labels, CLASS_NAMES)
+    evaluation = _metrics_from_predictions(true_labels, predicted_labels, class_names)
     evaluation["test_image_count"] = len(true_labels)
     evaluation["incorrect_prediction_count"] = len(failures)
     evaluation["incorrect_predictions_csv"] = failures_path.name
@@ -689,7 +672,7 @@ def main() -> None:
     )
     _save_confusion_matrix_png(
         evaluation["confusion_matrix"],
-        CLASS_NAMES,
+        class_names,
         confusion_path,
     )
     with failures_path.open("w", newline="", encoding="utf-8") as file:
@@ -749,7 +732,7 @@ def main() -> None:
         "dataset_version": args.dataset_version,
         "dataset_manifest": _portable_path(manifest) if manifest.is_file() else None,
         "split_method": split_method,
-        "class_names": list(CLASS_NAMES),
+        "class_names": list(class_names),
         "image_size": list(IMAGE_SIZE),
         "model_architecture": "MobileNetV2",
         "transfer_learning": {

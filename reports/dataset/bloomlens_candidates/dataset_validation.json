@@ -1,0 +1,89 @@
+{
+  "dataset_dir": "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens",
+  "total_files_reviewed": 12,
+  "valid_images": 12,
+  "counts_per_class": {
+    "healthy": 0,
+    "spider_mite": 0,
+    "thrips": 0,
+    "powdery_mildew": 0,
+    "downy_mildew": 0,
+    "grey_mould": 0,
+    "black_spot": 0
+  },
+  "missing_classes": [
+    "healthy",
+    "spider_mite",
+    "thrips",
+    "powdery_mildew",
+    "downy_mildew",
+    "grey_mould",
+    "black_spot"
+  ],
+  "class_imbalance_ratio": null,
+  "dimensions": {
+    "minimum_width": 4032,
+    "minimum_height": 3024,
+    "maximum_width": 4032,
+    "maximum_height": 3024
+  },
+  "corrupted_images": [],
+  "invalid_images": [],
+  "unlabelled_images": [
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_013.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_016.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_022.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_060.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_067.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_076.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_084.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_089.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_093.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_097.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_107.jpg",
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_117.jpg"
+  ],
+  "exact_duplicate_groups": [],
+  "possible_near_duplicate_pairs": [],
+  "small_image_paths": [],
+  "possible_blurry_paths": [],
+  "review_flags_by_path": {
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_013.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_016.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_022.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_060.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_067.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_076.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_084.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_089.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_093.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_097.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_107.jpg": [
+      "no_class_folder"
+    ],
+    "G:\\codes\\FloweraAI\\data\\rose\\candidates\\BloomLens\\ROS_RSA_117.jpg": [
+      "no_class_folder"
+    ]
+  },
+  "blur_score_note": "Pillow edge-variance screening heuristic only; review flagged images manually. No images were modified or deleted."
+}
