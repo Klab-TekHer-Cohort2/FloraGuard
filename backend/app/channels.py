@@ -127,94 +127,137 @@ def handle_ivr(
         "selected_problem": None,
         "selected_severity": None,
         "selected_area": None,
+        "caller_number": request.get("caller_number"),
+        "language": None,
+        "source": request.get("source", "simulator"),
+        "call_status": "active",
+        "started_at": utc_now().isoformat(),
+        "ended_at": None,
     }
     digit = request.get("digit")
+    state_before = session["state"]
     if digit is None:
-        return _continue(
+        response = (
             "Welcome to FloraGuard. Press 1 to report a flower problem, "
-            "2 to hear the latest alert, or 3 to hear area risk.",
-            state="main",
+            "2 to hear the latest alert, 3 for area risk, or 4 to choose language."
         )
-
-    state = session["state"]
-    response = ""
-    next_state = state
-    report = None
-
-    if state == "main":
-        if digit == "1":
-            next_state = "problem"
-            response = (
-                "Press 1 for spider mites, 2 for thrips, 3 for powdery mildew, "
-                "4 for downy mildew, 5 for grey mould, 6 for black spot, "
-                "or 7 if you are not sure."
-            )
-        elif digit == "2":
-            area = request.get("area") or (settings.areas[0] if settings.areas else None)
-            alerts = database.list_alerts(area=area, limit=1)
-            if alerts:
-                alert = alerts[0]
-                response = (
-                    f"High risk alert for {alert['area']}: "
-                    f"{alert['problem'].replace('_', ' ')}. {alert['guidance']}"
-                )
-            else:
-                response = "There are no high-risk alerts recorded for this area."
-            next_state = "done"
-        elif digit == "3":
-            area = request.get("area") or (settings.areas[0] if settings.areas else None)
-            if not area:
-                response = "No reporting area is configured."
-            else:
-                response = _risk_text(reports.area_risk(area))
-            next_state = "done"
-        else:
-            response = "That option is not available. Press 1 to report, 2 for the latest alert, or 3 for area risk."
-    elif state == "problem":
-        problem = PROBLEMS.get(digit)
-        if problem:
-            session["selected_problem"] = problem
-            next_state = "severity"
-            response = "Press 1 for low severity, 2 for medium, 3 for high, or 4 if you are not sure."
-        else:
-            response = "That option is not available. " + _problem_menu().replace("\\n", " ")
-    elif state == "severity":
-        severity = SEVERITIES.get(digit)
-        if severity:
-            session["selected_severity"] = severity
-            if settings.areas:
-                next_state = "area"
-                response = "Choose your area. " + _area_menu(settings.areas).replace("\\n", " ")
-            else:
-                response = "No reporting areas are configured. Goodbye."
-                next_state = "done"
-        else:
-            response = "That severity is not available. Press 1 for low, 2 for medium, 3 for high, or 4 if unsure."
-    elif state == "area":
-        if digit.isdigit() and 1 <= int(digit) <= len(settings.areas):
-            selected_area = settings.areas[int(digit) - 1]
-            session["selected_area"] = selected_area
-            report = reports.create_observation(
-                input_channel="IVR",
-                problem=session["selected_problem"],
-                severity=session["selected_severity"],
-                area=selected_area,
-                latitude=request.get("latitude"),
-                longitude=request.get("longitude"),
-            )
-            response = (
-                f"Your report {report['id']} was received. "
-                f"Current area risk is {report['risk_level']}. Goodbye."
-            )
-            next_state = "done"
-        else:
-            response = "That area is not available. " + _area_menu(settings.areas).replace("\\n", " ")
+        next_state = "main"
+        report = None
     else:
-        return _end("This call has already finished. Goodbye.", state="done")
+        state = session["state"]
+        response = ""
+        next_state = state
+        report = None
 
+        if state == "main":
+            if digit == "1":
+                next_state = "problem"
+                response = (
+                    "Press 1 for spider mites, 2 for thrips, 3 for powdery mildew, "
+                    "4 for downy mildew, 5 for grey mould, 6 for black spot, "
+                    "or 7 if you are not sure."
+                )
+            elif digit == "2":
+                area = request.get("area") or (settings.areas[0] if settings.areas else None)
+                alerts = database.list_alerts(area=area, limit=1)
+                if alerts:
+                    alert = alerts[0]
+                    response = (
+                        f"High risk alert for {alert['area']}: "
+                        f"{alert['problem'].replace('_', ' ')}. {alert['guidance']}"
+                    )
+                else:
+                    response = "There are no high-risk alerts recorded for this area."
+                next_state = "done"
+            elif digit == "3":
+                area = request.get("area") or (settings.areas[0] if settings.areas else None)
+                if not area:
+                    response = "No reporting area is configured."
+                else:
+                    response = _risk_text(reports.area_risk(area))
+                next_state = "done"
+            elif digit == "4":
+                next_state = "language"
+                response = "Choose language. Press 1 for English or 2 for Kinyarwanda."
+            else:
+                response = "That option is not available. Press 1 to report, 2 for the latest alert, 3 for area risk, or 4 for language."
+        elif state == "language":
+            if digit == "1":
+                next_state = "main"
+                session["language"] = "English"
+                response = "English selected. Press 1 to report a problem, 2 for the latest alert, or 3 for area risk."
+            elif digit == "2":
+                next_state = "main"
+                session["language"] = "Kinyarwanda"
+                response = "Ururimi rw' Ikinyarwanda rutoranyijwe. Kanda 1 gutanga ikibazo, 2 kumva ikiburira, cyangwa 3 kumenya ibyago."
+            else:
+                response = "That language is not available. Press 1 for English or 2 for Kinyarwanda."
+        elif state == "problem":
+            problem = PROBLEMS.get(digit)
+            if problem:
+                session["selected_problem"] = problem
+                next_state = "severity"
+                response = "Press 1 for low severity, 2 for medium, 3 for high, or 4 if you are not sure."
+            else:
+                response = "That option is not available. " + _problem_menu().replace("\\n", " ")
+        elif state == "severity":
+            severity = SEVERITIES.get(digit)
+            if severity:
+                session["selected_severity"] = severity
+                if settings.areas:
+                    next_state = "area"
+                    response = "Choose your area. " + _area_menu(settings.areas).replace("\\n", " ")
+                else:
+                    response = "No reporting areas are configured. Goodbye."
+                    next_state = "done"
+            else:
+                response = "That severity is not available. Press 1 for low, 2 for medium, 3 for high, or 4 if unsure."
+        elif state == "area":
+            if digit.isdigit() and 1 <= int(digit) <= len(settings.areas):
+                selected_area = settings.areas[int(digit) - 1]
+                session["selected_area"] = selected_area
+                report = reports.create_observation(
+                    input_channel="IVR",
+                    problem=session["selected_problem"],
+                    severity=session["selected_severity"],
+                    area=selected_area,
+                    latitude=request.get("latitude"),
+                    longitude=request.get("longitude"),
+                )
+                response = (
+                    f"Your report {report['id']} was received. "
+                    f"Current area risk is {report['risk_level']}. Goodbye."
+                )
+                next_state = "done"
+            else:
+                response = "That area is not available. " + _area_menu(settings.areas).replace("\\n", " ")
+        else:
+            response = "This call has already finished. Goodbye."
+            next_state = "done"
+
+    if request.get("caller_number"):
+        session["caller_number"] = request["caller_number"]
+    session["source"] = request.get("source", session.get("source", "simulator"))
+    if next_state == "done":
+        session["call_status"] = "ended"
+        session["ended_at"] = utc_now().isoformat()
+    else:
+        session["call_status"] = "active"
     session["state"] = next_state
     session["updated_at"] = utc_now().isoformat()
     database.save_ivr_session(session)
+    database.log_ivr_interaction(
+        session_id=session_id,
+        state_before=state_before,
+        digit=digit,
+        state_after=next_state,
+        response=response,
+        report_id=report["id"] if report else None,
+        source=request.get("source", "simulator"),
+        caller_number=request.get("caller_number"),
+        callback_key=request.get("callback_key"),
+        created_at=utc_now().isoformat(),
+    )
     if next_state == "done":
         return _end(response, state=next_state, report=report)
     return _continue(response, state=next_state)

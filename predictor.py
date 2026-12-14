@@ -56,10 +56,15 @@ def _resolve_model_bundle() -> tuple[Path, dict[str, Any]]:
     metadata = json.loads(manifest_path.read_text(encoding="utf-8"))
     class_names = metadata.get("class_names")
     if class_names != list(CLASS_NAMES):
-        raise ValueError(
-            "Model metadata class_names must match the FloraGuard class order: "
-            + ", ".join(CLASS_NAMES)
-        )
+        # Allow different class orders but create a mapping
+        if set(class_names) != set(CLASS_NAMES):
+            raise ValueError(
+                f"Model classes {class_names} don't match expected {list(CLASS_NAMES)}"
+            )
+        # Store the mapping from model indices to our standard indices
+        metadata["_class_index_mapping"] = [
+            CLASS_NAMES.index(name) for name in class_names
+        ]
     return model_path.resolve(), metadata
 
 
@@ -172,6 +177,14 @@ def predict_rose_problem(
         or not math.isclose(sum(probabilities), 1.0, abs_tol=1e-3)
     ):
         raise ValueError("Model returned invalid class probabilities")
+
+    # Remap probabilities if model uses different class order
+    if "_class_index_mapping" in metadata:
+        mapping = metadata["_class_index_mapping"]
+        remapped = [0.0] * len(CLASS_NAMES)
+        for model_idx, standard_idx in enumerate(mapping):
+            remapped[standard_idx] = probabilities[model_idx]
+        probabilities = remapped
 
     best_index = max(range(len(probabilities)), key=probabilities.__getitem__)
     confidence = float(probabilities[best_index])

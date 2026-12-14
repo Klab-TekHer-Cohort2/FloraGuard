@@ -71,3 +71,7 @@ class IVRRequest(BaseModel):
     area: str | None = Field(default=None, max_length=100)
     latitude: float | None = Field(default=None, ge=-90, le=90)
     longitude: float | None = Field(default=None, ge=-180, le=180)
+
+
+class IVRHangupRequest(BaseModel):
+    session_id: str = Field(min_length=1, max_length=128)

@@ -82,7 +82,199 @@ def test_health_endpoint_and_database_status(tmp_path):
     response = client.get("/api/health")
     assert response.status_code == 200
     assert response.json()["database"] == "connected"
+    assert response.json()["database_writable"] is True
     assert response.json()["ai_model"] == "unavailable"
+
+
+def test_database_and_ivr_history_persist_after_client_recreate(tmp_path):
+    client = build_client(tmp_path)
+    response = submit_ivr_report(client, session="persistent-ivr")
+    assert response.status_code == 200
+
+    recreated = build_client(tmp_path)
+    reports = recreated.get("/api/reports").json()
+    assert any(report["input_channel"] == "IVR" for report in reports)
+    session = recreated.app.state.database.get_ivr_session("persistent-ivr")
+    assert session["state"] == "done"
+
+
+def test_ivr_invalid_digits_keep_session_and_add_history(tmp_path):
+    client = build_client(tmp_path)
+    client.post("/api/ivr", json={"session_id": "invalid-ivr"})
+    response = client.post(
+        "/api/ivr",
+        json={"session_id": "invalid-ivr", "digit": "9"},
+    )
+    assert response.status_code == 200
+    assert "not available" in response.json()["message"].lower()
+    session = client.app.state.database.get_ivr_session("invalid-ivr")
+    assert session["state"] == "main"
+
+
+def test_africas_talking_voice_callback_returns_xml(tmp_path):
+    client = build_client(tmp_path)
+    welcome = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "at-session-1", "isActive": "1"},
+        headers={"content-type": "application/x-www-form-urlencoded"},
+    )
+    assert welcome.status_code == 200
+    assert welcome.headers["content-type"].startswith("application/xml")
+    assert "<Response>" in welcome.text
+    assert "<GetDigits" in welcome.text
+
+
+def test_africas_talking_callback_token_is_optional_but_enforced(tmp_path):
+    client = build_client(
+        tmp_path,
+        africa_talking_webhook_token="test-secret",
+    )
+    unauthorized = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "at-secret", "isActive": "1"},
+    )
+    assert unauthorized.status_code == 401
+    authorized = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "at-secret", "isActive": "1"},
+        headers={"x-floraguard-token": "test-secret"},
+    )
+    assert authorized.status_code == 200
+
+
+def test_africas_talking_callback_persists_caller_and_rejects_duplicate(tmp_path):
+    client = build_client(tmp_path)
+    form = {
+        "sessionId": "at-persisted-call",
+        "phoneNumber": "+250788123456",
+        "isActive": "1",
+    }
+    first = client.post(
+        "/api/telephony/africastalking/voice",
+        data=form,
+    )
+    assert first.status_code == 200
+    assert "<GetDigits" in first.text
+
+    dtmf = client.post(
+        "/api/telephony/africastalking/voice",
+        data={
+            "sessionId": "at-persisted-call",
+            "phoneNumber": "+250788123456",
+            "isActive": "1",
+            "dtmfDigits": "4",
+        },
+    )
+    assert dtmf.status_code == 200
+    assert "Choose language" in dtmf.text
+
+    duplicate = client.post(
+        "/api/telephony/africastalking/voice",
+        data={
+            "sessionId": "at-persisted-call",
+            "phoneNumber": "+250788123456",
+            "isActive": "1",
+            "dtmfDigits": "4",
+        },
+    )
+    assert duplicate.status_code == 200
+    assert "Duplicate callback ignored" in duplicate.text
+
+    calls = client.get("/api/telephony/calls").json()["calls"]
+    call = next(item for item in calls if item["session_id"] == "at-persisted-call")
+    assert call["source"] == "africastalking"
+    assert call["caller_number"] == "*********3456"
+    assert call["status"] == "active"
+
+
+def test_africas_talking_timeout_and_termination_persist(tmp_path):
+    client = build_client(tmp_path)
+    welcome = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "at-ended-call", "isActive": "1"},
+    )
+    assert welcome.status_code == 200
+
+    timeout = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "at-ended-call", "isActive": "1", "dtmfDigits": ""},
+    )
+    assert timeout.status_code == 200
+    assert "did not receive" in timeout.text.lower()
+
+    ended = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "at-ended-call", "isActive": "0"},
+    )
+    assert ended.status_code == 200
+    call = next(
+        item
+        for item in client.get("/api/telephony/calls").json()["calls"]
+        if item["session_id"] == "at-ended-call"
+    )
+    assert call["status"] == "ended"
+
+
+def test_missing_africas_talking_credentials_are_reported(tmp_path):
+    client = build_client(tmp_path)
+    status = client.get("/api/telephony/status").json()
+    assert status["configured"] is False
+    assert "AFRICASTALKING_USERNAME" in status["missing_configuration"]
+    assert "AFRICASTALKING_API_KEY" in status["missing_configuration"]
+    assert "AFRICASTALKING_VOICE_NUMBER" in status["missing_configuration"]
+
+
+def test_tts_configuration_is_reported_but_not_live_verified(tmp_path):
+    client = build_client(
+        tmp_path,
+        africa_talking_username="sandbox",
+        africa_talking_api_key="test-api-key",
+        africa_talking_voice_number="+250700000000",
+        africa_talking_callback_url="https://example.com/api/telephony/africastalking/voice",
+        ivr_tts_enabled=True,
+        africa_talking_voice_name="woman",
+    )
+    status = client.get("/api/telephony/status").json()
+    assert status["configured"] is True
+    assert status["text_to_speech_configured"] is True
+    assert status["text_to_speech_live_verified"] is False
+
+    callback = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "tts-check", "isActive": "1"},
+    )
+    assert callback.status_code == 200
+    assert "<Say" in callback.text
+    assert 'voice="woman"' in callback.text
+    assert "<GetDigits" in callback.text
+    assert "Welcome to FloraGuard" in callback.text
+
+
+def test_tts_callback_uses_selected_language_setting(tmp_path):
+    client = build_client(
+        tmp_path,
+        africa_talking_callback_url="https://example.com/voice",
+        ivr_tts_enabled=True,
+        ivr_tts_rw_language="rw-RW",
+    )
+    client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "tts-rw", "isActive": "1"},
+    )
+    client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "tts-rw", "isActive": "1", "dtmfDigits": "4"},
+    )
+    response = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "tts-rw", "isActive": "1", "dtmfDigits": "2"},
+    )
+    assert 'language="rw-RW"' in response.text
+    next_response = client.post(
+        "/api/telephony/africastalking/voice",
+        data={"sessionId": "tts-rw", "isActive": "1", "dtmfDigits": "9"},
+    )
+    assert 'language="rw-RW"' in next_response.text
 
 
 def test_root_describes_floraguard_backend(tmp_path):
@@ -344,6 +536,23 @@ def test_ivr_keypad_flow_creates_observation(tmp_path):
     assert report["reported_problem"] == "spider_mite"
     assert report["confidence"] is None
     assert report["image_available"] is False
+
+
+def test_ivr_hangup_persists_ended_session(tmp_path):
+    client = build_client(tmp_path)
+    welcome = client.post("/api/ivr", json={"session_id": "ivr-hangup-test"})
+    assert welcome.status_code == 200
+
+    response = client.post(
+        "/api/ivr/hangup",
+        json={"session_id": "ivr-hangup-test"},
+    )
+    assert response.status_code == 200
+    assert response.json()["state"] == "ended"
+
+    session = client.app.state.database.get_ivr_session("ivr-hangup-test")
+    assert session["call_status"] == "ended"
+    assert session["ended_at"] is not None
 
 
 def test_ivr_welcome_and_latest_alert_voice_response(tmp_path):

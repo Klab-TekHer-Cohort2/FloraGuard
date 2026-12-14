@@ -1,6 +1,8 @@
 from datetime import datetime, timedelta, timezone
 import logging
 import secrets
+import hashlib
+from html import escape
 from pathlib import Path
 from typing import Literal
 from contextlib import asynccontextmanager
@@ -14,6 +16,7 @@ from fastapi import (
     Request,
     UploadFile,
     status,
+    Response,
 )
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -23,7 +26,15 @@ from .channels import handle_ivr, handle_ussd
 from .config import Settings
 from .database import Database
 from .predictor import Predictor
-from .schemas import AlertResponse, IVRRequest, ReportResponse, RiskResponse, USSDRequest
+from .services import utc_now
+from .schemas import (
+    AlertResponse,
+    IVRHangupRequest,
+    IVRRequest,
+    ReportResponse,
+    RiskResponse,
+    USSDRequest,
+)
 from .services import ReportService
 from .weather import OpenMeteoWeather
 
@@ -37,6 +48,15 @@ IMAGE_TYPES = {
         lambda data: len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP",
     ),
 }
+
+
+def _telephony_fallback_xml(message: str) -> str:
+    return (
+        "<Response>"
+        f"<Say language=\"en-US\">{escape(message)}</Say>"
+        "<Hangup />"
+        "</Response>"
+    )
 
 
 def create_app(
@@ -72,8 +92,7 @@ def create_app(
         
         # Test database connection
         try:
-            with database._connect() as conn:
-                conn.execute("SELECT 1").fetchone()
+            database.health()
             logger.info("Database connection: OK")
         except Exception as e:
             logger.error(f"Database connection failed: {e}")
@@ -135,10 +154,7 @@ def create_app(
         
         # Check if database is writable
         try:
-            test_query = "SELECT COUNT(*) FROM reports LIMIT 1"
-            with database._connect() as conn:
-                conn.execute(test_query).fetchone()
-            database_writable = True
+            database_writable = database.writable()
         except Exception as e:
             logger.error(f"Database read test failed: {e}")
             database_writable = False
@@ -152,6 +168,12 @@ def create_app(
             "weather_provider": "Open-Meteo",
             "weather_lookup": "on demand; unavailable weather does not block reports",
             "risk_engine": "prototype rule-based",
+            "ivr_interaction_history": "enabled",
+            "telephony": "configured" if (
+                config.africa_talking_username
+                and config.africa_talking_api_key
+                and config.africa_talking_voice_number
+            ) else "pending_credentials",
         }
 
     @app.post(
@@ -376,6 +398,271 @@ def create_app(
                 "action": "end",
                 "message": "Service temporarily unavailable. Please call again later."
             }
+
+    @app.post("/api/ivr/hangup", tags=["IVR"], summary="End a provider-independent IVR call")
+    def ivr_hangup(payload: IVRHangupRequest, request: Request):
+        database = request.app.state.database
+        session = database.get_ivr_session(payload.session_id)
+        if not session:
+            raise HTTPException(status_code=404, detail="IVR session not found")
+
+        timestamp = utc_now().isoformat()
+        session["call_status"] = "ended"
+        session["ended_at"] = timestamp
+        session["updated_at"] = timestamp
+        database.save_ivr_session(session)
+        database.log_ivr_interaction(
+            session_id=payload.session_id,
+            state_before=session["state"],
+            digit=None,
+            state_after="ended",
+            response="Call ended by user.",
+            source=session.get("source", "simulator"),
+            caller_number=session.get("caller_number"),
+            created_at=timestamp,
+        )
+        return {"action": "end", "message": "Call ended.", "state": "ended"}
+
+    @app.get("/api/telephony/status", tags=["Telephony"], summary="Report real telephone integration status")
+    def telephony_status(request: Request):
+        settings: Settings = request.app.state.settings
+        missing = []
+        if not settings.africa_talking_username:
+            missing.append("AFRICASTALKING_USERNAME")
+        if not settings.africa_talking_api_key:
+            missing.append("AFRICASTALKING_API_KEY")
+        if not settings.africa_talking_voice_number:
+            missing.append("AFRICASTALKING_VOICE_NUMBER")
+        if not settings.africa_talking_callback_url:
+            missing.append("FLORAGUARD_IVR_CALLBACK_URL")
+        configured = not missing
+        legacy_configured = bool(
+            settings.africa_talking_username
+            and settings.africa_talking_api_key
+            and settings.africa_talking_voice_number
+        )
+        return {
+            "provider": "Africa's Talking",
+            "configured": configured,
+            "legacy_configured": legacy_configured,
+            "missing_configuration": missing,
+            "application_name": settings.africa_talking_application_name,
+            "incoming_voice_callback": "/api/telephony/africastalking/voice",
+            "text_to_speech": "enabled" if configured and settings.ivr_tts_enabled else "pending",
+            "text_to_speech_configured": bool(configured and settings.ivr_tts_enabled),
+            "text_to_speech_live_verified": False,
+            "kinyarwanda_tts_tested": False,
+            "speech_recognition": "not_configured",
+            "simulator": "available",
+            "webhook_protected": bool(settings.africa_talking_webhook_token),
+        }
+
+    @app.get("/api/telephony/calls", tags=["Telephony"], summary="List real and simulated IVR calls")
+    def telephony_calls(request: Request, limit: int = Query(default=100, ge=1, le=500)):
+        database = request.app.state.database
+        calls = database.list_ivr_sessions(limit=limit)
+        interactions = database.list_ivr_interactions(limit=500)
+        by_session: dict[str, list[dict]] = {}
+        for interaction in interactions:
+            by_session.setdefault(interaction["session_id"], []).append({
+                "digit": interaction["digit"],
+                "state_before": interaction["state_before"],
+                "state_after": interaction["state_after"],
+                "response": interaction["response"],
+                "source": interaction["source"],
+                "created_at": interaction["created_at"],
+            })
+
+        def masked(number: str | None) -> str | None:
+            if not number:
+                return None
+            visible = number[-4:]
+            return f"{number[:-4].replace(number[:-4], '*' * len(number[:-4]))}{visible}" if len(number) > 4 else "****"
+
+        return {
+            "calls": [
+                {
+                    "session_id": call["session_id"],
+                    "source": call.get("source", "simulator"),
+                    "caller_number": masked(call.get("caller_number")) if call.get("source") == "africastalking" else None,
+                    "language": call.get("language"),
+                    "status": call.get("call_status", "active"),
+                    "state": call["state"],
+                    "started_at": call.get("started_at") or call["updated_at"],
+                    "ended_at": call.get("ended_at"),
+                    "updated_at": call["updated_at"],
+                    "interactions": by_session.get(call["session_id"], []),
+                }
+                for call in calls
+            ]
+        }
+
+    @app.post(
+        "/api/telephony/africastalking/voice",
+        tags=["Telephony"],
+        summary="Africa's Talking voice callback",
+    )
+    async def africa_talking_voice_callback(request: Request):
+        settings: Settings = request.app.state.settings
+        if settings.africa_talking_webhook_token:
+            supplied = (
+                request.headers.get("x-floraguard-token")
+                or request.query_params.get("token")
+            )
+            if supplied != settings.africa_talking_webhook_token:
+                return Response(
+                    content="<Response><Say>Unauthorized call callback.</Say><Hangup /></Response>",
+                    media_type="application/xml",
+                    status_code=401,
+                )
+
+        form = await request.form()
+        session_id = str(form.get("sessionId") or form.get("session_id") or "").strip()
+        if not session_id:
+            return Response(
+                content="<Response><Say>Call session is unavailable. Goodbye.</Say><Hangup /></Response>",
+                media_type="application/xml",
+            )
+        if len(session_id) > 128:
+            session_id = session_id[:128]
+
+        caller_raw = str(
+            form.get("phoneNumber")
+            or form.get("callerNumber")
+            or form.get("caller_number")
+            or ""
+        ).strip()
+        caller_number = "".join(
+            character for character in caller_raw if character.isdigit() or character == "+"
+        )[:32] or None
+
+        is_active = str(form.get("isActive") or "true").lower()
+        dtmf = str(form.get("dtmfDigits") or form.get("digit") or "").strip()
+        if dtmf:
+            dtmf = dtmf[-1:]
+        event_type = "dtmf" if dtmf else "active"
+        if not dtmf and database.get_ivr_session(session_id):
+            event_type = "timeout"
+        elif not dtmf:
+            event_type = "welcome"
+        callback_source = (
+            f"{session_id}|{is_active}|{dtmf}|"
+            f"{str(form.get('callbackData') or '')}|{event_type}"
+        )
+        callback_key = hashlib.sha256(callback_source.encode("utf-8")).hexdigest()
+        if not database.register_callback_event(
+            callback_key,
+            session_id,
+            is_active,
+            datetime.now(timezone.utc).isoformat(),
+        ):
+            return Response(
+                content="<Response><Say>Duplicate callback ignored.</Say><Hangup /></Response>",
+                media_type="application/xml",
+            )
+
+        if is_active in {"false", "0", "no"}:
+            existing = database.get_ivr_session(session_id)
+            if existing:
+                existing["call_status"] = "ended"
+                existing["ended_at"] = datetime.now(timezone.utc).isoformat()
+                existing["updated_at"] = datetime.now(timezone.utc).isoformat()
+                if caller_number:
+                    existing["caller_number"] = caller_number
+                existing["source"] = "africastalking"
+                database.save_ivr_session(existing)
+            database.log_ivr_interaction(
+                session_id=session_id,
+                state_before="call",
+                digit=None,
+                state_after="ended",
+                response="Call ended by provider.",
+                source="africastalking",
+                caller_number=caller_number,
+                callback_key=callback_key,
+                created_at=datetime.now(timezone.utc).isoformat(),
+            )
+            return Response(
+                content="<Response><Hangup /></Response>",
+                media_type="application/xml",
+            )
+
+        existing_session = database.get_ivr_session(session_id)
+        if not dtmf and existing_session:
+            database.log_ivr_interaction(
+                session_id=session_id,
+                state_before=existing_session["state"],
+                digit=None,
+                state_after="timeout",
+                response="No DTMF selection received before timeout.",
+                source="africastalking",
+                caller_number=caller_number,
+                callback_key=callback_key,
+                created_at=datetime.now(timezone.utc).isoformat(),
+            )
+            existing_session["call_status"] = "timeout"
+            existing_session["updated_at"] = datetime.now(timezone.utc).isoformat()
+            existing_session["ended_at"] = datetime.now(timezone.utc).isoformat()
+            if caller_number:
+                existing_session["caller_number"] = caller_number
+            database.save_ivr_session(existing_session)
+            return Response(
+                content=_telephony_fallback_xml(
+                    "We did not receive a keypad selection. Please call again. Goodbye."
+                ),
+                media_type="application/xml",
+            )
+        payload = {
+            "session_id": session_id,
+            "digit": dtmf or None,
+            "area": settings.areas[0] if settings.areas else None,
+            "source": "africastalking",
+            "caller_number": caller_number,
+            "callback_key": callback_key,
+        }
+        try:
+            result = handle_ivr(
+                payload,
+                settings,
+                database,
+                report_service,
+            )
+        except Exception:
+            logger.exception("Africa's Talking callback failed.")
+            result = _telephony_fallback_xml("Service is temporarily unavailable. Please call again.")
+
+        if isinstance(result, str):
+            xml = result
+        else:
+            message = str(result.get("message") or "").replace("CON ", "").replace("END ", "").strip()
+            speech = escape(message)
+            if result.get("action") == "end":
+                voice_name = escape(settings.africa_talking_voice_name or "", quote=True)
+                voice_attr = f' voice="{voice_name}"' if voice_name else ""
+                xml = f"<Response><Say{voice_attr}>{speech}</Say><Hangup /></Response>"
+            else:
+                callback_url = settings.africa_talking_callback_url
+                if not callback_url:
+                    callback_url = str(request.url_for("africa_talking_voice_callback"))
+                callback_xml = escape(callback_url, quote=True)
+                existing = database.get_ivr_session(session_id)
+                language = (
+                    settings.ivr_tts_rw_language
+                    if existing and existing.get("language") == "Kinyarwanda"
+                    else "en-US"
+                )
+                voice_name = escape(settings.africa_talking_voice_name or "", quote=True)
+                voice_attr = f' voice="{voice_name}"' if voice_name else ""
+                xml = (
+                    "<Response>"
+                    f'<GetDigits finishOnKey="#" timeout="30" callbackUrl="{callback_xml}">'
+                    f"<Say language=\"{language}\"{voice_attr}>{speech}</Say>"
+                    "</GetDigits>"
+                    "<Say>We did not receive a selection. Goodbye.</Say>"
+                    "<Hangup />"
+                    "</Response>"
+                )
+        return Response(content=xml, media_type="application/xml")
 
     return app
 

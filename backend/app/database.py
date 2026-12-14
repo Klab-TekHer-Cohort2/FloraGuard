@@ -80,7 +80,37 @@ CREATE TABLE IF NOT EXISTS ivr_sessions (
     selected_problem TEXT,
     selected_severity TEXT,
     selected_area TEXT,
+    caller_number TEXT,
+    language TEXT,
+    source TEXT NOT NULL DEFAULT 'simulator',
+    call_status TEXT NOT NULL DEFAULT 'active',
+    started_at TEXT,
+    ended_at TEXT,
     updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS ivr_interactions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    session_id TEXT NOT NULL,
+    state_before TEXT,
+    digit TEXT,
+    state_after TEXT,
+    response TEXT NOT NULL,
+    report_id INTEGER,
+    source TEXT NOT NULL DEFAULT 'simulator',
+    caller_number TEXT,
+    callback_key TEXT,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_ivr_interactions_session
+    ON ivr_interactions(session_id, created_at);
+
+CREATE TABLE IF NOT EXISTS ivr_callback_events (
+    callback_key TEXT PRIMARY KEY,
+    session_id TEXT NOT NULL,
+    is_active TEXT,
+    received_at TEXT NOT NULL
 );
 """
 
@@ -113,11 +143,68 @@ class Database:
     def initialize(self) -> None:
         with self.session() as connection:
             connection.executescript(SCHEMA)
+            self._ensure_columns(connection)
+
+    @staticmethod
+    def _ensure_columns(connection: sqlite3.Connection) -> None:
+        session_columns = {
+            row["name"] for row in connection.execute("PRAGMA table_info(ivr_sessions)")
+        }
+        session_migrations = {
+            "caller_number": "TEXT",
+            "language": "TEXT",
+            "source": "TEXT NOT NULL DEFAULT 'simulator'",
+            "call_status": "TEXT NOT NULL DEFAULT 'active'",
+            "started_at": "TEXT",
+            "ended_at": "TEXT",
+        }
+        for name, column_type in session_migrations.items():
+            if name not in session_columns:
+                connection.execute(
+                    f"ALTER TABLE ivr_sessions ADD COLUMN {name} {column_type}"
+                )
+
+        interaction_columns = {
+            row["name"]
+            for row in connection.execute("PRAGMA table_info(ivr_interactions)")
+        }
+        interaction_migrations = {
+            "caller_number": "TEXT",
+            "callback_key": "TEXT",
+        }
+        for name, column_type in interaction_migrations.items():
+            if name not in interaction_columns:
+                connection.execute(
+                    f"ALTER TABLE ivr_interactions ADD COLUMN {name} {column_type}"
+                )
 
     def health(self) -> bool:
         with self.session() as connection:
             connection.execute("SELECT 1").fetchone()
+            connection.execute("BEGIN IMMEDIATE")
+            connection.execute(
+                "CREATE TEMP TABLE IF NOT EXISTS _floraguard_write_probe (value INTEGER)"
+            )
+            connection.execute(
+                "INSERT INTO _floraguard_write_probe (value) VALUES (1)"
+            )
+            connection.rollback()
         return True
+
+    def writable(self) -> bool:
+        try:
+            with self.session() as connection:
+                connection.execute("BEGIN IMMEDIATE")
+                connection.execute(
+                    "CREATE TEMP TABLE IF NOT EXISTS _floraguard_write_probe (value INTEGER)"
+                )
+                connection.execute(
+                    "INSERT INTO _floraguard_write_probe (value) VALUES (1)"
+                )
+                connection.rollback()
+            return True
+        except sqlite3.Error:
+            return False
 
     def save_report(
         self,
@@ -277,18 +364,81 @@ class Database:
             ).fetchone()
         return dict(row) if row else None
 
+    def register_callback_event(
+        self,
+        callback_key: str,
+        session_id: str,
+        is_active: str | None,
+        received_at: str,
+    ) -> bool:
+        with self.session() as connection:
+            try:
+                connection.execute(
+                    """
+                    INSERT INTO ivr_callback_events
+                        (callback_key, session_id, is_active, received_at)
+                    VALUES (?, ?, ?, ?)
+                    """,
+                    (callback_key, session_id, is_active, received_at),
+                )
+                return True
+            except sqlite3.IntegrityError:
+                return False
+
+    def list_ivr_sessions(self, limit: int = 100) -> list[dict[str, Any]]:
+        with self.session() as connection:
+            rows = connection.execute(
+                """
+                SELECT * FROM ivr_sessions
+                ORDER BY updated_at DESC
+                LIMIT ?
+                """,
+                (limit,),
+            ).fetchall()
+            return [dict(row) for row in rows]
+
+    def list_ivr_interactions(
+        self,
+        session_id: str | None = None,
+        limit: int = 100,
+    ) -> list[dict[str, Any]]:
+        clauses = ""
+        parameters: list[Any] = []
+        if session_id:
+            clauses = "WHERE session_id = ?"
+            parameters.append(session_id)
+        parameters.append(limit)
+        with self.session() as connection:
+            rows = connection.execute(
+                f"""
+                SELECT * FROM ivr_interactions
+                {clauses}
+                ORDER BY created_at DESC
+                LIMIT ?
+                """,
+                parameters,
+            ).fetchall()
+            return [dict(row) for row in rows]
+
     def save_ivr_session(self, session: dict[str, Any]) -> None:
         with self.session() as connection:
             connection.execute(
                 """
                 INSERT INTO ivr_sessions
-                    (session_id, state, selected_problem, selected_severity, selected_area, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?)
+                    (session_id, state, selected_problem, selected_severity, selected_area,
+                     caller_number, language, source, call_status, started_at, ended_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ON CONFLICT(session_id) DO UPDATE SET
                     state = excluded.state,
                     selected_problem = excluded.selected_problem,
                     selected_severity = excluded.selected_severity,
                     selected_area = excluded.selected_area,
+                    caller_number = COALESCE(excluded.caller_number, ivr_sessions.caller_number),
+                    language = COALESCE(excluded.language, ivr_sessions.language),
+                    source = excluded.source,
+                    call_status = excluded.call_status,
+                    started_at = COALESCE(ivr_sessions.started_at, excluded.started_at),
+                    ended_at = excluded.ended_at,
                     updated_at = excluded.updated_at
                 """,
                 (
@@ -297,7 +447,49 @@ class Database:
                     session.get("selected_problem"),
                     session.get("selected_severity"),
                     session.get("selected_area"),
+                    session.get("caller_number"),
+                    session.get("language"),
+                    session.get("source", "simulator"),
+                    session.get("call_status", "active"),
+                    session.get("started_at"),
+                    session.get("ended_at"),
                     session["updated_at"],
+                ),
+            )
+
+    def log_ivr_interaction(
+        self,
+        *,
+        session_id: str,
+        state_before: str | None,
+        digit: str | None,
+        state_after: str,
+        response: str,
+        report_id: int | None = None,
+        source: str = "simulator",
+        caller_number: str | None = None,
+        callback_key: str | None = None,
+        created_at: str,
+    ) -> None:
+        with self.session() as connection:
+            connection.execute(
+                """
+                INSERT INTO ivr_interactions
+                    (session_id, state_before, digit, state_after, response, report_id, source,
+                     caller_number, callback_key, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    session_id,
+                    state_before,
+                    digit,
+                    state_after,
+                    response,
+                    report_id,
+                    source,
+                    caller_number,
+                    callback_key,
+                    created_at,
                 ),
             )
 

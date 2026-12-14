@@ -143,6 +143,33 @@ Menu: `1` report; `2` check area risk; `3` latest alert; `4` help. A report sele
 
 The backend stores minimal call state in SQLite (no caller phone number). The provider adapter reads the returned prompt/state and plays it; each subsequent DTMF event is posted with the same session id. Users can file an observation or hear the latest alert/area risk. IVR observations use the same report service and risk engine as smartphone and USSD reports.
 
+### Africa's Talking setup
+
+1. Create an Africa's Talking account, enable Voice, and purchase or configure an approved voice number.
+2. Copy `backend/.env.example` to `backend/.env`.
+3. Set `AFRICASTALKING_USERNAME`, `AFRICASTALKING_API_KEY`, and `AFRICASTALKING_VOICE_NUMBER`.
+   If your account requires an application name, set `AFRICASTALKING_APPLICATION_NAME`.
+4. Deploy the backend to a publicly reachable HTTPS URL.
+5. Set the Africa's Talking incoming voice callback to `https://YOUR-HOST/api/telephony/africastalking/voice`.
+6. Optionally set `FLORAGUARD_IVR_CALLBACK_URL` to the public callback URL and `FLORAGUARD_IVR_WEBHOOK_TOKEN` to a random secret. If the token is set, send it as `X-FloraGuard-Token` or `?token=...`.
+7. Set `FLORAGUARD_IVR_TTS_ENABLED=true` only after verifying spoken XML responses with your account. The callback currently uses English TTS and Kinyarwanda text is a menu fallback, not a claim of validated Kinyarwanda speech output.
+
+Optional TTS variables:
+
+- `AFRICASTALKING_VOICE_NAME` — provider voice name, if supported by the account.
+- `FLORAGUARD_IVR_RW_TTS_LANGUAGE=rw-RW` — language code requested after Kinyarwanda selection. This is configured but not certified until tested with an actual call.
+
+### Deployment verification
+
+1. Deploy with an HTTPS callback URL.
+2. Confirm `GET /api/health` reports database writes available.
+3. Confirm `GET /api/telephony/status` lists no missing credentials.
+4. Confirm `POST /api/telephony/africastalking/voice` returns `<Response>` XML.
+5. Register the callback in Africa's Talking and make a real call.
+6. Verify welcome audio, Kinyarwanda/English language selection, DTMF navigation, report persistence, and `/api/telephony/calls`.
+
+The provider-independent `/api/ivr` and dashboard keypad simulator remain available for testing. They are not real telephone calls. Real call activation requires valid credentials, an approved number, and a public HTTPS callback.
+
 ## Shared rule-based risk and alerts
 
 The prototype risk engine combines recent same-problem report counts (18 points for 2, 30 for 3–4, 45 for 5+), reported severity (2/6/10 points by low/medium/high, capped at 20), proximity (10 points when several similar reports are within the configured radius), and problem/weather rules (15 points when conditions may favour the problem). Scores cap at 100; configurable thresholds classify `LOW`, `MEDIUM`, or `HIGH`. Reports without coordinates can contribute by exact configured area. A `HIGH` result creates an alert available to smartphone/API, USSD, and IVR callers. Alert guidance is general; the backend does not provide pesticide instructions.

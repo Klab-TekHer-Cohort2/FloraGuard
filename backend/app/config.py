@@ -57,6 +57,15 @@ class Settings:
     predictor_path: str | None
     cors_origins: tuple[str, ...]
     ai_enabled: bool = False
+    africa_talking_username: str | None = None
+    africa_talking_api_key: str | None = None
+    africa_talking_application_name: str | None = None
+    africa_talking_voice_number: str | None = None
+    africa_talking_webhook_token: str | None = None
+    africa_talking_callback_url: str | None = None
+    ivr_tts_enabled: bool = False
+    africa_talking_voice_name: str | None = None
+    ivr_tts_rw_language: str = "rw-RW"
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -119,6 +128,15 @@ class Settings:
                 if origin.strip()
             ),
             ai_enabled=_environment_flag("FLORAGUARD_AI_ENABLED"),
+            africa_talking_username=os.getenv("AFRICASTALKING_USERNAME") or None,
+            africa_talking_api_key=os.getenv("AFRICASTALKING_API_KEY") or None,
+            africa_talking_application_name=os.getenv("AFRICASTALKING_APPLICATION_NAME") or None,
+            africa_talking_voice_number=os.getenv("AFRICASTALKING_VOICE_NUMBER") or None,
+            africa_talking_webhook_token=os.getenv("FLORAGUARD_IVR_WEBHOOK_TOKEN") or None,
+            africa_talking_callback_url=os.getenv("FLORAGUARD_IVR_CALLBACK_URL") or None,
+            ivr_tts_enabled=_environment_flag("FLORAGUARD_IVR_TTS_ENABLED"),
+            africa_talking_voice_name=os.getenv("AFRICASTALKING_VOICE_NAME") or None,
+            ivr_tts_rw_language=os.getenv("FLORAGUARD_IVR_RW_TTS_LANGUAGE", "rw-RW"),
         )
 
     def coordinates_for_area(self, area: str | None) -> tuple[float, float] | None:

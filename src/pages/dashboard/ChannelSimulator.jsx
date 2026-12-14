@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react';
-import { Phone, Smartphone, AlertCircle, CheckCircle, Activity, Users, TrendingUp, BarChart3 } from 'lucide-react';
-import { useTranslation } from '../../i18n/useTranslation.js';
+import { Phone, Smartphone, AlertCircle, CheckCircle, Activity, BarChart3 } from 'lucide-react';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import Alert from '../../components/Alert.jsx';
 import Badge from '../../components/Badge.jsx';
 
 export default function ChannelSimulator() {
-  const { t } = useTranslation();
   const [channel, setChannel] = useState('ussd');
   const [ussdText, setUssdText] = useState('');
   const [ussdResponse, setUssdResponse] = useState(null);
@@ -16,22 +14,36 @@ export default function ChannelSimulator() {
   const [ivrMessages, setIvrMessages] = useState([]);
   const [ivrLoading, setIvrLoading] = useState(false);
   const [backendStatus, setBackendStatus] = useState('checking');
+  const [backendHealth, setBackendHealth] = useState(null);
+  const [telephonyStatus, setTelephonyStatus] = useState(null);
   const [channelStats, setChannelStats] = useState(null);
   const [recentReports, setRecentReports] = useState([]);
+  const [ivrCalls, setIvrCalls] = useState([]);
+
+  const cleanIvrMessage = (message) =>
+    typeof message === 'string' ? message.replace(/^(CON|END)\s*/, '').trim() : '';
 
   useEffect(() => {
     const checkBackend = async () => {
       try {
         const response = await fetch('/api/health', { method: 'GET' });
         if (response.ok) {
+          setBackendHealth(await response.json());
           setBackendStatus('online');
           loadChannelStats();
           loadRecentReports();
+          loadIvrCalls();
         } else {
           setBackendStatus('offline');
         }
       } catch {
         setBackendStatus('offline');
+      }
+      try {
+        const response = await fetch('/api/telephony/status');
+        if (response.ok) setTelephonyStatus(await response.json());
+      } catch {
+        setTelephonyStatus(null);
       }
     };
     checkBackend();
@@ -68,11 +80,23 @@ export default function ChannelSimulator() {
       const ussdReports = ussdRes.ok ? await ussdRes.json() : [];
       const ivrReports = ivrRes.ok ? await ivrRes.json() : [];
       const combined = [...ussdReports, ...ivrReports]
-        .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
+        .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
         .slice(0, 10);
       setRecentReports(combined);
     } catch (error) {
       console.error('Failed to load recent reports:', error);
+    }
+  };
+
+  const loadIvrCalls = async () => {
+    try {
+      const response = await fetch('/api/telephony/calls');
+      if (response.ok) {
+        const data = await response.json();
+        setIvrCalls(data.calls || []);
+      }
+    } catch (error) {
+      console.error('Failed to load IVR calls:', error);
     }
   };
 
@@ -129,7 +153,8 @@ export default function ChannelSimulator() {
         }),
       });
       const data = await response.json();
-      setIvrMessages([{ role: 'system', text: data.message }]);
+      setIvrMessages([{ role: 'system', text: cleanIvrMessage(data.message) }]);
+      loadIvrCalls();
     } catch (error) {
       setIvrMessages([{ role: 'system', text: 'Error: Could not connect to backend' }]);
     } finally {
@@ -152,10 +177,11 @@ export default function ChannelSimulator() {
         }),
       });
       const data = await response.json();
-      setIvrMessages((msgs) => [...msgs, { role: 'system', text: data.message }]);
+      setIvrMessages((msgs) => [...msgs, { role: 'system', text: cleanIvrMessage(data.message) }]);
       if (data.action === 'end') {
         setIvrMessages((msgs) => [...msgs, { role: 'system', text: '[Call ended]' }]);
         setIvrSession(null);
+        loadIvrCalls();
         if (data.report) {
           loadChannelStats();
           loadRecentReports();
@@ -168,9 +194,21 @@ export default function ChannelSimulator() {
     }
   };
 
-  const resetIvr = () => {
+  const resetIvr = async () => {
+    if (ivrSession) {
+      try {
+        await fetch('/api/ivr/hangup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ session_id: ivrSession }),
+        });
+      } catch (error) {
+        console.error('Failed to end IVR session:', error);
+      }
+    }
     setIvrSession(null);
     setIvrMessages([]);
+    loadIvrCalls();
   };
 
   const StatCard = ({ icon: Icon, title, value, subtitle, color }) => (
@@ -254,8 +292,41 @@ python -m uvicorn backend.app.main:app --reload --port 8000
 
       {backendStatus === 'online' && (
         <Alert severity="success" style={{ marginBottom: 24 }}>
-          <CheckCircle size={18} /> <strong>Backend Connected</strong> — Ready for testing
+          <CheckCircle size={18} /> <strong>Backend Connected</strong>
+          {' — '}
+          {backendHealth?.database_writable
+            ? 'Database reads and writes are available'
+            : 'Database write access needs attention'}
         </Alert>
+      )}
+
+      {telephonyStatus && (
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: 12,
+          marginBottom: 24,
+        }}>
+          {[
+            ['IVR keypad simulator', 'Available', 'Browser-only simulation'],
+            ['Africa\'s Talking', telephonyStatus.configured ? 'Configured' : 'Credentials pending', telephonyStatus.configured ? 'Webhook integration configured' : 'Real calls require account credentials'],
+            ['Text-to-speech',
+              telephonyStatus.text_to_speech_configured
+                ? (telephonyStatus.text_to_speech_live_verified ? 'Live verified' : 'Configured — live test pending')
+                : 'Pending',
+              'Africa\'s Talking voice instructions'],
+            ['Speech recognition', 'Not configured', 'DTMF keypad fallback remains available'],
+            ['Database writes', backendHealth?.database_writable ? 'Working' : 'Unavailable', backendHealth?.database_writable ? 'Reports and IVR sessions persist' : 'Check database permissions'],
+          ].map(([title, status, detail]) => (
+            <Card key={title} style={{ padding: 16 }}>
+              <strong style={{ display: 'block', marginBottom: 6 }}>{title}</strong>
+              <Badge variant={status === 'Available' || status === 'Configured' || status === 'Enabled' || status === 'Working' ? 'success' : 'warning'}>
+                {status}
+              </Badge>
+              <p className="text-muted" style={{ margin: '8px 0 0', fontSize: 13 }}>{detail}</p>
+            </Card>
+          ))}
+        </div>
       )}
 
       {/* Stats Grid */}
@@ -349,7 +420,7 @@ python -m uvicorn backend.app.main:app --reload --port 8000
       </div>
 
       {/* Simulator Content */}
-      <div style={{ display: 'grid', gridTemplateColumns: recentReports.length > 0 ? '2fr 1fr' : '1fr', gap: 24 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: (recentReports.length > 0 || ivrCalls.length > 0) ? '2fr 1fr' : '1fr', gap: 24 }}>
         <div>
           {channel === 'ussd' && (
             <Card style={{ padding: 24 }}>
@@ -502,7 +573,7 @@ python -m uvicorn backend.app.main:app --reload --port 8000
             <Card style={{ padding: 24 }}>
               <h2 style={{ marginTop: 0, marginBottom: 8 }}>IVR Simulator</h2>
               <p className="text-muted" style={{ marginBottom: 24 }}>
-                Simulate calling the FloraGuard hotline
+                Browser keypad simulation only — not a real telephone connection
               </p>
 
               {!ivrSession && (
@@ -603,7 +674,7 @@ python -m uvicorn backend.app.main:app --reload --port 8000
                       gap: 12,
                       marginBottom: 16,
                     }}>
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, '*', 0, '#'].map((key) => (
+                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 0].map((key) => (
                         <button
                           key={key}
                           onClick={() => sendIvrDigit(String(key))}
@@ -662,9 +733,40 @@ python -m uvicorn backend.app.main:app --reload --port 8000
           )}
         </div>
 
-        {/* Recent Reports Sidebar */}
-        {recentReports.length > 0 && (
+        {/* Call and report activity sidebar */}
+        {(ivrCalls.length > 0 || recentReports.length > 0) && (
           <Card style={{ padding: 20, maxHeight: 600, overflowY: 'auto' }}>
+            {ivrCalls.length > 0 && (
+              <>
+                <h3 style={{ marginTop: 0, marginBottom: 16, fontSize: 16 }}>IVR Call History</h3>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 12, marginBottom: 20 }}>
+                  {ivrCalls.slice(0, 8).map((call) => (
+                    <div
+                      key={call.session_id}
+                      style={{
+                        padding: 12,
+                        background: 'var(--color-bg)',
+                        borderRadius: 10,
+                        borderLeft: `3px solid ${call.source === 'africastalking' ? 'var(--risk-medium)' : 'var(--color-accent)'}`,
+                      }}
+                    >
+                      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
+                        <Badge variant={call.source === 'africastalking' ? 'warning' : 'default'} style={{ fontSize: 11 }}>
+                          {call.source === 'africastalking' ? 'Real telephone' : 'Simulator'}
+                        </Badge>
+                        <Badge variant={call.status === 'active' ? 'info' : 'default'} style={{ fontSize: 11 }}>
+                          {call.status}
+                        </Badge>
+                      </div>
+                      <div style={{ fontSize: 12, color: 'var(--color-text-muted)' }}>
+                        {call.caller_number ? `${call.caller_number} • ` : ''}
+                        {call.language || 'Language not selected'} • {new Date(call.updated_at).toLocaleTimeString()}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
             <h3 style={{ marginTop: 0, marginBottom: 16, fontSize: 16 }}>Recent Activity</h3>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               {recentReports.map((report) => (
@@ -694,7 +796,7 @@ python -m uvicorn backend.app.main:app --reload --port 8000
                     {report.reported_problem?.replace(/_/g, ' ') || 'Unknown'}
                   </div>
                   <div style={{ color: 'var(--color-text-muted)', fontSize: 12 }}>
-                    {report.area} • {new Date(report.created_at).toLocaleTimeString()}
+                    {report.area} • {new Date(report.timestamp).toLocaleTimeString()}
                   </div>
                 </div>
               ))}

@@ -170,30 +170,93 @@ export default function CheckRoses() {
           hidden
           aria-label={t('grower.checkRoses.uploadButton')}
         />
-        {state === 'idle' && <Card
-          className={`fg-upload-area${isDragging ? ' is-dragging' : ''}`}
-          onClick={() => inputRef.current?.click()}
-          keyboardInteractive={false}
-          role="group"
-          onDragEnter={(event) => { event.preventDefault(); setIsDragging(true); }}
-          onDragOver={(event) => event.preventDefault()}
-          onDragLeave={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setIsDragging(false);
-          }}
-          onDrop={(event) => {
-            event.preventDefault();
-            setIsDragging(false);
-            selectFile(event.dataTransfer.files?.[0]);
-          }}
-        >
-          <span className="fg-upload-icon"><Camera size={28} /></span>
-          <h2>{t('grower.checkRoses.uploadTitle')}</h2>
-          <p>{t('grower.checkRoses.uploadDragDrop')}</p>
-          <Button onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
-            <ImagePlus size={18} />{t('grower.checkRoses.uploadButton')}
-          </Button>
-          <small>{t('grower.checkRoses.uploadFileSizeHint')}</small>
-        </Card>}
+        {state === 'idle' && <>
+          {/* Sample Photos Gallery for Demo */}
+          <Card className="fg-sample-gallery">
+            <h3 style={{ fontSize: '0.95rem', fontWeight: 600, marginBottom: '0.75rem', color: '#059669' }}>
+              📸 Try with sample photos (for demo)
+            </h3>
+            <div style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))',
+              gap: '0.75rem',
+              marginBottom: '1rem'
+            }}>
+              <button
+                type="button"
+                onClick={async () => {
+                  const response = await fetch('/sample_photos/powdery_mildew_1.jpg');
+                  const blob = await response.blob();
+                  const file = new File([blob], 'powdery_mildew_sample.jpg', { type: 'image/jpeg' });
+                  selectFile(file);
+                }}
+                style={{
+                  padding: '0.5rem',
+                  border: '2px solid #d1fae5',
+                  borderRadius: '8px',
+                  background: 'white',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  textAlign: 'center',
+                  fontSize: '0.85rem'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.borderColor = '#059669';
+                  e.currentTarget.style.transform = 'translateY(-2px)';
+                  e.currentTarget.style.boxShadow = '0 4px 12px rgba(5,150,105,0.15)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.borderColor = '#d1fae5';
+                  e.currentTarget.style.transform = 'translateY(0)';
+                  e.currentTarget.style.boxShadow = 'none';
+                }}
+              >
+                <div style={{
+                  width: '100%',
+                  aspectRatio: '1',
+                  background: '#f0fdf4',
+                  borderRadius: '6px',
+                  marginBottom: '0.5rem',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  fontSize: '2rem'
+                }}>
+                  🌿
+                </div>
+                <div style={{ fontWeight: 500, color: '#059669' }}>Powdery Mildew</div>
+                <div style={{ fontSize: '0.75rem', color: '#6b7280', marginTop: '0.25rem' }}>Sample photo</div>
+              </button>
+            </div>
+            <p style={{ fontSize: '0.8rem', color: '#6b7280', textAlign: 'center', margin: 0 }}>
+              Click a sample above or upload your own photo below
+            </p>
+          </Card>
+          <Card
+            className={`fg-upload-area${isDragging ? ' is-dragging' : ''}`}
+            onClick={() => inputRef.current?.click()}
+            keyboardInteractive={false}
+            role="group"
+            onDragEnter={(event) => { event.preventDefault(); setIsDragging(true); }}
+            onDragOver={(event) => event.preventDefault()}
+            onDragLeave={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setIsDragging(false);
+            }}
+            onDrop={(event) => {
+              event.preventDefault();
+              setIsDragging(false);
+              selectFile(event.dataTransfer.files?.[0]);
+            }}
+          >
+            <span className="fg-upload-icon"><Camera size={28} /></span>
+            <h2>{t('grower.checkRoses.uploadTitle')}</h2>
+            <p>{t('grower.checkRoses.uploadDragDrop')}</p>
+            <Button onClick={(event) => { event.stopPropagation(); inputRef.current?.click(); }}>
+              <ImagePlus size={18} />{t('grower.checkRoses.uploadButton')}
+            </Button>
+            <small>{t('grower.checkRoses.uploadFileSizeHint')}</small>
+          </Card>
+        </>}
 
         {state === 'preview' && <Card className="fg-preview-card">
           <div className="fg-preview-frame"><img src={preview} alt={t('aria.photoPreview')} /></div>
