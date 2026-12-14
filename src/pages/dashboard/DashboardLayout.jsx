@@ -12,6 +12,7 @@ import {
   Map,
   Settings,
   Sprout,
+  BookOpen,
 } from 'lucide-react';
 import Header from '../../components/Header.jsx';
 import { Brand } from '../../components/Header.jsx';
@@ -22,6 +23,7 @@ const links = [
   ['/dashboard', 'nav.overview', LayoutDashboard, true],
   ['/dashboard/check', 'nav.checkRose', Camera],
   ['/dashboard/recovery', 'nav.recovery', Sprout],
+  ['/dashboard/diseases', 'nav.diseaseLibrary', BookOpen],
   ['/dashboard/reports', 'nav.myReports', FileText],
   ['/dashboard/map', 'nav.map', Map],
   ['/dashboard/channels', 'Channels (USSD/IVR)', Leaf],

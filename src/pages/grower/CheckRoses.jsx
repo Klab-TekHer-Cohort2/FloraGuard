@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Camera, ImagePlus, Lightbulb, RotateCcw, Trash2, Upload } from 'lucide-react';
 import { LOW_CONFIDENCE_THRESHOLD, PROBLEM_TRANSLATION_KEYS } from '../../config.js';
 import { getAIStatus, queueReportOffline, submitReport } from '../../api.js';
+import { DISEASE_LIBRARY, LABEL_TO_LIBRARY } from '../../data/diseaseLibrary.js';
+import DiseaseAdviceCard from '../../components/DiseaseAdviceCard.jsx';
 import { useOffline } from '../../hooks/useOffline.js';
 import { useTranslation } from '../../i18n/useTranslation.js';
 import { useToast } from '../../components/ToastProvider.jsx';
@@ -235,6 +237,12 @@ export default function CheckRoses() {
             ? <div className="fg-confidence"><SeverityMeter value={result.confidence} label={t('grower.checkRoses.confidence')} ariaLabel={t('aria.confidenceMeter', { value: result.confidence })} /></div>
             : <p className="text-muted">{t('grower.checkRoses.confidenceUnavailable')}</p>}
           {result.riskReasons?.length > 0 && <><h3>{t('grower.checkRoses.advice')}</h3><ul>{result.riskReasons.map((item, index) => <li key={`${index}-${item}`}>{item}</li>)}</ul></>}
+          {hasPrediction && DISEASE_LIBRARY[LABEL_TO_LIBRARY[result.problem]] && (
+            <DiseaseAdviceCard
+              entry={DISEASE_LIBRARY[LABEL_TO_LIBRARY[result.problem]]}
+              initialExpanded={false}
+            />
+          )}
           <p className="text-muted">{t('grower.checkRoses.disclaimer')}</p>
           <div className="fg-result-actions">
             {!result.submitted && <Button loading={submitting} onClick={share}>{t(isOffline ? 'grower.checkRoses.offlineQueueButton' : 'grower.checkRoses.submitToMap')}</Button>}

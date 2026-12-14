@@ -4,7 +4,7 @@
     "name": "FloraGuard",
     "tagline": "Spot rose problems early.",
     "disclaimer": "FloraGuard gives guidance. Confirm serious cases with an agronomist.",
-    "demoData": "Demo data — not real",
+    "demoData": "Demo data â€” not real",
     "demoDataDismiss": "Dismiss"
   },
   "nav": {
@@ -22,7 +22,8 @@
     "profileSettings": "Profile & settings",
     "settings": "Settings",
     "switchRole": "Switch role",
-    "logoAlt": "FloraGuard logo — go to home"
+    "logoAlt": "FloraGuard logo â€” go to home",
+    "diseaseLibrary": "Disease library"
   },
   "header": {
     "languageSwitcher": "Change language",
@@ -35,10 +36,10 @@
   },
   "offline": {
     "banner": "You are offline. Changes will sync when you reconnect.",
-    "savedToQueue": "Saved — will send when back online."
+    "savedToQueue": "Saved â€” will send when back online."
   },
   "common": {
-    "loading": "Loading…",
+    "loading": "Loadingâ€¦",
     "error": "Something went wrong.",
     "retry": "Try again",
     "dismiss": "Dismiss",
@@ -117,7 +118,7 @@
       "subheadline": "Submit a photo report. Follow area-level risk updates.",
       "getStarted": "Get started",
       "howItWorks": "How it works",
-      "logoAlt": "FloraGuard — rose and shield emblem"
+      "logoAlt": "FloraGuard â€” rose and shield emblem"
     },
     "chooseRole": {
       "title": "Who are you?",
@@ -208,7 +209,7 @@
       "monitoringNote": "Community outlook",
       "checkSubtitle": "Submit a photo report about a rose concern.",
       "communityUpdates": "Community updates",
-      "areaRiskLoading": "Checking area risk…",
+      "areaRiskLoading": "Checking area riskâ€¦",
       "checkButton": "Check my roses",
       "recentAlerts": "Recent alerts",
       "noAlerts": "No alerts right now",
@@ -223,27 +224,27 @@
       "uploadInstruction": "Photograph a leaf, bud or stem that looks wrong.",
       "uploadButton": "Choose photo",
       "uploadDragDrop": "or drag and drop here",
-      "uploadFileSizeHint": "Max 10 MB · JPG or PNG",
+      "uploadFileSizeHint": "Max 10 MB Â· JPG or PNG",
       "uploadAccept": "image/*",
       "replacePhoto": "Replace photo",
       "retake": "Retake photo",
       "removePhoto": "Remove photo",
       "analyse": "Analyze & submit report",
-      "analysing": "Checking your roses…",
+      "analysing": "Checking your rosesâ€¦",
       "analysingSubtitle": "This takes a few seconds.",
       "resultTitle": "Here is what we found",
-      "lowConfidenceTitle": "Not sure — please ask an expert",
+      "lowConfidenceTitle": "Not sure â€” please ask an expert",
       "lowConfidenceMessage": "The photo was hard to analyse. Show it to a local agronomist.",
       "lowConfidenceSuggestion": "No diagnosis was confirmed.",
       "confidence": "AI confidence",
-      "predictionLabel": "AI prediction — not an expert-confirmed diagnosis",
+      "predictionLabel": "AI prediction â€” not an expert-confirmed diagnosis",
       "noConfirmedDiagnosis": "No disease diagnosis is confirmed",
       "confidenceUnavailable": "Confidence unavailable.",
       "advice": "Area risk factors",
       "submitToMap": "Submit report",
       "submitSuccess": "Report saved to FloraGuard.",
       "submitError": "Could not submit report. Please try again.",
-      "offlineAnalysisTitle": "Offline — no diagnosis yet",
+      "offlineAnalysisTitle": "Offline â€” no diagnosis yet",
       "offlineAnalysisMessage": "Connect to FloraGuard to analyze this photo. You can save the report now for upload when your connection returns.",
       "offlineQueueButton": "Save report for upload",
       "checkAnother": "Check another photo",
@@ -267,7 +268,7 @@
       "offlinePreviewButton": "Continue with offline report",
       "submittingWithoutAI": "Submitting your report; no AI diagnosis is available.",
       "submittingWhenAIUnknown": "Submitting your photo report; AI availability is unconfirmed.",
-      "preparingOfflineReport": "Preparing your offline report…",
+      "preparingOfflineReport": "Preparing your offline reportâ€¦",
       "disclaimer": "FloraGuard gives guidance. Confirm serious cases with an agronomist.",
       "ariaUploadArea": "Photo upload area. Tap to select a photo.",
       "ariaImagePreview": "Selected photo preview",
@@ -293,11 +294,11 @@
       "popupUnverifiedConcern": "Community reports include an unverified concern.",
       "popupLastUpdate": "Last report",
       "popupWeather": "Weather",
-      "popupTemp": "{{temp}}°C",
+      "popupTemp": "{{temp}}Â°C",
       "popupHumidity": "{{humidity}}% humidity",
-      "loading": "Loading map…",
+      "loading": "Loading mapâ€¦",
       "ariaMapContainer": "Community risk map",
-      "ariaZonePolygon": "{{name}} — {{riskLevel}}",
+      "ariaZonePolygon": "{{name}} â€” {{riskLevel}}",
       "noData": "Map data not available.",
       "zoomIn": "Zoom in",
       "zoomOut": "Zoom out"
@@ -345,8 +346,8 @@
       "weatherTitle": "Weather observations",
       "weatherSubtitle": "Latest available readings by area",
       "weatherDetails": "Weather insights",
-      "loadingKPIs": "Loading summary…",
-      "loadingChart": "Loading chart…"
+      "loadingKPIs": "Loading summaryâ€¦",
+      "loadingChart": "Loading chartâ€¦"
     },
     "map": {
       "title": "Area map",
@@ -374,7 +375,7 @@
       "legendHigh": "High risk",
       "legendUnknown": "Unknown",
       "ariaMapContainer": "Dashboard area risk map",
-      "ariaZonePolygon": "{{name}} — {{riskLevel}}",
+      "ariaZonePolygon": "{{name}} â€” {{riskLevel}}",
       "emptyTitle": "No area data available",
       "emptyMessage": "Community locations and risk indicators will appear when the backend has area data.",
       "noFilteredAreas": "No areas match these filters.",
@@ -390,7 +391,7 @@
       "filterRisk": "Area risk",
       "columnReport": "Report",
       "reviewReadOnly": "Review status is not provided by the connected API. Unconfirmed disease labels are hidden; review actions are not connected.",
-      "search": "Search reports…",
+      "search": "Search reportsâ€¦",
       "filterProblem": "Problem",
       "filterSeverity": "Severity",
       "filterZone": "Zone",
@@ -559,7 +560,7 @@
   },
   "toast": {
     "reportShared": "Report shared with the community.",
-    "reportSaved": "Saved — will send when back online.",
+    "reportSaved": "Saved â€” will send when back online.",
     "settingsSaved": "Settings saved.",
     "markedRead": "Alert marked as read.",
     "allMarkedRead": "All alerts marked as read.",
@@ -618,7 +619,7 @@
     },
     "list": {
       "title": "My recovery cases",
-      "subtitle": "Follow one affected plant or branch every 3–7 days.",
+      "subtitle": "Follow one affected plant or branch every 3â€“7 days.",
       "startCase": "Start recovery case",
       "deviceOnlyTitle": "Saved on this device only",
       "deviceOnlyMessage": "Your case codes and owner delete keys are stored in this browser's local storage. Clearing browser data removes them from this list.",
@@ -643,13 +644,13 @@
       "photoRequired": "Please select a photo first.",
       "problemLabel": "Confirmed rose problem",
       "problemHint": "Select the issue you or an agronomist observed on this plant.",
-      "zonePrivacyHint": "Coarse zone only — never include farm names or GPS coordinates.",
+      "zonePrivacyHint": "Coarse zone only â€” never include farm names or GPS coordinates.",
       "submitButton": "Start tracking case",
       "createSuccess": "Recovery case {{code}} started."
     },
     "checkin": {
       "formTitle": "Add follow-up check-in",
-      "formSubtitle": "Recommended every 3–7 days on the same plant or branch.",
+      "formSubtitle": "Recommended every 3â€“7 days on the same plant or branch.",
       "photoLabel": "Follow-up photo",
       "newSpotsQuestion": "Did new spots or fresh symptoms appear?",
       "infectedPartsRemoved": "Were infected leaves or buds pruned and disposed?",
@@ -673,8 +674,8 @@
       "nextCheckTitle": "Next check-in",
       "recoveredTitle": "Recovery criteria met",
       "recoveredSubtitle": "Three consecutive check-ins showed low visible damage and no new spots.",
-      "checkOverdue": "Check-in is due — take a follow-up photo when convenient.",
-      "checkWindowNote": "Recommended every 3–7 days under similar daylight.",
+      "checkOverdue": "Check-in is due â€” take a follow-up photo when convenient.",
+      "checkWindowNote": "Recommended every 3â€“7 days under similar daylight.",
       "trendTitle": "Visible damage over time",
       "trendSubtitle": "Percentage of visible plant pixels showing symptoms at each check-in.",
       "chartAria": "Line chart of visible symptom percentage across check-ins",
@@ -728,11 +729,27 @@
         "IMPROVING": "Improving",
         "STABLE": "Stable",
         "WORSENING": "Worsening",
-        "UNKNOWN": "Unknown — assessment unavailable"
+        "UNKNOWN": "Unknown â€” assessment unavailable"
       },
-      "possiblyResolved": "Two consecutive healthy check-ins — possibly resolved (confirm with an agronomist; this is not a confirmed recovery).",
-      "expertReview": "Two consecutive check-ins could not be assessed — expert review recommended.",
+      "possiblyResolved": "Two consecutive healthy check-ins â€” possibly resolved (confirm with an agronomist; this is not a confirmed recovery).",
+      "expertReview": "Two consecutive check-ins could not be assessed â€” expert review recommended.",
       "pending": "Add another check-in to compare against the previous assessment."
     }
+  },
+  "diseaseLibrary": {
+    "workspace": "Agronomist reference",
+    "title": "Rose disease and pest library",
+    "subtitle": "Reference guide for the 7 AI-detected rose problem classes. Confirm any diagnosis with a qualified agronomist.",
+    "disclaimer": "These are general guidance notes compiled from agricultural extension sources. Do not apply chemicals without reading the label and confirming local registration. For serious problems, consult a qualified agronomist.",
+    "referenceTitle": "Disease and pest reference",
+    "symptoms": "Visible symptoms",
+    "howToConfirm": "How to confirm",
+    "conditions": "Conditions that favour this problem",
+    "immediateActions": "Immediate management actions",
+    "prevention": "Prevention",
+    "whenToCall": "When to contact an agronomist",
+    "photoCredit": "Reference photographs:",
+    "photoCreditDetail": "Mendeley Rose Leaf Disease Dataset v3 (CC BY 4.0) — MD Hasan Ahmad. These are reference images only and are not diagnostic outputs.",
+    "adviceSources": "Advice sources: UC IPM Rose Guide, University of Maryland Extension, RHS, CABI."
   }
 }

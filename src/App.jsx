@@ -51,6 +51,7 @@ const Reports = lazy(() => import('./pages/dashboard/Reports.jsx'));
 const DashboardAlerts = lazy(() => import('./pages/dashboard/DashboardAlerts.jsx'));
 const Settings = lazy(() => import('./pages/dashboard/Settings.jsx'));
 const ChannelSimulator = lazy(() => import('./pages/dashboard/ChannelSimulator.jsx'));
+const DiseaseLibrary = lazy(() => import('./pages/dashboard/DiseaseLibrary.jsx'));
 const WeatherInsights = lazy(() => import('./pages/dashboard/WeatherInsights.jsx'));
 const AboutPage = lazy(() => import('./pages/AboutPage.jsx'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage.jsx'));
@@ -143,6 +144,7 @@ export default function App() {
                   <Route path="reports" element={<Reports />} />
                   <Route path="alerts" element={<DashboardAlerts />} />
                   <Route path="channels" element={<ChannelSimulator />} />
+                  <Route path="diseases" element={<DiseaseLibrary />} />
                   <Route path="weather" element={<WeatherInsights />} />
                   <Route path="settings" element={<Settings />} />
                 </Route>
