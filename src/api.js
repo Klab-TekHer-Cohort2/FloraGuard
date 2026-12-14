@@ -97,7 +97,7 @@ function normalizeReport(report) {
   const problem = problemForInterface(report);
   const reviewStatus = report.review_status || report.status || 'unavailable';
   const imageUrl = report.image_url
-    ? new URL(report.image_url, new URL(API_BASE_URL, globalThis.location.origin)).href
+    ? (() => { try { return new URL(report.image_url, globalThis.location?.origin ?? 'http://localhost:8000').href; } catch { return report.image_url; } })()
     : null;
   return {
     id: report.id,
@@ -201,13 +201,9 @@ async function deleteQueuedReport(id) {
  * @returns {Promise<{ id, problem, severity, confidence, advice }>}
  */
 export async function submitReport(_photo) {
-  console.log('[api] submitReport called');
   const form = new FormData();
   form.append('image', _photo, 'rose.jpg');
-  const report = await requestJson('/reports', {
-    method: 'POST',
-    body: form,
-  });
+  const report = await requestJson('/reports', { method: 'POST', body: form });
   return normalizeReport(report);
 }
 

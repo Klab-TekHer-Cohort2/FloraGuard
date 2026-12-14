@@ -158,8 +158,10 @@ def create_app(
 
     @app.get("/", tags=["Health"], summary="Backend service information")
     def root(request: Request):
-        accept = request.headers.get("accept", "")
-        if index_html.is_file() and "text/html" in accept:
+        # Always serve the SPA for browser navigation (including hard-refresh,
+        # back/forward, and direct URL entry). Fall back to JSON only when
+        # dist/index.html is not built yet (dev-only scenario).
+        if index_html.is_file():
             return FileResponse(index_html)
         return {
             "project": "FloraGuard",
