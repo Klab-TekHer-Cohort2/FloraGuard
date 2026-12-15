@@ -543,6 +543,91 @@ def create_app(
     def get_recovery_summary():
         return recovery_service.get_summary()
 
+    # ── TTS endpoint ──────────────────────────────────────────────────────────
+    # Serves audio for the IVR voice conversation panel.
+    # English: uses pyttsx3 (Windows SAPI / macOS NSS / Linux espeak).
+    # Kinyarwanda: returns {"available": false} until Kinya-Flex is configured.
+    #
+    # To enable Kinya-Flex TTS:
+    #   1. Install: pip install torch torchaudio librosa soundfile
+    #              pip install git+https://github.com/c4ir-rw/ac-ai-models.git#subdirectory=DeepKIN-AgAI
+    #   2. Download model weights from https://huggingface.co/C4IR-RW/kinya-flex-tts
+    #      and set FLORAGUARD_KINYA_TTS_MODEL=/path/to/kinya_flex_tts_base_trained.pt
+    #   3. Restart the backend — the endpoint will serve audio/wav for rw requests.
+    # ─────────────────────────────────────────────────────────────────────────
+    import os as _os, io as _io, tempfile as _tempfile
+    from pydantic import BaseModel as _BM
+
+    class _TTSRequest(_BM):
+        text: str
+        lang: str = "en"
+
+    kinya_tts_model_path = _os.getenv("FLORAGUARD_KINYA_TTS_MODEL", "")
+    _kinya_tts = None
+    if kinya_tts_model_path:
+        try:
+            import torch as _torch
+            import torchaudio as _torchaudio
+            from deepkin.data.kinya_norm import text_to_sequence as _t2s
+            from deepkin.models.flex_tts import FlexKinyaTTS as _FKTTS
+            from deepkin.modules.tts_commons import intersperse as _intersperse
+            _device = _torch.device("cpu")
+            _kinya_tts = _FKTTS.from_pretrained(_device, kinya_tts_model_path)
+            _kinya_tts.eval()
+            logger.info("Kinya-Flex TTS loaded from %s", kinya_tts_model_path)
+        except Exception as _e:
+            logger.warning("Kinya-Flex TTS could not be loaded: %s", _e)
+            _kinya_tts = None
+
+    @app.post("/api/tts", tags=["TTS"], summary="Text-to-speech audio endpoint")
+    async def tts_endpoint(req: _TTSRequest):
+        from fastapi.responses import Response
+        text = (req.text or "").strip()
+        if not text:
+            raise HTTPException(status_code=422, detail="text is required")
+
+        if req.lang == "rw":
+            if _kinya_tts is None:
+                return {"available": False,
+                        "reason": "Kinya-Flex TTS not configured. Set FLORAGUARD_KINYA_TTS_MODEL."}
+            try:
+                import torch as _torch, torchaudio as _torchaudio, io as _io
+                from deepkin.data.kinya_norm import text_to_sequence as _t2s
+                from deepkin.modules.tts_commons import intersperse as _intersperse
+                seq = _intersperse(_t2s(text, norm=True), 0)
+                audio_data = _kinya_tts(seq, 0)  # speaker_id=0 (Female 1)
+                buf = _io.BytesIO()
+                _torchaudio.save(buf, audio_data, 24000, format="wav")
+                return Response(content=buf.getvalue(), media_type="audio/wav")
+            except Exception as exc:
+                logger.error("Kinya-Flex inference failed: %s", exc)
+                return {"available": False, "reason": str(exc)}
+
+        # English — pyttsx3
+        try:
+            import pyttsx3 as _p3, wave as _wave
+            with _tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tf:
+                tmp = tf.name
+            engine = _p3.init()
+            # Pick an English voice explicitly
+            voices = engine.getProperty("voices")
+            en_voice = next((v for v in voices if "english" in (v.name or "").lower()), None)
+            if en_voice:
+                engine.setProperty("voice", en_voice.id)
+            engine.setProperty("rate", 160)
+            engine.save_to_file(text, tmp)
+            engine.runAndWait()
+            with open(tmp, "rb") as f:
+                wav_bytes = f.read()
+            _os.unlink(tmp)
+            if len(wav_bytes) < 44:
+                raise ValueError("empty wav output")
+            return Response(content=wav_bytes, media_type="audio/wav")
+        except Exception as exc:
+            logger.warning("pyttsx3 TTS failed: %s", exc)
+            # Fall back to JSON — frontend will use browser SpeechSynthesis
+            return {"available": False, "reason": str(exc)}
+
     if index_html.is_file():
         assets_dir = dist_dir / "assets"
         if assets_dir.is_dir():
