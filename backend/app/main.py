@@ -1,16 +1,23 @@
 from datetime import datetime, timedelta, timezone
 import logging
+import mimetypes
+import re
 import secrets
 import hashlib
+import sqlite3
+from uuid import uuid4
 from html import escape
 from pathlib import Path
-from typing import Literal
+from typing import Any, Literal
 from contextlib import asynccontextmanager
+from collections import defaultdict, deque
 
 from fastapi import (
+    Depends,
     FastAPI,
     File,
     Form,
+    Header,
     HTTPException,
     Query,
     Request,
@@ -19,7 +26,7 @@ from fastapi import (
     Response,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse
 from starlette.concurrency import run_in_threadpool
 
 from .channels import handle_ivr, handle_ussd
@@ -29,13 +36,21 @@ from .predictor import Predictor
 from .services import utc_now
 from .schemas import (
     AlertResponse,
+    FarmerRegisterRequest,
     IVRHangupRequest,
     IVRRequest,
+    LoginRequest,
+    LoginResponse,
     ReportResponse,
+    ReportReviewRequest,
     RiskResponse,
+    ReviewerCreateRequest,
+    ReviewerStatusRequest,
     USSDRequest,
+    UserSummary,
 )
 from .services import ReportService
+from .security import hash_password, hash_session_token, new_session_token, verify_password
 from .weather import OpenMeteoWeather
 
 logger = logging.getLogger("floraguard.api")
@@ -48,6 +63,19 @@ IMAGE_TYPES = {
         lambda data: len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP",
     ),
 }
+USERNAME_PATTERN = re.compile(r"^[A-Za-z0-9._-]{3,64}$")
+
+
+def _redact_unconfirmed_channel_report(payload: dict[str, Any]) -> dict[str, Any]:
+    report = payload.get("report")
+    if not isinstance(report, dict) or report.get("review_status") == "confirmed":
+        return payload
+    redacted = dict(payload)
+    redacted_report = dict(report)
+    for field in ("predicted_problem", "reported_problem", "problem"):
+        redacted_report[field] = None
+    redacted["report"] = redacted_report
+    return redacted
 
 
 def _telephony_fallback_xml(message: str) -> str:
@@ -67,6 +95,25 @@ def create_app(
     config = settings or Settings.from_env()
     database = Database(config.database_path)
     database.initialize()
+    if bool(config.bootstrap_admin_username) != bool(config.bootstrap_admin_password):
+        raise ValueError(
+            "Set both FLORAGUARD_ADMIN_USERNAME and FLORAGUARD_ADMIN_PASSWORD to bootstrap the administrator."
+        )
+    if config.bootstrap_admin_username and config.bootstrap_admin_password:
+        bootstrap_username = config.bootstrap_admin_username.strip()
+        if not USERNAME_PATTERN.fullmatch(bootstrap_username):
+            raise ValueError(
+                "FLORAGUARD_ADMIN_USERNAME must be 3-64 characters using letters, numbers, '.', '_' or '-'."
+            )
+        if len(config.bootstrap_admin_password) < 12:
+            raise ValueError("FLORAGUARD_ADMIN_PASSWORD must contain at least 12 characters.")
+        password_salt, password_hash = hash_password(config.bootstrap_admin_password)
+        database.ensure_bootstrap_admin(
+            bootstrap_username,
+            password_salt,
+            password_hash,
+            utc_now().isoformat(),
+        )
     config.upload_dir.mkdir(parents=True, exist_ok=True)
     predictor = Predictor(config, predict_function=predictor_function)
     weather = weather_service or OpenMeteoWeather(config.weather_timeout_seconds)
@@ -122,10 +169,139 @@ def create_app(
     app.add_middleware(
         CORSMiddleware,
         allow_origins=list(config.cors_origins),
-        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
         allow_headers=["*"],
     )
-    app.mount("/uploads", StaticFiles(directory=str(config.upload_dir)), name="uploads")
+
+    @app.middleware("http")
+    async def request_monitoring(request: Request, call_next):
+        request_id = request.headers.get("X-Request-ID") or str(uuid4())
+        if config.require_https and request.url.scheme != "https":
+            response = Response(
+                status_code=426,
+                content='{"detail":"HTTPS is required."}',
+                media_type="application/json",
+                headers={
+                    "X-Request-ID": request_id,
+                    "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+                },
+            )
+            return response
+        response = await call_next(request)
+        response.headers["X-Request-ID"] = request_id
+        if config.require_https:
+            response.headers["Strict-Transport-Security"] = (
+                "max-age=31536000; includeSubDomains"
+            )
+        return response
+
+    rate_windows: dict[str, deque[datetime]] = defaultdict(deque)
+
+    @app.middleware("http")
+    async def production_rate_limiter(request: Request, call_next):
+        path = request.url.path
+        sensitive = (
+            path.startswith("/api/auth/login")
+            or path.startswith("/api/auth/register")
+            or path.startswith("/api/reports")
+            or path.startswith("/api/telephony/africastalking")
+        )
+        if sensitive:
+            limit = 20 if path.startswith("/api/auth/") else 60
+            window_seconds = 60
+            now = utc_now()
+            segment = path.split("/")[2] if len(path.split("/")) > 2 else path
+            key = f"{request.client.host if request.client else 'unknown'}:{segment}"
+            window = rate_windows[key]
+            cutoff = now - timedelta(seconds=window_seconds)
+            while window and window[0] < cutoff:
+                window.popleft()
+            if len(window) >= limit:
+                return Response(
+                    status_code=429,
+                    content='{"detail":"Too many requests. Please wait before retrying."}',
+                    media_type="application/json",
+                    headers={"Retry-After": str(window_seconds)},
+                )
+            window.append(now)
+        return await call_next(request)
+
+    @app.middleware("http")
+    async def prevent_private_api_caching(request: Request, call_next):
+        response = await call_next(request)
+        if (
+            request.url.path.startswith(("/api/reports", "/api/auth"))
+            or request.url.path == "/api/telephony/calls"
+        ):
+            response.headers["Cache-Control"] = "private, no-store"
+            response.headers["Vary"] = "Authorization"
+        return response
+
+    def authenticated_user(
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any]:
+        if not authorization:
+            raise HTTPException(
+                status_code=401,
+                detail="Sign in to access report review data.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        scheme, _, token = authorization.partition(" ")
+        if scheme.lower() != "bearer" or not token.strip():
+            raise HTTPException(
+                status_code=401,
+                detail="A valid bearer token is required.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        user = database.get_session_user(
+            hash_session_token(token.strip()), utc_now().isoformat()
+        )
+        if not user:
+            raise HTTPException(
+                status_code=401,
+                detail="Your session has expired. Sign in again.",
+                headers={"WWW-Authenticate": "Bearer"},
+            )
+        return user
+
+    def optional_authenticated_user(
+        authorization: str | None = Header(default=None),
+    ) -> dict[str, Any] | None:
+        if authorization is None:
+            return None
+        return authenticated_user(authorization)
+
+    def reviewer_user(user: dict[str, Any] = Depends(authenticated_user)) -> dict[str, Any]:
+        if user["role"] not in {"admin", "reviewer"}:
+            raise HTTPException(status_code=403, detail="Reviewer access is required.")
+        return user
+
+    def admin_user(user: dict[str, Any] = Depends(authenticated_user)) -> dict[str, Any]:
+        if user["role"] != "admin":
+            raise HTTPException(status_code=403, detail="Administrator access is required.")
+        return user
+
+    def issue_session(user: dict[str, Any]) -> dict[str, Any]:
+        token = new_session_token()
+        created_at = utc_now()
+        expires_at = created_at + timedelta(hours=12)
+        database.create_auth_session(
+            hash_session_token(token),
+            user["id"],
+            created_at.isoformat(),
+            expires_at.isoformat(),
+        )
+        return {
+            "access_token": token,
+            "expires_at": expires_at.isoformat(),
+            "user": {
+                "id": user["id"],
+                "username": user["username"],
+                "role": user["role"],
+                "created_at": user["created_at"],
+                "is_active": bool(user.get("is_active", True)),
+            },
+        }
 
     @app.get("/", tags=["Health"], summary="Backend service information")
     def root():
@@ -176,6 +352,95 @@ def create_app(
             ) else "pending_credentials",
         }
 
+    @app.post("/api/auth/login", response_model=LoginResponse, tags=["Authentication"])
+    def login(payload: LoginRequest):
+        user = database.get_user_by_username(payload.username.strip())
+        if not user or not user.get("is_active", True) or not verify_password(
+            payload.password, user["password_salt"], user["password_hash"]
+        ):
+            raise HTTPException(status_code=401, detail="Invalid username or password.")
+        return issue_session(user)
+
+    @app.post(
+        "/api/auth/register",
+        response_model=LoginResponse,
+        status_code=status.HTTP_201_CREATED,
+        tags=["Authentication"],
+        summary="Register a farmer account",
+    )
+    def register_farmer(payload: FarmerRegisterRequest):
+        password_salt, password_hash = hash_password(payload.password)
+        try:
+            user = database.create_user(
+                payload.username.strip(),
+                password_salt,
+                password_hash,
+                "farmer",
+                utc_now().isoformat(),
+            )
+        except sqlite3.IntegrityError as exc:
+            raise HTTPException(
+                status_code=409, detail="A user with that username already exists."
+            ) from exc
+        return issue_session(user)
+
+    @app.get("/api/auth/me", response_model=UserSummary, tags=["Authentication"])
+    def current_user(user: dict[str, Any] = Depends(authenticated_user)):
+        return user
+
+    @app.post("/api/auth/logout", status_code=status.HTTP_204_NO_CONTENT, tags=["Authentication"])
+    def logout(
+        authorization: str = Header(),
+        user: dict[str, Any] = Depends(authenticated_user),
+    ):
+        _, _, token = authorization.partition(" ")
+        database.delete_auth_session(hash_session_token(token.strip()))
+        return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+    @app.post("/api/auth/reviewers", response_model=UserSummary, status_code=201, tags=["Authentication"])
+    def create_reviewer(
+        payload: ReviewerCreateRequest,
+        _admin: dict[str, Any] = Depends(admin_user),
+    ):
+        salt, password_hash = hash_password(payload.password)
+        try:
+            return database.create_user(
+                payload.username.strip(),
+                salt,
+                password_hash,
+                "reviewer",
+                utc_now().isoformat(),
+            )
+        except sqlite3.IntegrityError as exc:
+            raise HTTPException(
+                status_code=409, detail="A user with that username already exists."
+            ) from exc
+
+    @app.get(
+        "/api/auth/reviewers",
+        response_model=list[UserSummary],
+        tags=["Authentication"],
+        summary="List reviewer accounts",
+    )
+    def list_reviewers(_admin: dict[str, Any] = Depends(admin_user)):
+        return database.list_reviewers()
+
+    @app.patch(
+        "/api/auth/reviewers/{reviewer_id}",
+        response_model=UserSummary,
+        tags=["Authentication"],
+        summary="Activate or deactivate a reviewer account",
+    )
+    def set_reviewer_status(
+        reviewer_id: int,
+        payload: ReviewerStatusRequest,
+        _admin: dict[str, Any] = Depends(admin_user),
+    ):
+        reviewer = database.set_reviewer_active(reviewer_id, payload.is_active)
+        if reviewer is None:
+            raise HTTPException(status_code=404, detail="Reviewer account not found.")
+        return reviewer
+
     @app.post(
         "/api/reports",
         response_model=ReportResponse,
@@ -194,6 +459,10 @@ def create_app(
         longitude: float | None = Form(default=None, ge=-180, le=180),
         area: str | None = Form(default=None, max_length=100),
         timestamp: str | None = Form(default=None, max_length=40),
+        submission_key: str | None = Header(
+            default=None, alias="Idempotency-Key", min_length=16, max_length=128
+        ),
+        user: dict[str, Any] | None = Depends(optional_authenticated_user),
     ):
         if (latitude is None) != (longitude is None):
             raise HTTPException(
@@ -219,6 +488,31 @@ def create_app(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Image content does not match its declared image type.",
             )
+        owner_user_id = user["id"] if user and user["role"] == "farmer" else None
+        submission_key_hash = (
+            hashlib.sha256(submission_key.encode("utf-8")).hexdigest()
+            if submission_key
+            else None
+        )
+        submission_fingerprint = None
+        if submission_key_hash:
+            submission_metadata = (
+                f"{latitude}|{longitude}|{area or ''}|{timestamp or ''}"
+            ).encode("utf-8")
+            submission_fingerprint = hashlib.sha256(
+                content + b"\0" + submission_metadata
+            ).hexdigest()
+            existing = database.get_report_by_submission_key_hash(submission_key_hash)
+            if existing:
+                if (
+                    existing.get("owner_user_id") != owner_user_id
+                    or existing.get("submission_fingerprint") != submission_fingerprint
+                ):
+                    raise HTTPException(
+                        status_code=409,
+                        detail="This idempotency key was already used for a different submission.",
+                    )
+                return existing
         file_path = config.upload_dir / f"{secrets.token_hex(16)}{extension}"
         try:
             file_path.write_bytes(content)
@@ -229,7 +523,27 @@ def create_app(
                 longitude,
                 area,
                 timestamp,
+                owner_user_id,
+                submission_key_hash,
+                submission_fingerprint,
             )
+        except sqlite3.IntegrityError as exc:
+            existing = (
+                database.get_report_by_submission_key_hash(submission_key_hash)
+                if submission_key_hash
+                else None
+            )
+            if (
+                existing
+                and existing.get("owner_user_id") == owner_user_id
+                and existing.get("submission_fingerprint") == submission_fingerprint
+            ):
+                return existing
+            file_path.unlink(missing_ok=True)
+            raise HTTPException(
+                status_code=409,
+                detail="This idempotency key was already used for a different submission.",
+            ) from exc
         except ValueError as exc:
             file_path.unlink(missing_ok=True)
             raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -251,8 +565,23 @@ def create_app(
         area: str | None = Query(default=None, max_length=100),
         input_channel: Literal["SMARTPHONE", "USSD", "IVR"] | None = None,
         limit: int = Query(default=100, ge=1, le=500),
+        _reviewer: dict[str, Any] = Depends(reviewer_user),
     ):
         return database.list_reports(area=area, input_channel=input_channel, limit=limit)
+
+    @app.get(
+        "/api/reports/mine",
+        response_model=list[ReportResponse],
+        tags=["Reports"],
+        summary="List reports submitted by the signed-in farmer",
+    )
+    def list_my_reports(
+        limit: int = Query(default=100, ge=1, le=500),
+        farmer: dict[str, Any] = Depends(authenticated_user),
+    ):
+        if farmer["role"] != "farmer":
+            raise HTTPException(status_code=403, detail="Farmer access is required.")
+        return database.list_reports(limit=limit, owner_user_id=farmer["id"])
 
     @app.get(
         "/api/reports/{report_id}",
@@ -260,10 +589,77 @@ def create_app(
         tags=["Reports"],
         summary="Get one report",
     )
-    def get_report(report_id: int):
+    def get_report(
+        report_id: int,
+        user: dict[str, Any] = Depends(authenticated_user),
+    ):
         report = database.get_report(report_id)
         if not report:
             raise HTTPException(status_code=404, detail="Report not found.")
+        if user["role"] == "farmer" and report.get("owner_user_id") != user["id"]:
+            raise HTTPException(status_code=404, detail="Report not found.")
+        if user["role"] not in {"admin", "reviewer", "farmer"}:
+            raise HTTPException(status_code=403, detail="Report access is required.")
+        return report
+
+    @app.get(
+        "/api/reports/{report_id}/image",
+        tags=["Reports"],
+        summary="Retrieve an uploaded report image",
+    )
+    def get_report_image(
+        report_id: int,
+        user: dict[str, Any] = Depends(authenticated_user),
+    ):
+        report = database.get_report(report_id)
+        if not report or not report.get("image_path"):
+            raise HTTPException(status_code=404, detail="Report image not found.")
+        if user["role"] == "farmer" and report.get("owner_user_id") != user["id"]:
+            raise HTTPException(status_code=404, detail="Report image not found.")
+        if user["role"] not in {"admin", "reviewer", "farmer"}:
+            raise HTTPException(status_code=403, detail="Report access is required.")
+        upload_root = config.upload_dir.resolve()
+        image_path = Path(report["image_path"]).resolve()
+        try:
+            image_path.relative_to(upload_root)
+        except ValueError as exc:
+            logger.error("Report %s image path escaped the upload directory.", report_id)
+            raise HTTPException(status_code=404, detail="Report image not found.") from exc
+        if not image_path.is_file():
+            raise HTTPException(status_code=404, detail="Report image not found.")
+        media_type = mimetypes.guess_type(image_path.name)[0] or "application/octet-stream"
+        return FileResponse(
+            image_path,
+            media_type=media_type,
+            headers={"Cache-Control": "private, no-store", "Vary": "Authorization"},
+        )
+
+    @app.patch(
+        "/api/reports/{report_id}/review",
+        response_model=ReportResponse,
+        tags=["Reports"],
+        summary="Confirm or dismiss a report",
+    )
+    def review_report(
+        report_id: int,
+        payload: ReportReviewRequest,
+        reviewer: dict[str, Any] = Depends(reviewer_user),
+    ):
+        report, changed = database.review_report(
+            report_id,
+            payload.review_status,
+            reviewer["id"],
+            utc_now().isoformat(),
+        )
+        if report is None:
+            raise HTTPException(status_code=404, detail="Report not found.")
+        if changed and payload.review_status == "confirmed":
+            report = report_service.recalculate_reviewed_report(report)
+        elif changed:
+            report_service.recalculate_area_alerts(report["area"])
+            report = database.get_report(report_id)
+            if report is None:
+                raise HTTPException(status_code=404, detail="Report not found.")
         return report
 
     @app.get(
@@ -273,11 +669,13 @@ def create_app(
         description="Returns only configured area aggregates, rounded centroids, counts, and risk. No report or farm identifiers are returned.",
     )
     def map_reports():
-        reports = database.list_reports(limit=5000)
+        reports = database.list_reports(limit=5000, review_status="confirmed")
         recent_cutoff = (
             datetime.now(timezone.utc) - timedelta(days=config.risk_window_days)
         ).isoformat()
-        recent_reports = database.recent_reports(None, recent_cutoff)
+        recent_reports = database.recent_reports(
+            None, recent_cutoff, review_status="confirmed"
+        )
         areas = []
         for area in config.areas:
             area_reports = [report for report in reports if report["area"] == area]
@@ -364,11 +762,13 @@ def create_app(
     @app.post("/api/ussd", tags=["USSD"], summary="Process a provider-independent USSD callback")
     def ussd_callback(payload: USSDRequest, request: Request):
         try:
-            return handle_ussd(
-                payload.model_dump(),
-                request.app.state.settings,
-                request.app.state.database,
-                request.app.state.report_service,
+            return _redact_unconfirmed_channel_report(
+                handle_ussd(
+                    payload.model_dump(),
+                    request.app.state.settings,
+                    request.app.state.database,
+                    request.app.state.report_service,
+                )
             )
         except ValueError as exc:
             logger.warning(f"USSD validation error: {exc}")
@@ -383,11 +783,13 @@ def create_app(
     @app.post("/api/ivr", tags=["IVR"], summary="Process one provider-independent IVR keypad event")
     def ivr_callback(payload: IVRRequest, request: Request):
         try:
-            return handle_ivr(
-                payload.model_dump(),
-                request.app.state.settings,
-                request.app.state.database,
-                request.app.state.report_service,
+            return _redact_unconfirmed_channel_report(
+                handle_ivr(
+                    payload.model_dump(),
+                    request.app.state.settings,
+                    request.app.state.database,
+                    request.app.state.report_service,
+                )
             )
         except ValueError as exc:
             logger.warning(f"IVR validation error: {exc}")
@@ -458,7 +860,11 @@ def create_app(
         }
 
     @app.get("/api/telephony/calls", tags=["Telephony"], summary="List real and simulated IVR calls")
-    def telephony_calls(request: Request, limit: int = Query(default=100, ge=1, le=500)):
+    def telephony_calls(
+        request: Request,
+        limit: int = Query(default=100, ge=1, le=500),
+        _reviewer: dict[str, Any] = Depends(reviewer_user),
+    ):
         database = request.app.state.database
         calls = database.list_ivr_sessions(limit=limit)
         interactions = database.list_ivr_interactions(limit=500)

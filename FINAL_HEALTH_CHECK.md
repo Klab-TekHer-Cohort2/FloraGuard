@@ -1,7 +1,14 @@
-# FloraGuard - Final System Health Check
+# FloraGuard - Historical System Health Check
 
 **Date**: November 23, 2026  
-**Status**: ✅ **PRODUCTION READY - NOTHING NEEDS FIXING**
+**Status**: Superseded; not a current readiness assessment.
+
+> This report records an earlier presentation/demo state. Its production-readiness
+> verdict, test counts, model metrics, and runtime status are historical claims and
+> are not verified for the current checkout. Use
+> [FloraGuard_Final_Readiness_Report.md](./FloraGuard_Final_Readiness_Report.md)
+> for the current assessment, which states that production deployment is not yet
+> ready and lists the remaining blockers.
 
 ---
 

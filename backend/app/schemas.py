@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 
 class ReportResponse(BaseModel):
@@ -25,8 +25,61 @@ class ReportResponse(BaseModel):
     risk_reasons: list[str]
     alert_generated: bool
     is_sample: bool
+    review_status: Literal["pending", "confirmed", "dismissed"]
+    reviewed_at: str | None
+    reviewed_by: str | None
 
     model_config = ConfigDict(from_attributes=True)
+
+    @model_validator(mode="after")
+    def hide_unconfirmed_disease_labels(self):
+        if self.review_status != "confirmed":
+            self.predicted_problem = None
+            self.reported_problem = None
+            self.problem = None
+        return self
+
+
+class UserSummary(BaseModel):
+    id: int
+    username: str
+    role: Literal["admin", "reviewer", "farmer"]
+    created_at: str
+    is_active: bool = True
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=64)
+    password: str = Field(min_length=1, max_length=256)
+
+
+class LoginResponse(BaseModel):
+    access_token: str
+    token_type: Literal["bearer"] = "bearer"
+    expires_at: str
+    user: UserSummary
+
+
+class ReviewerCreateRequest(BaseModel):
+    username: str = Field(
+        min_length=3, max_length=64, pattern=r"^[A-Za-z0-9._-]+$"
+    )
+    password: str = Field(min_length=12, max_length=256)
+
+
+class FarmerRegisterRequest(BaseModel):
+    username: str = Field(
+        min_length=3, max_length=64, pattern=r"^[A-Za-z0-9._-]+$"
+    )
+    password: str = Field(min_length=12, max_length=256)
+
+
+class ReviewerStatusRequest(BaseModel):
+    is_active: bool
+
+
+class ReportReviewRequest(BaseModel):
+    review_status: Literal["confirmed", "dismissed"]
 
 
 class AlertResponse(BaseModel):

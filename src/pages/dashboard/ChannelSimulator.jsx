@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Phone, Smartphone, AlertCircle, CheckCircle, Activity, BarChart3 } from 'lucide-react';
+import { getChannelReports, getIvrCalls } from '../../api.js';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import Alert from '../../components/Alert.jsx';
@@ -51,21 +52,18 @@ export default function ChannelSimulator() {
 
   const loadChannelStats = async () => {
     try {
-      const response = await fetch('/api/reports');
-      if (response.ok) {
-        const reports = await response.json();
-        const ussdCount = reports.filter(r => r.input_channel === 'USSD').length;
-        const ivrCount = reports.filter(r => r.input_channel === 'IVR').length;
-        const smartphoneCount = reports.filter(r => r.input_channel === 'SMARTPHONE').length;
-        const total = reports.length;
-        setChannelStats({
-          ussd: ussdCount,
-          ivr: ivrCount,
-          smartphone: smartphoneCount,
-          total,
-          basicPhonePercent: total > 0 ? Math.round(((ussdCount + ivrCount) / total) * 100) : 0,
-        });
-      }
+      const reports = await getChannelReports();
+      const ussdCount = reports.filter(r => r.input_channel === 'USSD').length;
+      const ivrCount = reports.filter(r => r.input_channel === 'IVR').length;
+      const smartphoneCount = reports.filter(r => r.input_channel === 'SMARTPHONE').length;
+      const total = reports.length;
+      setChannelStats({
+        ussd: ussdCount,
+        ivr: ivrCount,
+        smartphone: smartphoneCount,
+        total,
+        basicPhonePercent: total > 0 ? Math.round(((ussdCount + ivrCount) / total) * 100) : 0,
+      });
     } catch (error) {
       console.error('Failed to load channel stats:', error);
     }
@@ -73,12 +71,10 @@ export default function ChannelSimulator() {
 
   const loadRecentReports = async () => {
     try {
-      const [ussdRes, ivrRes] = await Promise.all([
-        fetch('/api/reports?input_channel=USSD&limit=5'),
-        fetch('/api/reports?input_channel=IVR&limit=5'),
+      const [ussdReports, ivrReports] = await Promise.all([
+        getChannelReports('?input_channel=USSD&limit=5'),
+        getChannelReports('?input_channel=IVR&limit=5'),
       ]);
-      const ussdReports = ussdRes.ok ? await ussdRes.json() : [];
-      const ivrReports = ivrRes.ok ? await ivrRes.json() : [];
       const combined = [...ussdReports, ...ivrReports]
         .sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp))
         .slice(0, 10);
@@ -90,11 +86,8 @@ export default function ChannelSimulator() {
 
   const loadIvrCalls = async () => {
     try {
-      const response = await fetch('/api/telephony/calls');
-      if (response.ok) {
-        const data = await response.json();
-        setIvrCalls(data.calls || []);
-      }
+      const data = await getIvrCalls();
+      setIvrCalls(data.calls || []);
     } catch (error) {
       console.error('Failed to load IVR calls:', error);
     }

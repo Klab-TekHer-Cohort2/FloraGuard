@@ -1,12 +1,13 @@
 # 🌹 FloraGuard - AI-Powered Rose Disease Detection Platform
 
-[![AI Status](https://img.shields.io/badge/AI-Operational-brightgreen)]()
-[![Tests](https://img.shields.io/badge/tests-42%2F42%20passing-brightgreen)]()
-[![Model Accuracy](https://img.shields.io/badge/accuracy-87.8%25-blue)]()
+[![AI Status](https://img.shields.io/badge/AI-disabled%20by%20default-lightgrey)]()
+[![Backend Tests](https://img.shields.io/badge/backend%20tests-63%20passing-brightgreen)]()
 [![Python](https://img.shields.io/badge/python-3.11-blue)]()
 [![React](https://img.shields.io/badge/react-18.3-blue)]()
 
 **FloraGuard** is an intelligent multi-channel platform that helps Rwandan rose farmers detect and manage crop diseases early using AI-powered image recognition, accessible via smartphone, USSD, and IVR.
+
+> **Readiness note:** AI inference is disabled by default. The checked-in evaluation artifact records 87.8% accuracy on 254 test images, but that result has not been independently reproduced in this audit and is not evidence of field accuracy. This project has not been validated for production deployment.
 
 ---
 
@@ -30,6 +31,8 @@ py -3.11 -m venv venv311
 .\venv311\Scripts\Activate.ps1
 pip install -r requirements.txt
 pip install fastapi uvicorn python-multipart python-dotenv httpx
+Copy-Item backend\.env.example backend\.env
+# Set FLORAGUARD_ADMIN_USERNAME and FLORAGUARD_ADMIN_PASSWORD in backend\.env
 python -m uvicorn backend.app.main:app --reload --port 8000
 
 # Linux/Mac:
@@ -37,6 +40,8 @@ python3.11 -m venv venv311
 source venv311/bin/activate
 pip install -r requirements.txt
 pip install fastapi uvicorn python-multipart python-dotenv httpx
+cp backend/.env.example backend/.env
+# Set FLORAGUARD_ADMIN_USERNAME and FLORAGUARD_ADMIN_PASSWORD in backend/.env
 python -m uvicorn backend.app.main:app --reload --port 8000
 
 # 3. Start Frontend (new terminal)
@@ -56,10 +61,11 @@ npm run dev
 curl -X POST "http://localhost:8000/api/reports" \
   -F "image=@sample_photos/powdery_mildew_1.jpg"
 
-# Expected response:
+# A new report starts pending; disease labels are hidden until reviewer confirmation:
 # {
 #   "ai_status": "available",
-#   "predicted_problem": "powdery_mildew",
+#   "review_status": "pending",
+#   "predicted_problem": null,
 #   "confidence": 0.8843,
 #   "severity": "high"
 # }
@@ -69,16 +75,18 @@ curl -X POST "http://localhost:8000/api/reports" \
 
 ## 🌟 Features
 
+### 📲 Native Mobile App
+- **Android-first Expo / React Native app**: See [`mobile/README.md`](mobile/README.md) for setup, API configuration, and build instructions.
+- The mobile client uses the existing FastAPI backend; it does not embed the website or add a second backend.
+
 ### ✅ Multi-Channel Access
 - **📱 Smartphone PWA**: Progressive Web App with offline support
 - **📞 USSD**: Text-based interface for feature phones (`*XXX#`)
 - **🎤 IVR**: Voice-based navigation in Kinyarwanda/English/French
 
 ### ✅ AI-Powered Diagnosis
-- **87.8% accuracy** on 254 test images (93.5% when confident)
-- Detects 7 diseases: Black spot, Downy mildew, Powdery mildew, Spider mite, Thrips, Grey mould, plus Healthy
-- Real-time image analysis (< 3 seconds)
-- Confidence scores and uncertainty flagging
+- The optional predictor supports seven disease classes plus Healthy, confidence scores, and uncertainty handling.
+- The backend reports AI as unavailable unless an approved predictor is configured and `FLORAGUARD_AI_ENABLED=true`.
 
 ### ✅ Farmer-Friendly Design
 - Multilingual support (Kinyarwanda, English, French)
@@ -92,16 +100,21 @@ curl -X POST "http://localhost:8000/api/reports" \
 - Treatment recommendations
 - Historical tracking
 - Area-based outbreak monitoring
+- Persistent report review: authorized reviewers confirm or dismiss reports; only confirmed reports contribute disease labels and area risk.
+- Mobile reports display the backend-managed review status.
+
+### Report review access
+
+Set `FLORAGUARD_ADMIN_USERNAME` and `FLORAGUARD_ADMIN_PASSWORD` in `backend/.env` before starting the API. The password must be at least 12 characters. An administrator can create, list, activate, and deactivate reviewer accounts from Dashboard → Settings; sign in on the Reports page to confirm or dismiss reports. Report reads and image retrieval require a reviewer/admin bearer session; uploaded images are no longer served from a public static path. Report submission remains available without a farmer account, so the submitting person cannot later view that report unless they use an authorized reviewer/admin account.
 
 ---
 
 ## 📊 AI Model Performance
 
-### Overall Metrics
-- **Test Accuracy**: 87.8%
-- **Confident Predictions**: 93.5% accuracy
-- **Uncertain Rate**: 15% (better than wrong diagnosis)
-- **Training Dataset**: 848 images (347 train, 247 validation, 254 test)
+### Recorded Evaluation Artifact
+- `models/floraguard_v2_evaluation.json` records **87.8% accuracy** on 254 test images.
+- The model and metrics are not independently reproduced or field-validated by this readiness check.
+- Recorded split counts: 347 train, 247 validation, and 254 test images.
 
 ### Per-Class Performance
 
@@ -182,11 +195,11 @@ FloraGuard/
 │   │   ├── config.py          # Configuration management
 │   │   ├── predictor.py       # AI prediction wrapper
 │   │   └── database.py        # Database models
-│   ├── tests/                 # 42 tests (all passing)
-│   ├── uploads/               # Uploaded farmer photos
+│   ├── tests/                 # Backend API, migration, and risk tests
+│   └── data/uploads/          # Private uploaded images (runtime, ignored)
 │   └── .env                   # Environment configuration
 ├── models/                    # Trained AI models
-│   ├── floraguard_v2.keras    # Active model (87.8% accuracy) ⭐
+│   ├── floraguard_v2.keras    # Model artifact (AI disabled by default)
 │   ├── floraguard_v2_metadata.json
 │   └── active_model.json      # Points to active model
 ├── src/                       # React frontend source
@@ -195,6 +208,9 @@ FloraGuard/
 │   ├── contexts/              # State management
 │   ├── services/              # API service layer
 │   └── i18n/                  # Translations (kin/en/fr)
+├── mobile/                    # Native Expo / React Native app
+│   ├── src/app/               # Welcome, grower tabs, reports, monitoring, alerts, IVR and settings
+│   └── README.md              # Mobile setup, backend configuration and build guide
 ├── data/                      # Dataset structure
 │   └── rose/
 │       └── user_submitted/    # Farmer-uploaded photos
@@ -218,29 +234,20 @@ FloraGuard/
 ### Backend Environment (.env)
 
 ```env
-# AI Configuration
-FLORAGUARD_AI_ENABLED=true
-FLORAGUARD_PREDICTOR=predictor:predict_image
-FLORAGUARD_UPLOAD_DIR=data/rose/user_submitted
-
-# Server
-HOST=0.0.0.0
-PORT=8000
-
-# Database
-DATABASE_URL=sqlite:///./floraguard.db
-
-# API Keys (optional)
-WEATHER_API_KEY=your-api-key
-USSD_API_KEY=your-ussd-key
-IVR_API_KEY=your-ivr-key
+# Use the supported variable names from backend/.env.example.
+FLORAGUARD_AI_ENABLED=false
+FLORAGUARD_DATABASE_PATH=backend/data/floraguard.db
+FLORAGUARD_UPLOAD_DIR=backend/data/uploads
+FLORAGUARD_CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
+FLORAGUARD_ADMIN_USERNAME=
+FLORAGUARD_ADMIN_PASSWORD=
 ```
 
 ### Frontend Configuration (.env)
 
 ```env
-VITE_API_URL=http://localhost:8000
-VITE_ENVIRONMENT=development
+# Optional. By default, Vite uses its /api development proxy.
+VITE_API_BASE_URL=
 ```
 
 ---
@@ -251,12 +258,14 @@ VITE_ENVIRONMENT=development
 
 ```http
 POST   /api/reports              # Submit photo for diagnosis
-GET    /api/reports              # List all reports
-GET    /api/reports/{id}         # Get specific report
+GET    /api/reports              # List reports (reviewer/admin bearer token required)
+GET    /api/reports/{id}         # Get report (reviewer/admin bearer token required)
+GET    /api/reports/{id}/image   # Get protected report image (reviewer/admin bearer token required)
+PATCH  /api/reports/{id}/review  # Confirm/dismiss (reviewer/admin bearer token required)
 POST   /api/ussd                 # USSD session handler
 POST   /api/ivr                  # IVR session handler
 GET    /api/alerts               # Active disease alerts
-GET    /health                   # Health check
+GET    /api/health               # Health check
 GET    /docs                     # Interactive API documentation
 ```
 
@@ -276,7 +285,7 @@ curl -X POST "http://localhost:8000/api/reports" \
 {
   "id": 1,
   "input_channel": "SMARTPHONE",
-  "image_url": "/uploads/abc123.jpg",
+  "image_url": "/api/reports/1/image",
   "image_available": true,
   "ai_status": "available",
   "predicted_problem": "powdery_mildew",
@@ -304,7 +313,7 @@ source venv311/bin/activate     # Linux/Mac
 # Run pytest
 python -m pytest backend/tests -v
 
-# Expected: 42/42 tests passing ✅
+# Expected: 63 backend tests passing (latest verified run)
 ```
 
 ### Test Categories
@@ -366,13 +375,13 @@ git push heroku main
 ## 📈 Roadmap
 
 ### Phase 1 (Completed) ✅
-- [x] AI model training (87.8% accuracy)
+- [x] Model evaluation artifact exists (not independently reproduced in this audit)
 - [x] Backend API with FastAPI
 - [x] React PWA frontend
 - [x] USSD/IVR simulators
 - [x] Multi-language support
 - [x] Photo upload and diagnosis
-- [x] 42/42 tests passing
+- [x] 62 backend tests passing at the time of this update
 
 ### Phase 2 (Q1 2027)
 - [ ] Real USSD integration (MTN/Airtel)
@@ -509,10 +518,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - **Lines of Code**: ~15,000+
 - **Components**: 18 React components
 - **API Endpoints**: 10+ endpoints
-- **Tests**: 42 (100% passing)
+- **Backend tests**: 63 passing in the latest verified run
 - **Languages**: 3 (Kinyarwanda, English, French)
 - **Supported Diseases**: 7 + healthy
-- **Model Accuracy**: 87.8%
+- **Recorded model evaluation**: 87.8% on 254 test images (not independently reproduced here)
 - **Training Images**: 848
 - **Test Images**: 254
 
@@ -546,8 +555,8 @@ See **[PRESENTATION_TALKING_POINTS.md](./PRESENTATION_TALKING_POINTS.md)** for:
 **Built with ❤️ for Rwanda's Rose Farmers**
 
 [![GitHub](https://img.shields.io/badge/GitHub-FloraGuard-blue?logo=github)](https://github.com/Klab-TekHer-Cohort2/FloraGuard)
-[![AI Status](https://img.shields.io/badge/AI-87.8%25%20Accurate-brightgreen)]()
-[![Tests](https://img.shields.io/badge/tests-42%2F42%20passing-brightgreen)]()
+[![AI Status](https://img.shields.io/badge/AI-disabled%20by%20default-lightgrey)]()
+[![Backend Tests](https://img.shields.io/badge/backend%20tests-63%20passing-brightgreen)]()
 
 **🌹 Protecting Rwanda's Roses, One Diagnosis at a Time 🌹**
 

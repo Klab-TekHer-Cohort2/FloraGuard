@@ -66,6 +66,12 @@ class Settings:
     ivr_tts_enabled: bool = False
     africa_talking_voice_name: str | None = None
     ivr_tts_rw_language: str = "rw-RW"
+    bootstrap_admin_username: str | None = None
+    bootstrap_admin_password: str | None = None
+    database_url: str | None = None
+    log_level: str = "INFO"
+    require_https: bool = False
+    sentry_dsn: str | None = None
 
     @classmethod
     def from_env(cls) -> "Settings":
@@ -95,6 +101,16 @@ class Settings:
         if not 0 <= medium_threshold < high_threshold <= 100:
             raise ValueError(
                 "Risk score thresholds must satisfy 0 <= medium < high <= 100."
+            )
+        log_level = os.getenv("LOG_LEVEL", "INFO").strip().upper()
+        if log_level not in {"DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"}:
+            raise ValueError("LOG_LEVEL must be one of DEBUG, INFO, WARNING, ERROR, or CRITICAL.")
+        database_url = os.getenv("DATABASE_URL") or os.getenv("FLORAGUARD_DATABASE_URL")
+        if database_url and not database_url.startswith(("sqlite:", "sqlite://")):
+            raise ValueError(
+                "PostgreSQL is documented for production but this SQLite implementation "
+                "does not yet support DATABASE_URL. Use FLORAGUARD_DATABASE_PATH until "
+                "the PostgreSQL adapter is implemented."
             )
 
         return cls(
@@ -137,6 +153,12 @@ class Settings:
             ivr_tts_enabled=_environment_flag("FLORAGUARD_IVR_TTS_ENABLED"),
             africa_talking_voice_name=os.getenv("AFRICASTALKING_VOICE_NAME") or None,
             ivr_tts_rw_language=os.getenv("FLORAGUARD_IVR_RW_TTS_LANGUAGE", "rw-RW"),
+            bootstrap_admin_username=os.getenv("FLORAGUARD_ADMIN_USERNAME") or None,
+            bootstrap_admin_password=os.getenv("FLORAGUARD_ADMIN_PASSWORD") or None,
+            database_url=os.getenv("DATABASE_URL") or os.getenv("FLORAGUARD_DATABASE_URL") or None,
+            log_level=os.getenv("LOG_LEVEL", "INFO").strip().upper(),
+            require_https=_environment_flag("FLORAGUARD_REQUIRE_HTTPS"),
+            sentry_dsn=os.getenv("SENTRY_DSN") or None,
         )
 
     def coordinates_for_area(self, area: str | None) -> tuple[float, float] | None:

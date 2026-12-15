@@ -1,0 +1,48 @@
+{
+  "expo": {
+    "name": "FloraGuard",
+    "slug": "floraguard-mobile",
+    "scheme": "floraguard",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "plugins": [
+      "expo-router",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FloraGuard needs photo access so you can attach a rose image to a report.",
+          "cameraPermission": "FloraGuard uses the camera to photograph rose symptoms."
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "FloraGuard uses the microphone only when you start voice input.",
+          "speechRecognitionPermission": "FloraGuard uses speech recognition when you request voice input."
+        }
+      ]
+    ],
+    "ios": {
+      "bundleIdentifier": "org.klabtekher.floraguard",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "org.klabtekher.floraguard",
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -60,6 +60,8 @@ class RiskEngine:
         problem = current.get("reported_problem") or current.get("predicted_problem")
         relevant: list[dict[str, Any]] = []
         for report in recent_reports:
+            if report.get("review_status") != "confirmed":
+                continue
             report_problem = report.get("reported_problem") or report.get("predicted_problem")
             if not problem or problem == "uncertain" or report_problem != problem:
                 continue

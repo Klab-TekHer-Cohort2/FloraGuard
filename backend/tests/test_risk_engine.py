@@ -13,6 +13,7 @@ def report(channel="USSD", severity="medium", latitude=None, longitude=None):
         "longitude": longitude,
         "area": "Test Area",
         "timestamp": datetime.now(timezone.utc).isoformat(),
+        "review_status": "confirmed",
     }
 
 
@@ -92,3 +93,14 @@ def test_weather_conditions_change_area_risk_without_changing_report_severity():
     assert result["risk_level"] == "LOW"
     assert "Reported case severity contributes to the area risk." in result["reasons"]
     assert "Recent high humidity may favour this disease." in result["reasons"]
+
+
+def test_unconfirmed_reports_do_not_contribute_to_risk():
+    current = report()
+    unconfirmed = report()
+    unconfirmed["review_status"] = "pending"
+
+    result = evaluate(current, [current, unconfirmed])
+
+    assert result["risk_score"] == 6
+    assert result["risk_level"] == "LOW"

@@ -712,6 +712,7 @@ h1, h2, h3, h4, h5, h6 {
 .fg-status-pill.is-confirmed { background: var(--risk-low-tint); color: var(--risk-low); }
 .fg-status-pill.is-pending { background: var(--risk-medium-tint); color: var(--risk-medium-text); }
 .fg-status-pill.is-dismissed { background: var(--risk-high-tint); color: var(--risk-high); }
+.fg-report-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .fg-report-skeletons { display: grid; gap: 12px; }
 .fg-report-cards { display: none; gap: 11px; }
 .fg-report-card { display: grid; gap: 14px; }

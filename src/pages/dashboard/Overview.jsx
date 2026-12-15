@@ -23,8 +23,9 @@ import {
   YAxis,
 } from 'recharts';
 import { PROBLEM_TRANSLATION_KEYS } from '../../config.js';
-import { getAreaRisk, getReports } from '../../api.js';
+import { getAreaRisk, getReportImage, getReports } from '../../api.js';
 import { useAlerts } from '../../context/AlertContext.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 import { useTranslation } from '../../i18n/useTranslation.js';
 import Card from '../../components/Card.jsx';
 import RiskBadge from '../../components/RiskBadge.jsx';
@@ -44,8 +45,34 @@ function formatDate(value) {
   return Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString();
 }
 
+function ProtectedReportImage({ report }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => {
+    let active = true;
+    let objectUrl = '';
+    if (report.imageAvailable) {
+      getReportImage(report.id)
+        .then((blob) => {
+          if (active) {
+            objectUrl = URL.createObjectURL(blob);
+            setSrc(objectUrl);
+          }
+        })
+        .catch((error) => console.error('[Overview] Could not load protected report image', error));
+    }
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [report.id, report.imageAvailable]);
+  return src
+    ? <img className="fg-report-thumb" src={src} alt="" loading="lazy" />
+    : <span className="fg-report-thumb is-empty" aria-hidden="true"><FileImage size={19} /></span>;
+}
+
 export default function Overview() {
   const { t } = useTranslation();
+  const { user, loading: authLoading } = useAuth();
   const { unreadCount, loadError: alertsError, refreshAlerts } = useAlerts();
   const [reports, setReports] = useState(null);
   const [zones, setZones] = useState(null);
@@ -55,15 +82,20 @@ export default function Overview() {
 
   useEffect(() => {
     let active = true;
-    getReports().then((items) => {
-      if (active) {
-        setReports(items);
-        setReportsError(false);
-      }
-    }).catch((error) => {
-      console.error('[Overview] Could not load reports', error);
-      if (active) setReportsError(true);
-    });
+    if (!authLoading && (user?.role === 'admin' || user?.role === 'reviewer')) {
+      getReports().then((items) => {
+        if (active) {
+          setReports(items);
+          setReportsError(false);
+        }
+      }).catch((error) => {
+        console.error('[Overview] Could not load reports', error);
+        if (active) setReportsError(true);
+      });
+    } else if (!authLoading) {
+      setReports([]);
+      setReportsError(false);
+    }
     getAreaRisk().then((items) => {
       if (active) {
         setZones(items);
@@ -74,7 +106,7 @@ export default function Overview() {
       if (active) setRiskError(true);
     });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, user, authLoading]);
 
   const reportItems = useMemo(() => reports || [], [reports]);
   const zoneItems = zones || [];
@@ -136,6 +168,9 @@ export default function Overview() {
     </header>
 
     {hasSampleData && <div className="fg-demo-notice" role="note">{t('app.demoData')}</div>}
+    {!authLoading && !user && <Alert variant="warning" title={t('auth.signIn')}>
+      <Link to="/dashboard/reports">{t('dashboard.reports.reviewLoginNotice')}</Link>
+    </Alert>}
     {loadError && <Alert variant="error" title={t('errors.loadFailed')}>
       <Button size="sm" onClick={() => {
         setReportsError(false);
@@ -226,9 +261,7 @@ export default function Overview() {
             ? <div className="fg-activity-list">{recent.map((report) => {
               const confirmed = report.status === 'confirmed';
               return <article className="fg-activity-item" key={report.id}>
-                {report.imageAvailable && report.imageUrl
-                  ? <img className="fg-report-thumb" src={report.imageUrl} alt="" loading="lazy" />
-                  : <span className="fg-report-thumb is-empty" aria-hidden="true"><FileImage size={19} /></span>}
+                <ProtectedReportImage report={report} />
                 <div className="fg-activity-main">
                   <strong>{confirmed
                     ? t(PROBLEM_TRANSLATION_KEYS[report.problem] || 'common.unknown')

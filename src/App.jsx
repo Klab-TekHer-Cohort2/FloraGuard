@@ -27,6 +27,7 @@ import { Routes, Route } from 'react-router-dom';
 
 import { ThemeProvider } from './context/ThemeContext.jsx';
 import { RoleProvider } from './context/RoleContext.jsx';
+import { AuthProvider } from './context/AuthContext.jsx';
 import { AlertProvider, useAlerts } from './context/AlertContext.jsx';
 import { ToastProvider, useToast } from './components/ToastProvider.jsx';
 import OfflineBanner from './components/OfflineBanner.jsx';
@@ -40,6 +41,7 @@ const GrowerHome = lazy(() => import('./pages/grower/GrowerHome.jsx'));
 const CheckRoses = lazy(() => import('./pages/grower/CheckRoses.jsx'));
 const CommunityMap = lazy(() => import('./pages/grower/CommunityMap.jsx'));
 const GrowerAlerts = lazy(() => import('./pages/grower/GrowerAlerts.jsx'));
+const GrowerReports = lazy(() => import('./pages/grower/GrowerReports.jsx'));
 const DashboardLayout = lazy(() => import('./pages/dashboard/DashboardLayout.jsx'));
 const Overview = lazy(() => import('./pages/dashboard/Overview.jsx'));
 const MapView = lazy(() => import('./pages/dashboard/MapView.jsx'));
@@ -104,38 +106,41 @@ export default function App() {
   return (
     <ThemeProvider>
       <RoleProvider>
-        <AlertProvider>
-          <ToastProvider>
-            <OfflineBanner />
-            <QueuedReportSync />
-            <Suspense fallback={<PageLoader />}>
-              <Routes>
-                <Route path="/" element={<WelcomePage />} />
+        <AuthProvider>
+          <AlertProvider>
+            <ToastProvider>
+              <OfflineBanner />
+              <QueuedReportSync />
+              <Suspense fallback={<PageLoader />}>
+                <Routes>
+                  <Route path="/" element={<WelcomePage />} />
 
-                <Route path="/grower" element={<GrowerLayout />}>
-                  <Route index element={<GrowerHome />} />
-                  <Route path="check" element={<CheckRoses />} />
-                  <Route path="map" element={<CommunityMap />} />
-                  <Route path="alerts" element={<GrowerAlerts />} />
-                </Route>
+                  <Route path="/grower" element={<GrowerLayout />}>
+                    <Route index element={<GrowerHome />} />
+                    <Route path="check" element={<CheckRoses />} />
+                    <Route path="map" element={<CommunityMap />} />
+                    <Route path="alerts" element={<GrowerAlerts />} />
+                    <Route path="reports" element={<GrowerReports />} />
+                  </Route>
 
-                <Route path="/dashboard" element={<DashboardLayout />}>
-                  <Route index element={<Overview />} />
-                  <Route path="check" element={<CheckRoses />} />
-                  <Route path="map" element={<MapView />} />
-                  <Route path="reports" element={<Reports />} />
-                  <Route path="alerts" element={<DashboardAlerts />} />
-                  <Route path="channels" element={<ChannelSimulator />} />
-                  <Route path="weather" element={<WeatherInsights />} />
-                  <Route path="settings" element={<Settings />} />
-                </Route>
+                  <Route path="/dashboard" element={<DashboardLayout />}>
+                    <Route index element={<Overview />} />
+                    <Route path="check" element={<CheckRoses />} />
+                    <Route path="map" element={<MapView />} />
+                    <Route path="reports" element={<Reports />} />
+                    <Route path="alerts" element={<DashboardAlerts />} />
+                    <Route path="channels" element={<ChannelSimulator />} />
+                    <Route path="weather" element={<WeatherInsights />} />
+                    <Route path="settings" element={<Settings />} />
+                  </Route>
 
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
-            </Suspense>
-          </ToastProvider>
-        </AlertProvider>
+                  <Route path="/about" element={<AboutPage />} />
+                  <Route path="*" element={<NotFoundPage />} />
+                </Routes>
+              </Suspense>
+            </ToastProvider>
+          </AlertProvider>
+        </AuthProvider>
       </RoleProvider>
     </ThemeProvider>
   );

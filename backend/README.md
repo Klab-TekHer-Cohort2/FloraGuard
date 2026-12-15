@@ -1,6 +1,6 @@
 # FloraGuard backend
 
-This is the backend and prototype risk service for the FloraGuard rose-health PWA. It is a FastAPI application with SQLite storage, connected to the React app through its `src/api.js` client. The root AI predictor remains disabled unless `FLORAGUARD_AI_ENABLED=true` and a predictor is configured.
+This is the backend and prototype risk service for FloraGuard. It is a FastAPI application with SQLite storage, connected to the web and mobile clients through its existing API. Report review decisions, reviewer accounts, and sessions are persisted in the same database. The root AI predictor remains disabled unless `FLORAGUARD_AI_ENABLED=true` and a predictor is configured.
 
 ## What exists in the project
 
@@ -8,8 +8,8 @@ The project also includes a root-level AI/data pipeline. Its `predictor.py` expo
 
 ## Architecture
 
-- `app/main.py` — FastAPI application, multipart validation, API routes, CORS, and uploaded-image serving.
-- `app/database.py` — SQLite schema and repository operations for reports, weather observations, risk results, alerts, and IVR sessions.
+- `app/main.py` — FastAPI application, multipart validation, role-protected report/image routes, CORS, and API routes.
+- `app/database.py` — SQLite schema and repository operations for reports, reviewer accounts/sessions, weather observations, risk results, alerts, and IVR sessions.
 - `app/predictor.py` — validated adapter for the optional root `predictor.py`.
 - `app/weather.py` — Open-Meteo current weather client; missing coordinates or provider failures return unavailable values.
 - `app/risk_engine.py` — transparent rule-based, shared area/proximity risk score.
@@ -22,11 +22,33 @@ The project also includes a root-level AI/data pipeline. Its `predictor.py` expo
 
 | Channel | Problem source | `predicted_problem` | `reported_problem` | Confidence | Image |
 |---|---|---|---|---|---|
-| Smartphone | Member 1 model, when configured | AI output | `null` | Model output or `null` when unavailable | Required |
-| USSD | User menu selection | `null` | User observation | Always `null` | Not available |
-| IVR | User keypad selection | `null` | User observation | Always `null` | Not available |
+| Smartphone | Member 1 model, when configured | AI output, hidden until confirmed | `null` | Model output or `null` when unavailable | Required |
+| USSD | User menu selection | `null` | User observation, hidden until confirmed | Always `null` | Not available |
+| IVR | User keypad selection | `null` | User observation, hidden until confirmed | Always `null` | Not available |
 
-Every response includes `input_channel`, `ai_status`, and `is_sample` so consumers can preserve these distinctions. A missing model is reported as `uncertain` with a null confidence; the backend does not invent a prediction.
+Every report response includes `input_channel`, `ai_status`, `is_sample`, and review metadata so consumers can preserve these distinctions. A missing model is stored as uncertain with null confidence, but disease labels remain hidden until a reviewer confirms the report; the backend does not invent a prediction.
+
+## Persistent report review
+
+Reports are stored with `review_status` set to `pending`. Disease labels are withheld from API responses until a report is `confirmed`; dismissed and pending reports do not contribute to area risk or alerts. Confirming a report recalculates its area's risk from confirmed reports only and stores any resulting alert. Review decisions are durable across clients, refreshes, and backend restarts.
+
+On the first startup after upgrading, existing database reports receive the `pending` status; prior browser-only demo decisions are not imported.
+
+Report list/detail reads, uploaded-image retrieval, and IVR call history require an administrator or reviewer bearer session. These endpoints use `private, no-store` responses, and the PWA service worker does not cache them. Images are served only through `GET /api/reports/{id}/image`; there is no public `/uploads` mount. Report submission and USSD/IVR callbacks remain available without a farmer account. Public farmer registration is not implemented; anonymous submissions can only be viewed by authenticated reviewers/admins. Map aggregates and confirmed-report alerts remain shared community information.
+
+Configure both `FLORAGUARD_ADMIN_USERNAME` and `FLORAGUARD_ADMIN_PASSWORD` in `backend/.env` to create the initial administrator on startup. The username must be 3–64 letters, digits, dots, underscores, or hyphens; the password must be at least 12 characters. Keep credentials private and do not commit them. Bootstrap creates the administrator once; changing these environment values does not rotate an existing account's password. An administrator can create, list, deactivate, and reactivate reviewers from Settings. Deactivation revokes that reviewer's active sessions. Reviewer password reset is not implemented. Web and mobile reviewer clients use bearer authentication; the mobile client stores its token with Expo SecureStore.
+
+Authentication endpoints:
+
+- `POST /api/auth/login` — exchange username/password for an opaque bearer session token (12-hour expiry).
+- `GET /api/auth/me` — retrieve the current authenticated user.
+- `POST /api/auth/logout` — revoke the current token.
+- `POST /api/auth/reviewers` — administrator-only reviewer account creation.
+- `GET /api/auth/reviewers` — administrator-only reviewer listing.
+- `PATCH /api/auth/reviewers/{id}` — administrator-only activation/deactivation; deactivation revokes sessions.
+- `GET /api/reports`, `GET /api/reports/{id}`, and `GET /api/reports/{id}/image` — reviewer/admin-only.
+- `GET /api/telephony/calls` — reviewer/admin-only because call records may contain caller metadata.
+- `PATCH /api/reports/{id}/review` — reviewer/admin-only; body is `{"review_status":"confirmed"}` or `{"review_status":"dismissed"}`. Repeating the current status is idempotent.
 
 ## Run locally (Windows PowerShell)
 
@@ -89,12 +111,12 @@ Example response:
 {
   "id": 1,
   "input_channel": "SMARTPHONE",
-  "image_url": "/uploads/...",
+  "image_url": "/api/reports/1/image",
   "image_available": true,
   "ai_status": "unavailable",
-  "predicted_problem": "uncertain",
+  "predicted_problem": null,
   "reported_problem": null,
-  "problem": "uncertain",
+  "problem": null,
   "severity": "unknown",
   "confidence": null,
   "area": "Gishari Flower Park",
@@ -105,7 +127,10 @@ Example response:
   "risk_score": 0,
   "risk_reasons": ["No recent concentration of similar reports was found."],
   "alert_generated": false,
-  "is_sample": false
+  "is_sample": false,
+  "review_status": "pending",
+  "reviewed_at": null,
+  "reviewed_by": null
 }
 ```
 
@@ -170,9 +195,26 @@ Optional TTS variables:
 
 The provider-independent `/api/ivr` and dashboard keypad simulator remain available for testing. They are not real telephone calls. Real call activation requires valid credentials, an approved number, and a public HTTPS callback.
 
+### Exact Africa's Talking setup
+
+Set these values only in `backend/.env` or the deployment secret store:
+
+| Variable | Required for |
+|---|---|
+| `AFRICASTALKING_USERNAME` | Africa's Talking account/application username |
+| `AFRICASTALKING_API_KEY` | Provider account API key; never place this in source or browser code |
+| `AFRICASTALKING_VOICE_NUMBER` | Approved Africa's Talking voice number |
+| `FLORAGUARD_IVR_CALLBACK_URL` | Public HTTPS callback, for example `https://api.example.rw/api/telephony/africastalking/voice` |
+| `FLORAGUARD_IVR_WEBHOOK_TOKEN` | Shared callback secret sent as `X-FloraGuard-Token` or `token` |
+| `AFRICASTALKING_VOICE_NAME` | Optional provider-supported TTS voice name |
+| `FLORAGUARD_IVR_TTS_ENABLED=true` | Enable TTS XML generation after callback testing |
+| `FLORAGUARD_IVR_RW_TTS_LANGUAGE=rw-RW` | Kinyarwanda language hint; actual device/provider support must be tested |
+
+Configure the provider to call `/api/telephony/africastalking/voice` over HTTPS. If `FLORAGUARD_IVR_WEBHOOK_TOKEN` is set, every provider callback must include the secret. Callback event keys prevent duplicate provider events. No live call test is possible until credentials, an approved number, and a public endpoint are supplied by the deployment owner.
+
 ## Shared rule-based risk and alerts
 
-The prototype risk engine combines recent same-problem report counts (18 points for 2, 30 for 3–4, 45 for 5+), reported severity (2/6/10 points by low/medium/high, capped at 20), proximity (10 points when several similar reports are within the configured radius), and problem/weather rules (15 points when conditions may favour the problem). Scores cap at 100; configurable thresholds classify `LOW`, `MEDIUM`, or `HIGH`. Reports without coordinates can contribute by exact configured area. A `HIGH` result creates an alert available to smartphone/API, USSD, and IVR callers. Alert guidance is general; the backend does not provide pesticide instructions.
+The prototype risk engine combines recent confirmed same-problem report counts (18 points for 2, 30 for 3–4, 45 for 5+), reported severity (2/6/10 points by low/medium/high, capped at 20), proximity (10 points when several similar reports are within the configured radius), and problem/weather rules (15 points when conditions may favour the problem). Pending and dismissed reports never contribute. Confirming a report triggers area-risk recalculation; a `HIGH` result creates an alert available to smartphone/API, USSD, and IVR callers. Alert guidance is general; the backend does not provide pesticide instructions.
 
 These are transparent prototype heuristics, not scientifically validated outbreak predictions. Weather context comes from Open-Meteo's current conditions when location coordinates are available. If Open-Meteo is down, the report is still saved and weather fields remain `null` with `weather_status: "unavailable"`.
 
@@ -182,9 +224,17 @@ All routes are under `/api`. Interactive request/response schemas are available 
 
 | Method and URL | Purpose | Request | Main response |
 |---|---|---|---|
+| `POST /api/auth/login` | Sign in as administrator/reviewer | Username and password JSON | Bearer token and user |
+| `GET /api/auth/me` | Get current signed-in user | Bearer token | User summary |
+| `POST /api/auth/logout` | Revoke current session | Bearer token | 204 |
+| `POST /api/auth/reviewers` | Create reviewer (admin only) | Username and password JSON | Reviewer summary |
+| `GET /api/auth/reviewers` | List reviewers (admin only) | Bearer token | Reviewer summaries and active state |
+| `PATCH /api/auth/reviewers/{id}` | Activate/deactivate reviewer (admin only) | Bearer token and `is_active` | Updated reviewer; deactivation revokes sessions |
 | `POST /api/reports` | Submit smartphone photo and run prediction/risk | Multipart `image` required; optional coordinates, area, timestamp | Stored report, AI/weather/risk fields, `alert_generated` |
-| `GET /api/reports` | List reports | Optional `area`, `input_channel`, `limit` | Array of report records |
-| `GET /api/reports/{id}` | Get one report | Integer id in path | One report or 404 |
+| `GET /api/reports` | List reports (reviewer/admin only) | Bearer token; optional `area`, `input_channel`, `limit` | Array of report records |
+| `GET /api/reports/{id}` | Get one report (reviewer/admin only) | Bearer token and integer id | One report or 404 |
+| `GET /api/reports/{id}/image` | Retrieve protected report image | Bearer token and integer id | Image bytes or 404 |
+| `PATCH /api/reports/{id}/review` | Confirm/dismiss (reviewer/admin only) | Bearer token and `review_status` | Persisted report status |
 | `GET /api/map/reports` | Coarse map aggregates | None | `{areas:[{area,latitude,longitude,risk_level,risk_score,problem,report_count}]}` |
 | `GET /api/risk` | Recalculate area indicator | Optional `area`, `problem` query | Level, score, reasons, window, weather status, prototype notice |
 | `GET /api/alerts` | List high-risk alerts | Optional `area`, `limit` | Alert array with guidance and delivery status |
@@ -194,7 +244,7 @@ All routes are under `/api`. Interactive request/response schemas are available 
 
 Validation errors return 4xx JSON `detail`; storage failures return 500; database health failure returns 503. Invalid image MIME is 415, signature mismatch is 400, and oversize is 413. No credentials or telecom provider secrets are part of these APIs.
 
-The map endpoint returns configured area aggregates only, with GPS centroids rounded to two decimal places. It omits report ids, farmer names, phone numbers, and exact farm coordinates.
+The map endpoint returns aggregates from confirmed reports only, with GPS centroids rounded to two decimal places. It omits report ids, farmer names, phone numbers, and exact farm coordinates. Report GET routes and image retrieval require a valid reviewer/admin bearer token; disease labels are redacted until confirmation.
 
 ## Sample data
 
@@ -226,7 +276,7 @@ Graph RAG is not implemented. It is intentionally deferred until the report, mod
 
 The React app's `src/api.js` uses the backend for reports, map aggregates,
 alerts, and health status; it does not fall back to demo data when a request
-fails. In development, `vite.config.js` proxies `/api` and `/uploads` to
+fails. In development, `vite.config.js` proxies `/api` to
 `http://127.0.0.1:8000`. When deploying the frontend and backend on separate
 origins, set `VITE_API_BASE_URL` to the backend's `/api` URL and allow the
 frontend origin in `FLORAGUARD_CORS_ORIGINS`.

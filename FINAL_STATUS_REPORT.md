@@ -1,7 +1,9 @@
-# 🎉 FloraGuard - Final Status Report
+# Historical demo status report — not current verification
 
 **Date**: December 10, 2026, 8:05 PM  
-**Status**: ✅ **FULLY OPERATIONAL AND READY FOR PRESENTATION**
+**Status**: Superseded; historical claims below have not been verified against the current checkout or a live deployment.
+
+> Do not use this document as evidence that FloraGuard is production-ready. It records an earlier demo state, including stale process IDs, model/runtime claims, and test counts. Use the current backend and mobile READMEs and the latest verified test results instead.
 
 ---
 

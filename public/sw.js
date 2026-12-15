@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'floraguard-v2';
+const CACHE_VERSION = 'floraguard-v3';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const APP_SHELL = [
   '/',
@@ -36,6 +36,15 @@ self.addEventListener('fetch', (event) => {
   if (!request.url.startsWith('http')) return;
 
   const url = new URL(request.url);
+
+  if (
+    url.pathname.startsWith('/api/auth')
+    || url.pathname.startsWith('/api/reports')
+    || url.pathname === '/api/telephony/calls'
+  ) {
+    event.respondWith(fetch(request));
+    return;
+  }
 
   if (url.pathname.startsWith('/api/')) {
     event.respondWith(networkFirst(request));

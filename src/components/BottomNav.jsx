@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { Home, Camera, Map, Bell } from 'lucide-react';
+import { Home, Camera, Map, Bell, FileText } from 'lucide-react';
 import { useAlerts } from '../context/AlertContext.jsx';
 import { useTranslation } from '../i18n/useTranslation.js';
 
@@ -7,6 +7,7 @@ const tabs = [
   { path: '/grower', key: 'nav.home', Icon: Home, end: true },
   { path: '/grower/check', key: 'nav.check', Icon: Camera },
   { path: '/grower/map', key: 'nav.map', Icon: Map },
+  { path: '/grower/reports', key: 'nav.myReports', Icon: FileText },
   { path: '/grower/alerts', key: 'nav.alerts', Icon: Bell },
 ];
 

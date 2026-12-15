@@ -1,14 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
 import { FileImage, Search, SlidersHorizontal } from 'lucide-react';
-import { getReports } from '../../api.js';
+import { getReportImage, getReports, reviewReport } from '../../api.js';
 import { PROBLEMS, PROBLEM_TRANSLATION_KEYS } from '../../config.js';
 import { useTranslation } from '../../i18n/useTranslation.js';
+import { useAuth } from '../../context/AuthContext.jsx';
 import Button from '../../components/Button.jsx';
 import Card from '../../components/Card.jsx';
 import RiskBadge from '../../components/RiskBadge.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
 import Skeleton from '../../components/Skeleton.jsx';
 import Alert from '../../components/Alert.jsx';
+import Modal from '../../components/Modal.jsx';
 
 const PAGE_SIZE = 10;
 const severityRank = { Unknown: 0, Low: 1, Medium: 2, High: 3 };
@@ -19,19 +21,47 @@ function formatDate(value) {
 }
 
 function PhotoThumb({ report }) {
+  const [imageSource, setImageSource] = useState('');
+  useEffect(() => {
+    let active = true;
+    let objectUrl = '';
+    if (report.imageAvailable) {
+      getReportImage(report.id)
+        .then((blob) => {
+          if (active) {
+            objectUrl = URL.createObjectURL(blob);
+            setImageSource(objectUrl);
+          }
+        })
+        .catch((error) => console.error('[Reports] Could not load protected report image', error));
+    }
+    return () => {
+      active = false;
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
+  }, [report.id, report.imageAvailable]);
   return <span className="fg-report-thumb">
-    {report.imageAvailable && report.imageUrl
-      ? <img src={report.imageUrl} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />
+    {report.imageAvailable && imageSource
+      ? <img src={imageSource} alt="" loading="lazy" onError={(event) => { event.currentTarget.hidden = true; }} />
       : <FileImage size={18} aria-hidden="true" />}
   </span>;
 }
 
 export default function Reports() {
   const { t } = useTranslation();
+  const { user, loading: authLoading, login } = useAuth();
   const [reports, setReports] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [loadAttempt, setLoadAttempt] = useState(0);
+  const [pendingReview, setPendingReview] = useState(null);
+  const [reviewingId, setReviewingId] = useState(null);
+  const [reviewError, setReviewError] = useState('');
+  const [reviewSuccess, setReviewSuccess] = useState(false);
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState('');
   const [search, setSearch] = useState('');
   const [problem, setProblem] = useState('');
   const [severity, setSeverity] = useState('');
@@ -43,6 +73,13 @@ export default function Reports() {
 
   useEffect(() => {
     let active = true;
+    if (authLoading) return () => { active = false; };
+    if (!user) {
+      setReports([]);
+      setLoading(false);
+      setLoadError(false);
+      return () => { active = false; };
+    }
     setLoading(true);
     setLoadError(false);
     getReports().then((data) => {
@@ -54,7 +91,7 @@ export default function Reports() {
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, user, authLoading]);
 
   const confirmedProblems = useMemo(() => [...new Set(
     reports
@@ -126,7 +163,68 @@ export default function Reports() {
       ? t('dashboard.reportDismissed')
       : report.status === 'pending'
         ? t('dashboard.reportPending')
-        : t('dashboard.reportStatusUnavailable');
+        : t('dashboard.reportUnreviewed');
+  const canReview = user?.role === 'admin' || user?.role === 'reviewer';
+  const reviewActions = (report) => !canReview ? null : <div className="fg-report-actions">
+    {report.status !== 'confirmed' && <Button size="sm" disabled={Boolean(reviewingId)} onClick={() => {
+      setReviewError('');
+      setReviewSuccess(false);
+      setPendingReview({ report, status: 'confirmed' });
+    }}>
+      {t('dashboard.reports.confirmAction')}
+    </Button>}
+    {report.status !== 'dismissed' && <Button variant="danger" size="sm" disabled={Boolean(reviewingId)} onClick={() => {
+      setReviewError('');
+      setReviewSuccess(false);
+      setPendingReview({ report, status: 'dismissed' });
+    }}>
+      {t('dashboard.reports.dismissAction')}
+    </Button>}
+  </div>;
+  const confirmReview = async () => {
+    if (!pendingReview) return;
+    setReviewingId(pendingReview.report.id);
+    setReviewError('');
+    setReviewSuccess(false);
+    try {
+      const updatedReport = await reviewReport(pendingReview.report.id, pendingReview.status);
+      setReports((current) => current.map((report) => (
+        report.id === pendingReview.report.id
+          ? updatedReport
+          : report
+      )));
+      setPendingReview(null);
+      setReviewSuccess(true);
+    } catch (error) {
+      console.error('[Reports] Could not save report review status', error);
+      setReviewError(error instanceof Error ? error.message : t('auth.reviewSaveFailed'));
+    } finally {
+      setReviewingId(null);
+    }
+  };
+  const signIn = async (event) => {
+    event.preventDefault();
+    setAuthBusy(true);
+    setAuthError('');
+    try {
+      await login(username, password);
+      setPassword('');
+    } catch (error) {
+      console.error('[Reports] Reviewer sign-in failed', error);
+      setAuthError(error instanceof Error ? error.message : t('auth.signInFailed'));
+    } finally {
+      setAuthBusy(false);
+    }
+  };
+  const reviewModalTitle = pendingReview?.status === 'dismissed'
+    ? t('dashboard.reports.dismissModalTitle')
+    : t('dashboard.reports.confirmModalTitle');
+  const reviewModalMessage = pendingReview?.status === 'dismissed'
+    ? t('dashboard.reports.dismissModalMessage')
+    : t('dashboard.reports.confirmModalMessage');
+  const reviewModalAction = pendingReview?.status === 'dismissed'
+    ? t('dashboard.reports.dismissModalYes')
+    : t('dashboard.reports.confirmModalYes');
 
   return <main className="fg-page fg-dashboard-content fg-reports-page">
     <header className="fg-page-heading">
@@ -139,7 +237,20 @@ export default function Reports() {
     </header>
 
     {hasSampleData && <div className="fg-demo-notice" role="note">{t('app.demoData')}</div>}
-    <div className="fg-readonly-note" role="note">{t('dashboard.reports.reviewReadOnly')}</div>
+    <div className="fg-readonly-note" role="note">{t('dashboard.reports.serverReviewNotice')}</div>
+    {!authLoading && !user && <Card className="fg-filter-panel">
+      <form onSubmit={signIn} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', alignItems: 'end', gap: 12 }}>
+        <label>{t('auth.username')}<input autoComplete="username" required value={username} onChange={(event) => setUsername(event.target.value)} /></label>
+        <label>{t('auth.password')}<input type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} /></label>
+        <Button type="submit" loading={authBusy}>{authBusy ? t('auth.signingIn') : t('auth.signIn')}</Button>
+      </form>
+      {authError && <Alert variant="error" title={authError} />}
+      <p>{t('dashboard.reports.reviewLoginNotice')}</p>
+    </Card>}
+    {user && canReview && <p role="status">{t('auth.reviewerSession', { username: user.username, role: user.role })}</p>}
+    {user && !canReview && <Alert variant="error" title={t('dashboard.reports.reviewLoginNotice')} />}
+    {reviewSuccess && <Alert variant="success" title={t('auth.reviewSaved')} />}
+    {reviewError && <Alert variant="error" title={reviewError} />}
     {loadError && <Alert variant="error" title={t('errors.loadFailed')}>
       <Button size="sm" onClick={() => setLoadAttempt((attempt) => attempt + 1)}>{t('common.retry')}</Button>
     </Alert>}
@@ -191,6 +302,7 @@ export default function Reports() {
                   <th>{sortHeader('confidence', 'common.confidence')}</th>
                   <th>{sortHeader('date', 'common.date')}</th>
                   <th>{t('common.status')}</th>
+                  <th>{t('dashboard.reports.actions')}</th>
                 </tr></thead>
                 <tbody>{pageItems.map((report) => <tr key={report.id}>
                   <td><div className="fg-report-cell"><PhotoThumb report={report} /><span><strong>{reportLabel(report)}</strong><small>#{report.id}</small></span></div></td>
@@ -200,6 +312,7 @@ export default function Reports() {
                   <td>{report.confidence == null ? '—' : `${report.confidence}%`}</td>
                   <td>{formatDate(report.date)}</td>
                   <td><span className={`fg-status-pill is-${report.status}`}>{statusLabel(report)}</span></td>
+                  <td>{reviewActions(report)}</td>
                 </tr>)}</tbody>
               </table>
             </div>
@@ -207,6 +320,7 @@ export default function Reports() {
               {pageItems.map((report) => <Card className="fg-report-card" key={report.id}>
                 <div className="fg-report-card-heading"><div className="fg-report-cell"><PhotoThumb report={report} /><span><strong>{reportLabel(report)}</strong><small>#{report.id} · {formatDate(report.date)}</small></span></div><span className={`fg-status-pill is-${report.status}`}>{statusLabel(report)}</span></div>
                 <div className="fg-report-card-meta"><span>{t('common.zone')}<strong>{report.zone || t('common.unknown')}</strong></span><span>{t('common.severity')}<RiskBadge level={report.severity} category="severity" /></span><span>{t('dashboard.areaRisk')}<RiskBadge level={report.riskLevel} /></span><span>{t('common.confidence')}<strong>{report.confidence == null ? '—' : `${report.confidence}%`}</strong></span></div>
+                {reviewActions(report)}
               </Card>)}
             </div>
             <div className="fg-pagination">
@@ -216,5 +330,25 @@ export default function Reports() {
             </div>
           </>
           : <EmptyState title={t('dashboard.reports.empty')} message={t('dashboard.reports.emptyMessage')} />}
+    <Modal
+      isOpen={Boolean(pendingReview)}
+      onClose={() => setPendingReview(null)}
+      title={reviewModalTitle}
+    >
+      <p>{reviewModalMessage}</p>
+      <div className="fg-report-actions">
+        <Button
+          variant={pendingReview?.status === 'dismissed' ? 'danger' : 'primary'}
+          loading={Boolean(reviewingId)}
+          disabled={Boolean(reviewingId)}
+          onClick={confirmReview}
+        >
+          {reviewingId ? t('auth.savingReview') : reviewModalAction}
+        </Button>
+        <Button variant="secondary" disabled={Boolean(reviewingId)} onClick={() => setPendingReview(null)}>
+          {t('dashboard.reports.confirmModalNo')}
+        </Button>
+      </div>
+    </Modal>
   </main>;
 }

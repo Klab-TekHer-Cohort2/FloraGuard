@@ -63,6 +63,9 @@ class ReportService:
         longitude: float | None,
         area: str | None,
         timestamp: str | None,
+        owner_user_id: int | None = None,
+        submission_key_hash: str | None = None,
+        submission_fingerprint: str | None = None,
     ) -> dict[str, Any]:
         try:
             prediction = self.predictor.predict_image(image_path)
@@ -85,6 +88,9 @@ class ReportService:
             longitude=longitude,
             area=area,
             timestamp=timestamp,
+            owner_user_id=owner_user_id,
+            submission_key_hash=submission_key_hash,
+            submission_fingerprint=submission_fingerprint,
         )
 
     def create_observation(
@@ -135,6 +141,9 @@ class ReportService:
         longitude: float | None,
         area: str | None,
         timestamp: str | None,
+        owner_user_id: int | None = None,
+        submission_key_hash: str | None = None,
+        submission_fingerprint: str | None = None,
     ) -> dict[str, Any]:
         resolved_area = area or (
             "GPS-reported area"
@@ -159,6 +168,10 @@ class ReportService:
             "area": resolved_area,
             "timestamp": recorded_at,
             "is_sample": False,
+            "review_status": "pending",
+            "owner_user_id": owner_user_id,
+            "submission_key_hash": submission_key_hash,
+            "submission_fingerprint": submission_fingerprint,
         }
 
         weather_latitude, weather_longitude = latitude, longitude
@@ -179,10 +192,16 @@ class ReportService:
             }
 
         cutoff = (utc_now() - timedelta(days=self.settings.risk_window_days)).isoformat()
-        recent = self.database.recent_reports(None, cutoff)
-        risk = self.risk_engine.evaluate(current, [*recent, current], weather_data)
+        recent = self.database.recent_reports(
+            None, cutoff, review_status="confirmed"
+        )
+        risk = self.risk_engine.evaluate(current, recent, weather_data)
         problem = reported_problem or predicted_problem or "uncertain"
-        alert = self._make_alert(current, problem, risk)
+        alert = (
+            self._make_alert(current, problem, risk)
+            if current["review_status"] == "confirmed"
+            else None
+        )
         try:
             return self.database.save_report(current, weather_data, risk, alert)
         except Exception:
@@ -198,7 +217,9 @@ class ReportService:
     def area_risk(self, area: str, problem: str | None = None) -> dict[str, Any]:
         self.validate_area(area)
         cutoff = (utc_now() - timedelta(days=self.settings.risk_window_days)).isoformat()
-        recent = self.database.recent_reports(area, cutoff)
+        recent = self.database.recent_reports(
+            area, cutoff, review_status="confirmed"
+        )
         known_problems = [
             report.get("reported_problem") or report.get("predicted_problem")
             for report in recent
@@ -241,6 +262,35 @@ class ReportService:
             "weather_timestamp": weather.get("observed_at"),
             "last_report_at": recent[0]["timestamp"] if recent else None,
         }
+
+    def recalculate_reviewed_report(self, report: dict[str, Any]) -> dict[str, Any]:
+        if report["review_status"] != "confirmed":
+            return report
+        problem = report.get("reported_problem") or report.get("predicted_problem") or "uncertain"
+        risk = self.area_risk(report["area"], problem)
+        alert = self._make_alert(report, problem, risk)
+        self.database.update_report_risk(report["id"], risk, alert)
+        self.recalculate_area_alerts(report["area"])
+        updated = self.database.get_report(report["id"])
+        if updated is None:
+            raise RuntimeError("Reviewed report disappeared while recalculating its risk.")
+        return updated
+
+    def recalculate_area_alerts(self, area: str) -> None:
+        reports = self.database.list_reports(
+            area=area, limit=5000, review_status="confirmed"
+        )
+        for report in reports:
+            if not report["alert_generated"]:
+                continue
+            problem = (
+                report.get("reported_problem")
+                or report.get("predicted_problem")
+                or "uncertain"
+            )
+            risk = self.area_risk(area, problem)
+            alert = self._make_alert(report, problem, risk)
+            self.database.update_report_risk(report["id"], risk, alert)
 
     @staticmethod
     def _make_alert(

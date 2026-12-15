@@ -15,8 +15,8 @@
 - **Network**: Static IP or domain name
 
 ### Database
-- **PostgreSQL**: 14+ (recommended)
-- **Or SQLite**: For small deployments (<1000 users)
+- **SQLite**: Currently implemented and verified
+- **PostgreSQL**: Not yet implemented in the current database adapter; do not set `DATABASE_URL` until the PostgreSQL migration/adapter work is complete
 
 ### Frontend Hosting
 - **Static hosting**: Any CDN (Cloudflare, Netlify, Vercel)
@@ -74,10 +74,9 @@ FLORAGUARD_HOST=0.0.0.0
 FLORAGUARD_PORT=8000
 FLORAGUARD_WORKERS=4
 
-# Database (PostgreSQL recommended)
-DATABASE_URL=postgresql://user:password@localhost:5432/floraguard
-# Or SQLite for small deployments:
-# DATABASE_URL=sqlite:///./floraguard.db
+# Database: SQLite is the implemented adapter
+FLORAGUARD_DATABASE_PATH=/opt/floraguard/backend/data/floraguard.db
+FLORAGUARD_UPLOAD_DIR=/opt/floraguard/backend/data/uploads
 
 # Security
 SECRET_KEY=generate-a-secure-random-key-here
@@ -97,7 +96,9 @@ IVR_PROVIDER_URL=https://ivr-gateway.example.com/api
 IVR_API_KEY=your-ivr-api-key
 
 # CORS (adjust for your frontend domain)
-CORS_ORIGINS=https://floraguard.rw,https://www.floraguard.rw
+FLORAGUARD_CORS_ORIGINS=https://floraguard.rw,https://www.floraguard.rw
+# HTTPS enforcement only when TLS terminates at the app/reverse proxy
+FLORAGUARD_REQUIRE_HTTPS=true
 
 # Logging
 LOG_LEVEL=INFO
@@ -193,14 +194,12 @@ server {
         proxy_read_timeout 60s;
     }
 
-    # Serve uploaded images
-    location /uploads/ {
-        alias /opt/floraguard/backend/uploads/;
-        expires 7d;
-        add_header Cache-Control "public, immutable";
-    }
 }
 ```
+
+Do not expose the upload directory with a static web-server alias. Report
+images must be retrieved through the authenticated
+`/api/reports/{id}/image` endpoint.
 
 Enable and reload:
 
@@ -291,32 +290,16 @@ vercel --prod
 
 ### 3. Database Setup
 
-#### PostgreSQL (Recommended)
-
-```bash
-# Install PostgreSQL
-sudo apt install postgresql postgresql-contrib -y
-
-# Create database and user
-sudo -u postgres psql
-
-CREATE DATABASE floraguard;
-CREATE USER floraguard_user WITH PASSWORD 'secure_password_here';
-GRANT ALL PRIVILEGES ON DATABASE floraguard TO floraguard_user;
-\q
-
-# Update backend/.env
-DATABASE_URL=postgresql://floraguard_user:secure_password_here@localhost:5432/floraguard
-```
-
-#### Run Migrations
+The current implementation uses SQLite and initializes/migrates the schema automatically at startup.
 
 ```bash
 cd /opt/floraguard
 source venv/bin/activate
-python -m alembic upgrade head  # If using Alembic
-# Or initialize database with your schema
+mkdir -p backend/data/uploads
+python -c "from backend.app.database import Database; Database('/opt/floraguard/backend/data/floraguard.db').initialize()"
 ```
+
+Back up the database and upload directory before upgrading application code. PostgreSQL requires a separate adapter and migration implementation before it can be enabled safely.
 
 ---
 
